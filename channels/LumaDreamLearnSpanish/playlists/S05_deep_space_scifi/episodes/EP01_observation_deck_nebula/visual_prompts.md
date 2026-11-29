@@ -1,7 +1,7 @@
-PROMPT: First-person night view of a wide window onto a colored nebula, no people, 16:9, no text
-PROMPT: First-person night view of dim cabin lights along the deck, no people, 16:9, no text
-PROMPT: First-person night view of stars beyond the glass, no people, 16:9, no text
-PROMPT: First-person night view of an empty observation bench, no people, 16:9, no text
-PROMPT: First-person night view of the curve of the ship hull, no people, 16:9, no text
-PROMPT: First-person night view of soft colored light on the floor, no people, 16:9, no text
-PROMPT: First-person night view of a quiet console with no readable text, no people, 16:9, no text
+PROMPT: First-person night view of a wide curved observation deck with railings, low bench, quiet console, and a blue and gold nebula outside, no people, 16:9, no text
+PROMPT: First-person night view looking down a curved dark metal starship corridor with no side windows, warm low amber floor light strips, curved handrail, and half-open frosted glass doors spilling cool blue starlight ahead, no people, 16:9, no text
+PROMPT: First-person night view standing at a low brass and dark alloy guardrail looking through a towering curved glass dome into deep stars and a glowing cerulean, violet, and silver cosmic nebula, no people, 16:9, no text
+PROMPT: First-person night view inside a sheltered walnut-paneled lounge alcove with a honey-amber wall sconce, slate-gray wool bench, flush titanium tea console, and steaming cream ceramic mug on a cork tray, no people, 16:9, no text
+PROMPT: First-person night view seated in a padded dark leather chair with a warm cream tea mug on the armrest tray, facing a curved glass dome showing a blue, silver, and gold nebula and a distant ringed planet, no people, 16:9, no text
+PROMPT: First-person reclined upward night view from a padded leather recliner draped in a soft gray wool blanket with an empty cream mug in the armrest coaster, looking up through the glass dome at the glowing blue nebula and ringed planet, no people, 16:9, no text
+PROMPT: First-person night view across a deeply dimmed semicircular observation deck at midnight with a single tiny green dot on a left bulkhead console, faded alcove ember, empty curved wool benches, and soft blue nebula starlight, no people, 16:9, no text
