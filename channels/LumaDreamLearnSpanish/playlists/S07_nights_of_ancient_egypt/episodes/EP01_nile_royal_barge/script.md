@@ -11,6 +11,7 @@
 [PAUSE|4.0]
 [000|NARRATOR_NATIVE_en_lantern|0.88] Most of this journey unfolds smoothly in English, guiding your steps down the pier and onto the quiet river at an easy pace. Now and then, a brief Spanish phrase arrives softly and is translated right beside the moment. Nothing asks for study or effort before sleep finds you gently.
 [PAUSE|3.5]
+[IMAGE|01] First-person night view from sandstone pier steps flanked by two glowing bronze braziers looking across the dark moonlit Nile toward tall date palms and distant temple silhouettes, no people
 [001|NARRATOR_NATIVE_en|0.85] You stand at the head of a broad sandstone causeway sloping gently down toward the dark ribbon of the Nile. Daytime heat has already risen from the desert valley, leaving cool dry air against your forehead. Pale dust coats smooth paving slabs worn level by seasons of calm footsteps. Ahead, warm oil lamps mark a quiet wooden pier.
 [PAUSE|1.5]
 [002|NARRATOR_NATIVE_en|0.85] Taking your first unhurried step down the pale stone ramp, you notice mild warmth still lingering deep within the blocks. Your woven reed sandals meet flat sandstone quietly without scraping or slipping. Along the borders, low stone ledges hold tiny drifts of windblown river sand. Every stride brings the soft hush of moving water a little closer.
@@ -37,7 +38,7 @@
 [PAUSE|2.0]
 [009|NARRATOR_NATIVE_en|0.85] Stepping out onto the long stone quay, you hear the calm Nile speaking softly right beneath your reed sandals. Dark river water slides steadily past submerged limestone courses in low, rounded swells. Tiny bright reflections from pier oil lamps stretch and break cleanly over moving ripples. Nothing along the broad stone landing hurries against the steady southward-coming breeze.
 [PAUSE|1.5]
-[010|NARRATOR_NATIVE_en|0.85] Moored cleanly beside the lower limestone wall floats a slender royal barge built from dark fragrant Lebanese cedar. Its curved prow and high stern sweep gracefully upward like carved papyrus blossoms tipped in beaten gold. Broad linen awnings cover the central cabin deck in soft ivory shade. No oars dip tonight; only quiet hemp mooring lines hold it steady.
+[010|NARRATOR_NATIVE_en|0.85] Moored cleanly beside the lower limestone wall floats a slender royal barge built from dark fragrant Lebanese cedar. Its curved prow and high stern sweep gracefully upward like carved papyrus blossoms tipped in beaten gold. Broad linen awnings cover the central cabin deck in soft ivory shade. No oars dip tonight. Only quiet hemp mooring lines hold it steady.
 [PAUSE|1.5]
 [011|NARRATOR_NATIVE_en|0.85] You walk slowly along the stone edge, taking in the balanced length of the dark wooden hull beside the pier. Soft oil lamps set inside alabaster bowls cast warm milky light across polished cedar planks. Gentle river current nudges the wide hull lightly against thick reed fenders without a single harsh knock. The vessel waits completely ready and serene.
 [PAUSE|1.5]
@@ -49,6 +50,7 @@
 [PAUSE|1.5]
 [013|NARRATOR_NATIVE_en_translate|0.85] The water of the river flows slowly.
 [PAUSE|2.0]
+[IMAGE|02] First-person night view of a cedar gangplank leading from a sandstone quay onto a moored Egyptian royal barge with carved lotus prow, painted cabin, and an alabaster oil lamp glowing beside the pier rail, no people
 [014|NARRATOR_NATIVE_en|0.85] A broad cedar gangplank rests cleanly from the top sandstone step onto the wide forward deck of the royal barge. Low side rails wrapped in braided flax rope offer steady ease without needing to grip tightly. Dry timber smells faintly of cedar resin, beeswax, and warm Nile air. Amber lamp glow waits invitingly right across the short bridge.
 [PAUSE|1.5]
 [015|NARRATOR_NATIVE_en|0.85] Placing one sandal lightly onto the flat wooden plank, you feel how solid and motionless the broad barge sits upon the river. Not a wobble or creak answers your gentle weight as you move cleanly forward. Cool air rises lightly between the timber and the water beneath your heels. A single quiet step brings you onto the royal deck.
@@ -65,6 +67,7 @@
 [PAUSE|1.5]
 
 ## BLOCK: ACT_2_CEDAR_DECK
+[IMAGE|03] First-person night view along the polished cedar deck of a royal Nile barge looking past a gold-inlaid mast collar and unfurled linen sail toward the gilded lotus prow under a crescent moon, no people
 [019|NARRATOR_NATIVE_en|0.85] Now the broad royal barge glides freely along the middle current, leaving the sandstone quay behind in quiet twilight. Thick cedar planks stretch smoothly beneath your feet, scrubbed clean and fitted tightly with dark wooden pegs. Above the deck, a tall slender mast rises cleanly toward early stars. Warm alabaster lamps cast soft golden pools across every beam.
 [PAUSE|1.5]
 [020|NARRATOR_NATIVE_en|0.85] Walking gently forward toward the high curved prow, you slide one open palm along the smooth cedar gunwale. Sun-dried timber feels satin-smooth, warm, and solid beneath your fingers without a single splinter. Fine beeswax polish seals every plank neatly against river dampness. Looking down along the curved side, you trace dark water parting silently around the hull.
@@ -91,11 +94,12 @@
 [PAUSE|1.5]
 [027|NARRATOR_NATIVE_en|0.85] As the steady draft strengthens slightly across the wide bend, braided linen halyards ease downward with a soft wooden whisper. Unfurled folds of fine white cloth drop cleanly across the broad yardarm above the deck. Pale woven fabric catches warm amber glow from the deck lamps below, glowing softly like evening mist. The barge balances effortlessly beneath the growing canopy.
 [PAUSE|1.5]
+[IMAGE|04] First-person night view from midships deck looking beneath the glowing white linen sail past a tall clay water amphora in a wooden tripod stand and a mast oil lamp toward the starry Milky Way over the Nile, no people
 [028|NARRATOR_NATIVE_en|0.85] Light evening breeze fills the wide square sail smoothly, lifting every gentle crease into one calm, quiet curve. No stiff canvas snaps or loud rigging groans interrupt the silent river air. Instead, soft woven flax hums barely audibly as air slides smoothly across its face. Beneath your soles, the dark cedar deck gains a faint, steady glide.
 [PAUSE|1.5]
 [029|NARRATOR_NATIVE_en|0.85] You stand directly beneath the broad pale yardarm, gazing upward at fine cream linen glowing gently against deep indigo stars. Thin threads of woven flax show cleanly wherever soft lamp rays touch the lower hem. Cool river wind slips cleanly beneath the sail border and cools your cheeks lightly. The gentle upward sweep draws all lingering tension out of your neck.
 [PAUSE|1.5]
-[030|NARRATOR_NATIVE_en|0.85] Stepping one slow pace nearer the mast base, you feel the calm pull of the filled sail travel smoothly down through solid wood. Not a tremor shakes the planks; only serene forward momentum carries the entire royal vessel along. Above you, pale woven cloth holds the soft night wind effortlessly. Everything moves in quiet harmony across dark water.
+[030|NARRATOR_NATIVE_en|0.85] Stepping one slow pace nearer the mast base, you feel the calm pull of the filled sail travel smoothly down through solid wood. Not a single tremor shakes the dry cedar planks. Serene forward momentum carries the royal vessel smoothly downstream. Above you, pale woven cloth holds the soft night wind effortlessly. Smooth dark water glides silently beside the hull.
 [PAUSE|1.5]
 [030|NARRATOR_TARGET_es|0.78] La tela blanca de la vela sube.
 [PAUSE|1.5]
@@ -109,7 +113,7 @@
 [PAUSE|1.5]
 [034|NARRATOR_NATIVE_en|0.85] Overhead, the broad square linen sail holds its steady rounded arc against the dark Egyptian sky without shifting once. Warm amber light from deck lamps climbs halfway up the pale cloth before yielding softly to cool blue starlight. Between timber deck and bright stars, the whole barge feels sheltered, balanced, and deeply safe. Your shoulders settle lower into complete ease.
 [PAUSE|1.5]
-[035|NARRATOR_NATIVE_en|0.85] Turning gently toward the midships walkway, you feel the steady evening draft slide cleanly past your cheek and across the open deck. Gentle night air pushes the wide linen sail without straining a single rope or wooden beam. Across dark silent water, the royal cedar hull glides effortlessly forward into the open valley. Everything around you moves with quiet grace.
+[035|NARRATOR_NATIVE_en|0.85] Turning gently toward the midships walkway, you feel the steady evening draft slide cleanly past your cheek and across the open deck. Gentle night air pushes the wide linen sail without straining a single rope or wooden beam. Across dark silent water, the royal cedar hull glides effortlessly forward into the open valley. You stand relaxed near the rail while cool evening wind fills your lungs.
 [PAUSE|1.5]
 [035|NARRATOR_TARGET_es|0.78] El viento suave mueve el barco.
 [PAUSE|1.5]
@@ -119,6 +123,7 @@
 [PAUSE|1.5]
 
 ## BLOCK: ACT_3_PAPYRUS_SHORE
+[IMAGE|05] First-person night view from the shaded cedar rail overlooking a quiet Nile cove framed by dense green papyrus reeds, a sprawling sycamore fig tree, white water lilies, and tall palms under a crescent moon, no people
 [037|NARRATOR_NATIVE_en|0.85] The wide royal barge drifts smoothly nearer the quiet eastern bank where dense reed thickets border dark slow water. Tall papyrus stems stand shoulder-high along muddy shelves, crowned with soft feathery green umbels swaying gently. Cool damp air rises directly off shaded river shallows and mixes with dry desert warmth. Every sound grows rounder and closer beside the reeds.
 [PAUSE|1.5]
 [038|NARRATOR_NATIVE_en|0.85] Behind the green fringe of riverside reeds, tall date palms climb smoothly into the clear starry sky like slender dark columns. Broad arched fronds hang almost motionless, catching faint pale light from rising constellations above the valley. Through narrow gaps between trunks, pale desert ridges rest faintly visible in quiet twilight. The whole bank breathes slowly in calm night stillness.
@@ -235,6 +240,7 @@
 [PAUSE|2.5]
 
 ## BLOCK: ACT_5_CANOPY_STERN
+[IMAGE|06] First-person night view inside the covered stern canopy of a royal Nile barge with painted lotus pillars, woven reed mats, an alabaster oil bowl on a wooden stand, and an inlaid cedar chest overlooking the moonlit Nile and distant temples, no people
 [073|NARRATOR_NATIVE_en|0.82] You step smoothly under the high shaded canopy guarding the peaceful stern deck of the royal barge. Slender painted cedar pillars stand evenly along both sides, wrapped near their capitals in carved lotus petals and pale gold bands. Beneath your soles, woven palm-fiber mats soften every slow footstep across clean wood. Warm oil lamps turn the sheltered space soft honey-gold.
 [PAUSE|1.5]
 [074|NARRATOR_NATIVE_en|0.82] Along the sheltered wall of the royal cabin, low cedar chests inlaid with strips of ivory and ebony stand neatly aligned. Fine golden trim catches soft yellow lantern glow along smooth beveled corners and rounded bronze hinges. Nothing lies scattered across the polished timber lids or woven mats. Every single object aboard rests quietly in serene evening order.
@@ -247,6 +253,7 @@
 [PAUSE|2.5]
 [076|NARRATOR_NATIVE_en|0.82] On a low round wooden stand beside the open stern rail rests a shallow alabaster bowl filled with clear golden sesame oil. Its floating linen wick burns steadily with a gentle, sweet scent of wild lotus flower. Warm light shines through translucent cream stone, painting soft golden rings across nearby reed mats. Watching that calm steady flame softens every muscle around your eyes.
 [PAUSE|1.5]
+[IMAGE|07] First-person night view from the carved cedar stern rail beside the gilded falcon sternpost and twin painted rudder paddles gliding cleanly down the calm moonlit Nile lined with dark date palms, no people
 [077|NARRATOR_NATIVE_en|0.82] Moving two slow paces toward the curved open stern, you pause beside the carved cedar railing trailing gently over moonlit water. Far below the high gilded lotus sternpost, twin painted rudder blades slice cleanly through dark glass without raising foam. Soft amber light from the alabaster oil bowl reaches across the dark planks to touch the water edge. Smooth ripples catch tiny sparks of gold.
 [PAUSE|1.5]
 [078|NARRATOR_NATIVE_en|0.82] Leaning easily forward just an inch, you watch warm oil-lamp brightness mingle peacefully with silver moonlight on dark moving ripples. Every tiny swell glows warm amber beside the hull before slipping backward into deep blue river shadow. The quiet water stays smooth, dark, and utterly calm beneath the trailing stern. Your own breathing matches that long unbroken glide.
@@ -265,7 +272,7 @@
 [PAUSE|1.5]
 [081|NARRATOR_NATIVE_en_translate|0.82] You look at the white moon above the water. The stars stay still above.
 [PAUSE|2.5]
-[082|NARRATOR_NATIVE_en|0.82] Resting both forearms along the curved cedar beam, you feel lingering warmth inside polished wood balance the cool river draft. Gentle night air glides softly across your cheeks and lifts faint dry desert warmth from your hair. Distant palm fronds rustle softly somewhere along the invisible left bank before fading into water hush. Everything feels remarkably kind, even, and unstrained.
+[082|NARRATOR_NATIVE_en|0.82] Resting both forearms along the curved cedar beam, you feel lingering warmth inside polished wood balance the cool river draft. Gentle night air glides softly across your cheeks and lifts faint dry desert warmth from your hair. Distant palm fronds rustle softly somewhere along the invisible left bank before fading into water hush. Your shoulders stay loose and warm beside the smooth wooden beam.
 [PAUSE|1.5]
 [083|NARRATOR_NATIVE_en|0.82] A low cushioned bench tucked beneath the stern canopy holds plump linen bolsters woven in natural cream flax. Though soft and inviting, you remain standing beside the rail only one calm minute longer to breathe the clean river air. Cool dampness from moving water never turns chilly inside the sheltered stern alcove. Warm cedar walls keep the evening air comfortable and dry.
 [PAUSE|1.5]
@@ -279,7 +286,7 @@
 [PAUSE|1.5]
 [086|NARRATOR_NATIVE_en|0.82] Walking smoothly along soft woven reed mats toward the cabin wall, you notice how silent every step feels beneath your feet. Thick braided rushes cushion your heels completely without a rustle across the deck. Warm honey light spills gently out from beneath pale linen curtains hanging over the wide cabin entrance. That quiet threshold waits only three slow paces ahead.
 [PAUSE|1.5]
-[087|NARRATOR_NATIVE_en|0.82] Pausing halfway between the stern rail and the draped doorway, you glance up once more toward the silent canvas overhead. Still and pale in gentle breeze, the linen sail guides the whole vessel smoothly down the broad silver stream. Beneath your heels, steady current glides patiently past dark cedar planks toward peaceful midnight rest. Everything aboard moves effortlessly without your care.
+[087|NARRATOR_NATIVE_en|0.82] Pausing halfway between the stern rail and the draped doorway, you glance up once more toward the silent canvas overhead. Still and pale in gentle breeze, the linen sail guides the whole vessel smoothly down the broad silver stream. Beneath your heels, steady current glides patiently past dark cedar planks toward peaceful midnight rest. Warm amber light beckons gently from the draped doorway just ahead.
 [PAUSE|1.5]
 [087|NARRATOR_TARGET_es|0.75] La vela está quieta sobre tu cabeza. El río ancho lleva el barco.
 [PAUSE|1.5]
@@ -351,7 +358,7 @@
 [PAUSE|1.5]
 [107|NARRATOR_NATIVE_en|0.82] Should any quiet Spanish phrase float gently back across your mind, let it drift softly past like moonlight on smooth Nile ripples. You do not hold onto words, scenes, or hours anymore tonight. Crisp linen holds your cheek gently while cool woven fabric rests light across your resting limbs. Everything inside the quiet wooden cabin remains safe, warm, and utterly undisturbed.
 [PAUSE|1.5]
-[108|NARRATOR_NATIVE_en|0.82] Under painted ceiling stars and steady alabaster glow, the quiet royal barge glides peacefully onward down the silent Nile until dawn. Wrapped softly in fine Egyptian linen, nothing asks you to wake, stir, or think through the long dark hours ahead. Deep calm surrounds every cedar beam and resting breath cleanly. The quiet night river stays gentle, deep, and entirely yours.
+[108|NARRATOR_NATIVE_en|0.82] Under painted ceiling stars and steady alabaster glow, the quiet royal barge glides peacefully onward down the silent Nile until dawn. Wrapped softly in fine Egyptian linen, nothing asks you to wake, stir, or think through the long dark hours ahead. Deep calm surrounds every cedar beam and resting breath cleanly. Your eyes stay closed as slow Nile water carries the barge smoothly toward morning.
 [PAUSE|1.5]
 [108|NARRATOR_TARGET_es|0.75] Cierras los ojos en la noche serena. El silencio del río queda contigo.
 [PAUSE|1.5]
@@ -359,661 +366,897 @@
 [PAUSE|2.5]
 
 ## BLOCK: RECALL_1
+[IMAGE|01] First-person night view from sandstone pier steps flanked by two glowing bronze braziers looking across the dark moonlit Nile toward tall date palms and distant temple silhouettes, no people
 [109|NARRATOR_NATIVE_en|0.80] You stand atop a wide sandstone path sloping down toward the dark Nile. Cool dry air touches your brow after the hot day. Warm oil lamps shine ahead on a quiet pier.
 [PAUSE|2.0]
-[109|NARRATOR_TARGET_es|0.75] Estás arriba de un camino ancho de piedra que baja hacia el Nilo oscuro. Aire fresco y seco toca tu frente tras el día cálido. Lámparas cálidas de aceite brillan adelante en un muelle tranquilo.
+[109|NARRATOR_TARGET_es|0.75] Estás arriba de un camino ancho de piedra. El camino baja hacia el Nilo oscuro. Aire fresco y seco toca tu frente tras el día cálido. Lámparas cálidas brillan adelante en un muelle tranquilo.
 [PAUSE|2.0]
-[109|NARRATOR_TARGET_es_repeat|0.70] Estás arriba de un camino ancho de piedra que baja hacia el Nilo oscuro. Aire fresco y seco toca tu frente tras el día cálido. Lámparas cálidas de aceite brillan adelante en un muelle tranquilo.
+[109|NARRATOR_TARGET_es_repeat|0.70] Estás arriba de un camino ancho de piedra. El camino baja hacia el Nilo oscuro. Aire fresco y seco toca tu frente tras el día cálido. Lámparas cálidas brillan adelante en un muelle tranquilo.
 [PAUSE|4.0]
 [110|NARRATOR_NATIVE_en|0.80] Your reed sandals step lightly down the pale sandstone ramp. Smooth stone blocks still hold mild daytime warmth beneath your soles. Tiny drifts of river sand rest quietly along low ledges.
 [PAUSE|2.0]
-[110|NARRATOR_TARGET_es|0.75] Tus sandalias de junco pisan suaves la rampa pálida de piedra. Los bloques lisos guardan todavía calor tibio del día bajo tus pies. Pequeños montones de arena del río descansan en los bordes bajos.
+[110|NARRATOR_TARGET_es|0.75] Tus sandalias de junco pisan la rampa pálida de piedra. Los bloques lisos guardan calor suave del día. Poca arena del río descansa en los bordes bajos. Tus pasos siguen suaves hacia abajo.
 [PAUSE|2.0]
-[110|NARRATOR_TARGET_es_repeat|0.70] Tus sandalias de junco pisan suaves la rampa pálida de piedra. Los bloques lisos guardan todavía calor tibio del día bajo tus pies. Pequeños montones de arena del río descansan en los bordes bajos.
+[110|NARRATOR_TARGET_es_repeat|0.70] Tus sandalias de junco pisan la rampa pálida de piedra. Los bloques lisos guardan calor suave del día. Poca arena del río descansa en los bordes bajos. Tus pasos siguen suaves hacia abajo.
 [PAUSE|4.0]
 [111|NARRATOR_NATIVE_en|0.80] Tall date palms rise evenly along the left riverbank against deep indigo twilight. Curved green fronds rustle gently whenever a desert draft passes. Only palm leaves and slow water share the quiet bend.
 [PAUSE|2.0]
-[111|NARRATOR_TARGET_es|0.75] Palmas altas de dátil suben por la orilla izquierda contra el cielo oscuro. Hojas verdes curvas suenan suaves cuando pasa una brisa del desierto. Solo hojas de palma y agua lenta comparten la curva tranquila.
+[111|NARRATOR_TARGET_es|0.75] Palmas altas de dátil suben por la orilla izquierda. Detrás hay un cielo azul oscuro. Hojas verdes suenan suaves con la brisa del desierto. Solo hojas y agua lenta comparten la curva.
 [PAUSE|2.0]
-[111|NARRATOR_TARGET_es_repeat|0.70] Palmas altas de dátil suben por la orilla izquierda contra el cielo oscuro. Hojas verdes curvas suenan suaves cuando pasa una brisa del desierto. Solo hojas de palma y agua lenta comparten la curva tranquila.
+[111|NARRATOR_TARGET_es_repeat|0.70] Palmas altas de dátil suben por la orilla izquierda. Detrás hay un cielo azul oscuro. Hojas verdes suenan suaves con la brisa del desierto. Solo hojas y agua lenta comparten la curva.
 [PAUSE|4.0]
 [112|NARRATOR_NATIVE_en|0.80] You pause halfway down the gentle slope in cool river wind. Clear Egyptian night sky opens wide above eastern cliffs and western sand ridges. Everything along the quiet bank feels settled and calm.
 [PAUSE|2.0]
-[112|NARRATOR_TARGET_es|0.75] Paras a mitad de la bajada suave en el viento fresco del río. El cielo claro de noche se abre ancho sobre rocas al este y arena al oeste. Todo en la orilla tranquila está en calma.
+[112|NARRATOR_TARGET_es|0.75] Paras a mitad de la bajada suave en el viento fresco. El cielo claro de noche se abre ancho arriba. Hay rocas oscuras al este y arena al oeste. Todo en la orilla está en calma.
 [PAUSE|2.0]
-[112|NARRATOR_TARGET_es_repeat|0.70] Paras a mitad de la bajada suave en el viento fresco del río. El cielo claro de noche se abre ancho sobre rocas al este y arena al oeste. Todo en la orilla tranquila está en calma.
+[112|NARRATOR_TARGET_es_repeat|0.70] Paras a mitad de la bajada suave en el viento fresco. El cielo claro de noche se abre ancho arriba. Hay rocas oscuras al este y arena al oeste. Todo en la orilla está en calma.
 [PAUSE|4.0]
 [113|NARRATOR_NATIVE_en|0.80] Shallow stone steps curve past a low garden wall and quiet acacia shrubs. Pale feathery leaves fold shut for the night without moving. Dry earth smells cleanly of baked clay and river silt.
 [PAUSE|2.0]
-[113|NARRATOR_TARGET_es|0.75] Escalones bajos de piedra giran junto a un muro bajo de jardín y acacias quietas. Hojas pálidas se cierran para la noche sin moverse. La tierra seca huele limpio a barro cocido y barro del río.
+[113|NARRATOR_TARGET_es|0.75] Escalones bajos de piedra pasan junto a un muro bajo de jardín. Acacias quietas guardan sus hojas pálidas para la noche. La tierra seca huele limpio a barro cocido. Tus piernas bajan sin esfuerzo.
 [PAUSE|2.0]
-[113|NARRATOR_TARGET_es_repeat|0.70] Escalones bajos de piedra giran junto a un muro bajo de jardín y acacias quietas. Hojas pálidas se cierran para la noche sin moverse. La tierra seca huele limpio a barro cocido y barro del río.
+[113|NARRATOR_TARGET_es_repeat|0.70] Escalones bajos de piedra pasan junto a un muro bajo de jardín. Acacias quietas guardan sus hojas pálidas para la noche. La tierra seca huele limpio a barro cocido. Tus piernas bajan sin esfuerzo.
 [PAUSE|4.0]
 [114|NARRATOR_NATIVE_en|0.80] Green papyrus stems rise tall out of dark mud beside the lower landing. Slender stalks sway together as slow river swells pass their roots. Stepped white stone blocks reach smoothly into the dark current.
 [PAUSE|2.0]
-[114|NARRATOR_TARGET_es|0.75] Tallos verdes de papiro suben altos del barro oscuro junto al paso bajo. Tallos finos se mueven juntos mientras olas lentas pasan por sus raíces. Bloques blancos de piedra bajan suaves hasta el agua oscura.
+[114|NARRATOR_TARGET_es|0.75] Tallos verdes de papiro suben del barro oscuro junto al paso. Hojas finas se mueven juntas con olas lentas del río. Bloques blancos de piedra bajan hasta el agua oscura. El aire huele a junco fresco.
 [PAUSE|2.0]
-[114|NARRATOR_TARGET_es_repeat|0.70] Tallos verdes de papiro suben altos del barro oscuro junto al paso bajo. Tallos finos se mueven juntos mientras olas lentas pasan por sus raíces. Bloques blancos de piedra bajan suaves hasta el agua oscura.
+[114|NARRATOR_TARGET_es_repeat|0.70] Tallos verdes de papiro suben del barro oscuro junto al paso. Hojas finas se mueven juntas con olas lentas del río. Bloques blancos de piedra bajan hasta el agua oscura. El aire huele a junco fresco.
 [PAUSE|4.0]
 [115|NARRATOR_NATIVE_en|0.80] Two bronze braziers flank the pier entrance with quiet cedar embers. Soft orange glow lights carved lotus patterns along the stone rail. Thin wisps of sweet incense rise calmly beneath bright stars.
 [PAUSE|2.0]
-[115|NARRATOR_TARGET_es|0.75] Dos braseros de bronce están junto a la entrada con brasas calmas de cedro. Luz naranja suave ilumina flores de loto en la piedra. Hilos finos de incienso dulce suben tranquilos bajo estrellas claras.
+[115|NARRATOR_TARGET_es|0.75] Dos braseros de bronce están junto a la entrada del muelle. Guardan brasas calmas de cedro. Luz naranja ilumina flores de loto en la piedra. Hilos finos de incienso dulce suben bajo estrellas claras.
 [PAUSE|2.0]
-[115|NARRATOR_TARGET_es_repeat|0.70] Dos braseros de bronce están junto a la entrada con brasas calmas de cedro. Luz naranja suave ilumina flores de loto en la piedra. Hilos finos de incienso dulce suben tranquilos bajo estrellas claras.
+[115|NARRATOR_TARGET_es_repeat|0.70] Dos braseros de bronce están junto a la entrada del muelle. Guardan brasas calmas de cedro. Luz naranja ilumina flores de loto en la piedra. Hilos finos de incienso dulce suben bajo estrellas claras.
 [PAUSE|4.0]
 [116|NARRATOR_NATIVE_en|0.80] Your open hand brushes lightly across the wide sandstone pier parapet. Smooth stone blocks still keep gentle warmth from afternoon sun. Fine golden sand rests calmly inside ancient chisel lines beneath your fingers.
 [PAUSE|2.0]
-[116|NARRATOR_TARGET_es|0.75] Tu mano abierta roza suave la baranda ancha de piedra del muelle. Bloques lisos guardan todavía calor suave del sol de la tarde. Arena fina dorada descansa en líneas antiguas bajo tus dedos.
+[116|NARRATOR_TARGET_es|0.75] Tu mano abierta roza la baranda ancha de piedra. Los bloques lisos guardan calor suave del sol. Arena fina dorada descansa en líneas antiguas de piedra. El tacto firme calma tu paso.
 [PAUSE|2.0]
-[116|NARRATOR_TARGET_es_repeat|0.70] Tu mano abierta roza suave la baranda ancha de piedra del muelle. Bloques lisos guardan todavía calor suave del sol de la tarde. Arena fina dorada descansa en líneas antiguas bajo tus dedos.
+[116|NARRATOR_TARGET_es_repeat|0.70] Tu mano abierta roza la baranda ancha de piedra. Los bloques lisos guardan calor suave del sol. Arena fina dorada descansa en líneas antiguas de piedra. El tacto firme calma tu paso.
 [PAUSE|4.0]
 [117|NARRATOR_NATIVE_en|0.80] Stepping onto the long stone quay, you hear the Nile beneath your sandals. Dark water rolls steadily past pale submerged stone courses. Bright lamp reflections stretch and break softly across moving river ripples.
 [PAUSE|2.0]
-[117|NARRATOR_TARGET_es|0.75] Pisando el muelle largo de piedra, oyes el Nilo bajo tus sandalias. Agua oscura pasa firme junto a piedras pálidas bajo el agua. Reflejos de lámparas se estiran y rompen suaves sobre olas del río.
+[117|NARRATOR_TARGET_es|0.75] Sales al muelle largo de piedra sobre el río. Oyes el Nilo bajo tus sandalias. Agua oscura pasa junto a piedras pálidas. Reflejos de lámparas brillan y se rompen sobre olas suaves.
 [PAUSE|2.0]
-[117|NARRATOR_TARGET_es_repeat|0.70] Pisando el muelle largo de piedra, oyes el Nilo bajo tus sandalias. Agua oscura pasa firme junto a piedras pálidas bajo el agua. Reflejos de lámparas se estiran y rompen suaves sobre olas del río.
+[117|NARRATOR_TARGET_es_repeat|0.70] Sales al muelle largo de piedra sobre el río. Oyes el Nilo bajo tus sandalias. Agua oscura pasa junto a piedras pálidas. Reflejos de lámparas brillan y se rompen sobre olas suaves.
 [PAUSE|4.0]
 [118|NARRATOR_NATIVE_en|0.80] A slender royal barge of dark cedar rests moored beside the limestone wall. Its curved prow and high stern lift carved lotus ends tipped in gold. Broad ivory linen awnings shade the quiet central deck.
 [PAUSE|2.0]
-[118|NARRATOR_TARGET_es|0.75] Un barco real fino de cedro oscuro descansa atado junto al muro blanco. Su proa curva y popa alta muestran flores de loto con oro. Toldos anchos de tela blanca cubren la cubierta central.
+[118|NARRATOR_TARGET_es|0.75] Un barco real de cedro oscuro descansa junto al muro blanco. Su proa curva y popa alta muestran flores de loto con oro. Toldos anchos de tela blanca cubren el centro. El barco espera tranquilo.
 [PAUSE|2.0]
-[118|NARRATOR_TARGET_es_repeat|0.70] Un barco real fino de cedro oscuro descansa atado junto al muro blanco. Su proa curva y popa alta muestran flores de loto con oro. Toldos anchos de tela blanca cubren la cubierta central.
+[118|NARRATOR_TARGET_es_repeat|0.70] Un barco real de cedro oscuro descansa junto al muro blanco. Su proa curva y popa alta muestran flores de loto con oro. Toldos anchos de tela blanca cubren el centro. El barco espera tranquilo.
 [PAUSE|4.0]
 [119|NARRATOR_NATIVE_en|0.80] You walk slowly beside the balanced wooden hull resting along the pier. Alabaster oil lamps spill warm milky glow over polished cedar planks. Gentle river current nudges the hull lightly without a single knock.
 [PAUSE|2.0]
-[119|NARRATOR_TARGET_es|0.75] Caminas despacio junto al casco equilibrado de madera cerca del muelle. Lámparas de alabastro dan luz cálida blanca sobre tablas de cedro. La corriente suave toca el barco ligero sin ningún golpe.
+[119|NARRATOR_TARGET_es|0.75] Caminas despacio junto al casco equilibrado de madera. Lámparas de alabastro dan luz cálida blanca sobre tablas de cedro. La corriente suave toca el barco ligero. No se oye ningún golpe.
 [PAUSE|2.0]
-[119|NARRATOR_TARGET_es_repeat|0.70] Caminas despacio junto al casco equilibrado de madera cerca del muelle. Lámparas de alabastro dan luz cálida blanca sobre tablas de cedro. La corriente suave toca el barco ligero sin ningún golpe.
+[119|NARRATOR_TARGET_es_repeat|0.70] Caminas despacio junto al casco equilibrado de madera. Lámparas de alabastro dan luz cálida blanca sobre tablas de cedro. La corriente suave toca el barco ligero. No se oye ningún golpe.
 [PAUSE|4.0]
 [120|NARRATOR_NATIVE_en|0.80] Pausing beside a granite mooring post, you look into dark circling eddies. Cool water smells gently of distant stone cataracts and green river fields. Silver stars gleam cleanly inside each slow swirl below.
 [PAUSE|2.0]
-[120|NARRATOR_TARGET_es|0.75] Paras junto a un poste de granito y miras círculos oscuros en el agua. El agua fresca huele suave a piedras lejanas y campos verdes. Estrellas de plata brillan limpias en cada giro lento abajo.
+[120|NARRATOR_TARGET_es|0.75] Paras junto a un poste de granito en el borde. Miras círculos oscuros en el agua del río. El agua fresca huele a piedras lejanas y campos verdes. Estrellas de plata brillan en cada giro.
 [PAUSE|2.0]
-[120|NARRATOR_TARGET_es_repeat|0.70] Paras junto a un poste de granito y miras círculos oscuros en el agua. El agua fresca huele suave a piedras lejanas y campos verdes. Estrellas de plata brillan limpias en cada giro lento abajo.
+[120|NARRATOR_TARGET_es_repeat|0.70] Paras junto a un poste de granito en el borde. Miras círculos oscuros en el agua del río. El agua fresca huele a piedras lejanas y campos verdes. Estrellas de plata brillan en cada giro.
 [PAUSE|4.0]
 [121|NARRATOR_NATIVE_en|0.80] Dark river water flows steadily past the stone quay at an easy pace. Smooth waves fold silently around the carved wooden rudder and glide onward. You stand completely still while listening to that patient stream.
 [PAUSE|2.0]
-[121|NARRATOR_TARGET_es|0.75] El agua oscura del río corre firme junto al muelle con calma. Olas lisas pasan sin ruido por el timón de madera y siguen adelante. Estás del todo quieto escuchando esa corriente paciente.
+[121|NARRATOR_TARGET_es|0.75] El agua oscura del río corre firme junto al muelle. Olas lisas pasan sin ruido por el timón de madera. Estás del todo quieto en la piedra. Escuchas esa corriente lenta y paciente.
 [PAUSE|2.0]
-[121|NARRATOR_TARGET_es_repeat|0.70] El agua oscura del río corre firme junto al muelle con calma. Olas lisas pasan sin ruido por el timón de madera y siguen adelante. Estás del todo quieto escuchando esa corriente paciente.
+[121|NARRATOR_TARGET_es_repeat|0.70] El agua oscura del río corre firme junto al muelle. Olas lisas pasan sin ruido por el timón de madera. Estás del todo quieto en la piedra. Escuchas esa corriente lenta y paciente.
 [PAUSE|4.0]
+[IMAGE|02] First-person night view of a cedar gangplank leading from a sandstone quay onto a moored Egyptian royal barge with carved lotus prow, painted cabin, and an alabaster oil lamp glowing beside the pier rail, no people
 [122|NARRATOR_NATIVE_en|0.80] A wide cedar gangplank leads cleanly from the top stone step onto the deck. Braided flax ropes border low wooden rails on either side. Dry cedar smells faintly of sweet resin and warm beeswax.
 [PAUSE|2.0]
-[122|NARRATOR_TARGET_es|0.75] Una tabla ancha de cedro va limpia desde el escalón alto hasta la cubierta. Cuerdas trenzadas de lino siguen por barandas bajas de madera. El cedro seco huele suave a resina dulce y cera tibia.
+[122|NARRATOR_TARGET_es|0.75] Una tabla ancha de cedro va del escalón alto a la cubierta. Cuerdas trenzadas de lino siguen por barandas bajas. El cedro seco huele a resina dulce y cera tibia. Luz cálida espera adelante.
 [PAUSE|2.0]
-[122|NARRATOR_TARGET_es_repeat|0.70] Una tabla ancha de cedro va limpia desde el escalón alto hasta la cubierta. Cuerdas trenzadas de lino siguen por barandas bajas de madera. El cedro seco huele suave a resina dulce y cera tibia.
+[122|NARRATOR_TARGET_es_repeat|0.70] Una tabla ancha de cedro va del escalón alto a la cubierta. Cuerdas trenzadas de lino siguen por barandas bajas. El cedro seco huele a resina dulce y cera tibia. Luz cálida espera adelante.
 [PAUSE|4.0]
 [123|NARRATOR_NATIVE_en|0.80] One sandal rests lightly on the flat cedar plank above dark water. Not a wobble or creak answers your step as you cross forward. Cool river air rises lightly beneath your heels onto the barge.
 [PAUSE|2.0]
-[123|NARRATOR_TARGET_es|0.75] Una sandalia pisa suave sobre la tabla plana de cedro sobre el agua oscura. Ningún ruido responde a tu paso mientras cruzas adelante. Aire fresco del río sube ligero bajo tus pies hacia el barco.
+[123|NARRATOR_TARGET_es|0.75] Una sandalia pisa suave la tabla plana de cedro. Ningún ruido responde a tu paso sobre el agua oscura. Aire fresco del río sube ligero bajo tus pies. Entras sin esfuerzo al barco real.
 [PAUSE|2.0]
-[123|NARRATOR_TARGET_es_repeat|0.70] Una sandalia pisa suave sobre la tabla plana de cedro sobre el agua oscura. Ningún ruido responde a tu paso mientras cruzas adelante. Aire fresco del río sube ligero bajo tus pies hacia el barco.
+[123|NARRATOR_TARGET_es_repeat|0.70] Una sandalia pisa suave la tabla plana de cedro. Ningún ruido responde a tu paso sobre el agua oscura. Aire fresco del río sube ligero bajo tus pies. Entras sin esfuerzo al barco real.
 [PAUSE|4.0]
 [124|NARRATOR_NATIVE_en|0.80] Clean cedar planking welcomes your soles with dry steady warmth aboard the vessel. Behind you, the stone pier fades quietly into tall palm shadow. Neatly coiled hemp ropes rest smoothly beside low wooden cleats.
 [PAUSE|2.0]
-[124|NARRATOR_TARGET_es|0.75] Tablas limpias de cedro reciben tus pies con calor seco y firme en el barco. Detrás de ti, el muelle de piedra queda en sombra alta de palmas. Cuerdas ordenadas descansan lisas junto a piezas de madera.
+[124|NARRATOR_TARGET_es|0.75] Tablas limpias de cedro reciben tus pies con calor seco. Detrás de ti el muelle de piedra queda en sombra de palmas. Cuerdas ordenadas descansan junto a piezas bajas de madera. La cubierta se abre amplia.
 [PAUSE|2.0]
-[124|NARRATOR_TARGET_es_repeat|0.70] Tablas limpias de cedro reciben tus pies con calor seco y firme en el barco. Detrás de ti, el muelle de piedra queda en sombra alta de palmas. Cuerdas ordenadas descansan lisas junto a piezas de madera.
+[124|NARRATOR_TARGET_es_repeat|0.70] Tablas limpias de cedro reciben tus pies con calor seco. Detrás de ti el muelle de piedra queda en sombra de palmas. Cuerdas ordenadas descansan junto a piezas bajas de madera. La cubierta se abre amplia.
 [PAUSE|4.0]
 [125|NARRATOR_NATIVE_en|0.80] An alabaster oil lamp sits inside a bronze ring beside the deck rail. Pale stone glows like warm honey around a steady yellow flame. Soft golden light bathes clean wooden planks across the forward deck.
 [PAUSE|2.0]
-[125|NARRATOR_TARGET_es|0.75] Una lámpara de alabastro está dentro de un aro de bronce junto a la baranda. La piedra pálida brilla como miel tibia alrededor de una llama firme. Luz suave dorada baña tablas limpias de madera adelante.
+[125|NARRATOR_TARGET_es|0.75] Una lámpara de alabastro está dentro de un aro de bronce. Descansa junto a la baranda de entrada. La piedra pálida brilla como miel tibia. Luz dorada baña las tablas limpias adelante.
 [PAUSE|2.0]
-[125|NARRATOR_TARGET_es_repeat|0.70] Una lámpara de alabastro está dentro de un aro de bronce junto a la baranda. La piedra pálida brilla como miel tibia alrededor de una llama firme. Luz suave dorada baña tablas limpias de madera adelante.
+[125|NARRATOR_TARGET_es_repeat|0.70] Una lámpara de alabastro está dentro de un aro de bronce. Descansa junto a la baranda de entrada. La piedra pálida brilla como miel tibia. Luz dorada baña las tablas limpias adelante.
 [PAUSE|4.0]
 [126|NARRATOR_NATIVE_en|0.80] Mooring ropes slip silently off their stone posts onto the resting cedar deck. Smooth Nile current catches the curved bow and turns it downstream. Your quiet night voyage begins without a single sound.
 [PAUSE|2.0]
-[126|NARRATOR_TARGET_es|0.75] Las cuerdas salen sin ruido de los postes hacia la cubierta quieta de cedro. La corriente suave toma la proa curva y la lleva río abajo. Tu viaje tranquilo de noche empieza sin ningún sonido.
+[126|NARRATOR_TARGET_es|0.75] Las cuerdas caen sin ruido desde los postes de piedra. Caen sobre la cubierta quieta de cedro. La corriente suave toma la proa curva hacia el río. Tu viaje tranquilo de noche empieza.
 [PAUSE|2.0]
-[126|NARRATOR_TARGET_es_repeat|0.70] Las cuerdas salen sin ruido de los postes hacia la cubierta quieta de cedro. La corriente suave toma la proa curva y la lleva río abajo. Tu viaje tranquilo de noche empieza sin ningún sonido.
+[126|NARRATOR_TARGET_es_repeat|0.70] Las cuerdas caen sin ruido desde los postes de piedra. Caen sobre la cubierta quieta de cedro. La corriente suave toma la proa curva hacia el río. Tu viaje tranquilo de noche empieza.
 [PAUSE|4.0]
+[IMAGE|03] First-person night view along the polished cedar deck of a royal Nile barge looking past a gold-inlaid mast collar and unfurled linen sail toward the gilded lotus prow under a crescent moon, no people
 [127|NARRATOR_NATIVE_en|0.80] The royal barge glides freely down the quiet center of the Nile. Smooth cedar planks fitted with wooden pegs stretch cleanly beneath your feet. High overhead, a slender mast rises calmly toward early night stars.
 [PAUSE|2.0]
-[127|NARRATOR_TARGET_es|0.75] El barco real avanza libre por el centro calmo del Nilo. Tablas lisas de cedro unidas con madera van limpias bajo tus pies. Arriba, un mástil fino sube tranquilo hacia las primeras estrellas.
+[127|NARRATOR_TARGET_es|0.75] El barco real avanza libre por el centro del Nilo. Tablas lisas de cedro van limpias bajo tus pies. Arriba un mástil fino sube hacia las estrellas. Lámparas tibias iluminan las vigas.
 [PAUSE|2.0]
-[127|NARRATOR_TARGET_es_repeat|0.70] El barco real avanza libre por el centro calmo del Nilo. Tablas lisas de cedro unidas con madera van limpias bajo tus pies. Arriba, un mástil fino sube tranquilo hacia las primeras estrellas.
+[127|NARRATOR_TARGET_es_repeat|0.70] El barco real avanza libre por el centro del Nilo. Tablas lisas de cedro van limpias bajo tus pies. Arriba un mástil fino sube hacia las estrellas. Lámparas tibias iluminan las vigas.
 [PAUSE|4.0]
 [128|NARRATOR_NATIVE_en|0.80] Walking toward the curved prow, you slide your palm over smooth cedar wood. Dry sun-warmed timber feels polished and solid beneath your relaxed fingers. Dark river water parts silently in two lines beside the hull.
 [PAUSE|2.0]
-[128|NARRATOR_TARGET_es|0.75] Caminas hacia la proa curva y pasas tu palma por madera lisa de cedro. La madera seca está pulida y firme bajo tus dedos sueltos. Agua oscura del río se abre sin ruido en dos líneas junto al casco.
+[128|NARRATOR_TARGET_es|0.75] Caminas hacia la proa curva del barco. Pasas tu palma por madera lisa de cedro. La madera seca está pulida y firme bajo tus dedos. Agua oscura se abre en dos líneas sin ruido.
 [PAUSE|2.0]
-[128|NARRATOR_TARGET_es_repeat|0.70] Caminas hacia la proa curva y pasas tu palma por madera lisa de cedro. La madera seca está pulida y firme bajo tus dedos sueltos. Agua oscura del río se abre sin ruido en dos líneas junto al casco.
+[128|NARRATOR_TARGET_es_repeat|0.70] Caminas hacia la proa curva del barco. Pasas tu palma por madera lisa de cedro. La madera seca está pulida y firme bajo tus dedos. Agua oscura se abre en dos líneas sin ruido.
 [PAUSE|4.0]
 [129|NARRATOR_NATIVE_en|0.80] At the forward platform stands a tall carved lotus tipped in bright gold. Thin beaten leaf catches pale starlight and warm oil-lamp reflections together. Beneath the high wooden bow, dark water glides without splashing upward.
 [PAUSE|2.0]
-[129|NARRATOR_TARGET_es|0.75] En la parte delantera hay un loto alto tallado con oro brillante. Láminas finas toman luz pálida de estrellas y reflejos tibios de lámpara. Bajo la proa alta de madera, el agua oscura pasa sin salpicar.
+[129|NARRATOR_TARGET_es|0.75] En la plataforma delantera hay un loto alto de oro. Láminas finas toman luz de estrellas y reflejos de lámpara. Bajo la proa alta el agua oscura pasa limpia. La cubierta queda del todo seca.
 [PAUSE|2.0]
-[129|NARRATOR_TARGET_es_repeat|0.70] En la parte delantera hay un loto alto tallado con oro brillante. Láminas finas toman luz pálida de estrellas y reflejos tibios de lámpara. Bajo la proa alta de madera, el agua oscura pasa sin salpicar.
+[129|NARRATOR_TARGET_es_repeat|0.70] En la plataforma delantera hay un loto alto de oro. Láminas finas toman luz de estrellas y reflejos de lámpara. Bajo la proa alta el agua oscura pasa limpia. La cubierta queda del todo seca.
 [PAUSE|4.0]
 [130|NARRATOR_NATIVE_en|0.80] Cool northern desert air flows steadily across the open Nile channel. Your light linen tunic stirs gently around your ankles without bringing chill. Dark palm crowns draw a low border beneath bright evening stars.
 [PAUSE|2.0]
-[130|NARRATOR_TARGET_es|0.75] Aire fresco del desierto norte corre firme por el canal abierto del Nilo. Tu túnica ligera de lino se mueve suave por tus tobillos sin frío. Copas oscuras de palmas hacen un borde bajo las estrellas claras.
+[130|NARRATOR_TARGET_es|0.75] Aire fresco del desierto norte corre por el río abierto. Tu túnica ligera de lino se mueve suave sin frío. Copas oscuras de palmas hacen un borde bajo las estrellas. Respiras hondo y calmo.
 [PAUSE|2.0]
-[130|NARRATOR_TARGET_es_repeat|0.70] Aire fresco del desierto norte corre firme por el canal abierto del Nilo. Tu túnica ligera de lino se mueve suave por tus tobillos sin frío. Copas oscuras de palmas hacen un borde bajo las estrellas claras.
+[130|NARRATOR_TARGET_es_repeat|0.70] Aire fresco del desierto norte corre por el río abierto. Tu túnica ligera de lino se mueve suave sin frío. Copas oscuras de palmas hacen un borde bajo las estrellas. Respiras hondo y calmo.
 [PAUSE|4.0]
 [131|NARRATOR_NATIVE_en|0.80] You stroll back past two dry woven reed mats beside the mast base. Ahead rises the painted wooden cabin framed by slender pillars and linen curtains. Everything along the quiet deck rests clean and unhurried.
 [PAUSE|2.0]
-[131|NARRATOR_TARGET_es|0.75] Vuelves pasando dos esteras secas de junco junto a la base del mástil. Adelante sube la cabina pintada de madera con pilares finos y cortinas de lino. Todo en la cubierta tranquila descansa limpio y sin prisa.
+[131|NARRATOR_TARGET_es|0.75] Vuelves por la cubierta y pasas dos esteras secas de junco. Adelante sube la cabina pintada de madera. Tiene pilares finos y cortinas claras de lino. Todo en la cubierta descansa limpio y calmo.
 [PAUSE|2.0]
-[131|NARRATOR_TARGET_es_repeat|0.70] Vuelves pasando dos esteras secas de junco junto a la base del mástil. Adelante sube la cabina pintada de madera con pilares finos y cortinas de lino. Todo en la cubierta tranquila descansa limpio y sin prisa.
+[131|NARRATOR_TARGET_es_repeat|0.70] Vuelves por la cubierta y pasas dos esteras secas de junco. Adelante sube la cabina pintada de madera. Tiene pilares finos y cortinas claras de lino. Todo en la cubierta descansa limpio y calmo.
 [PAUSE|4.0]
 [132|NARRATOR_NATIVE_en|0.80] Painted blue river lilies and calm waves trace the outer wooden cabin frieze. Soft ochre gold gleams wherever warm alabaster lamp rays touch pale gesso. Simple rhythmic curves soothe your eyes cleanly as you pass.
 [PAUSE|2.0]
-[132|NARRATOR_TARGET_es|0.75] Flores azules pintadas y olas calmas siguen por el borde de madera de la cabina. Oro ocre suave brilla donde la luz de alabastro toca la madera clara. Líneas simples calman tus ojos mientras pasas.
+[132|NARRATOR_TARGET_es|0.75] Flores azules pintadas y olas calmas siguen por la cabina. Oro ocre brilla donde llega la luz de alabastro. No paras en cada línea pintada. Formas simples calman tus ojos al pasar.
 [PAUSE|2.0]
-[132|NARRATOR_TARGET_es_repeat|0.70] Flores azules pintadas y olas calmas siguen por el borde de madera de la cabina. Oro ocre suave brilla donde la luz de alabastro toca la madera clara. Líneas simples calman tus ojos mientras pasas.
+[132|NARRATOR_TARGET_es_repeat|0.70] Flores azules pintadas y olas calmas siguen por la cabina. Oro ocre brilla donde llega la luz de alabastro. No paras en cada línea pintada. Formas simples calman tus ojos al pasar.
 [PAUSE|4.0]
 [133|NARRATOR_NATIVE_en|0.80] A bronze collar inlaid with gold clasps the tall cedar mast cleanly. Warm yellow lamp light gleams along curved metal beside quiet deck beams. Not a single ring rattles as the wooden barge moves onward.
 [PAUSE|2.0]
-[133|NARRATOR_TARGET_es|0.75] Un aro de bronce con oro sujeta limpio el mástil alto de cedro. Luz amarilla tibia de lámpara brilla sobre el metal curvo junto a las vigas. Ningún aro suena mientras el barco de madera sigue adelante.
+[133|NARRATOR_TARGET_es|0.75] Un aro de bronce con oro sujeta el mástil alto de cedro. Luz amarilla de lámpara brilla sobre el metal curvo. Ningún aro suena en la madera. Todo el barco mantiene un equilibrio silencioso.
 [PAUSE|2.0]
-[133|NARRATOR_TARGET_es_repeat|0.70] Un aro de bronce con oro sujeta limpio el mástil alto de cedro. Luz amarilla tibia de lámpara brilla sobre el metal curvo junto a las vigas. Ningún aro suena mientras el barco de madera sigue adelante.
+[133|NARRATOR_TARGET_es_repeat|0.70] Un aro de bronce con oro sujeta el mástil alto de cedro. Luz amarilla de lámpara brilla sobre el metal curvo. Ningún aro suena en la madera. Todo el barco mantiene un equilibrio silencioso.
 [PAUSE|4.0]
 [134|NARRATOR_NATIVE_en|0.80] Up the cedar mast, pale wooden yards wait above your head. Tightly folded coils of cream linen rest neatly along the high spar. Smooth Nile current guides the quiet hull forward alone.
 [PAUSE|2.0]
-[134|NARRATOR_TARGET_es|0.75] Arriba en el mástil fino de cedro, maderas largas esperan sobre tu cabeza. Rollos ordenados de tela crema de lino descansan sobre el palo alto. La corriente suave del Nilo lleva sola el casco tranquilo.
+[134|NARRATOR_TARGET_es|0.75] Arriba en el mástil de cedro esperan palos largos de madera. Rollos ordenados de lino crema descansan en lo alto. Pronto una brisa suave llena la tela. Ahora solo la corriente lleva el casco.
 [PAUSE|2.0]
-[134|NARRATOR_TARGET_es_repeat|0.70] Arriba en el mástil fino de cedro, maderas largas esperan sobre tu cabeza. Rollos ordenados de tela crema de lino descansan sobre el palo alto. La corriente suave del Nilo lleva sola el casco tranquilo.
+[134|NARRATOR_TARGET_es_repeat|0.70] Arriba en el mástil de cedro esperan palos largos de madera. Rollos ordenados de lino crema descansan en lo alto. Pronto una brisa suave llena la tela. Ahora solo la corriente lleva el casco.
 [PAUSE|4.0]
 [135|NARRATOR_NATIVE_en|0.80] Braided linen ropes lower cleanly as steady night air grows across the bend. Unfurled folds of white cloth drop beneath the broad spar. Pale fabric catches warm amber glow like soft mist.
 [PAUSE|2.0]
-[135|NARRATOR_TARGET_es|0.75] Cuerdas trenzadas de lino bajan cuando el aire firme de noche crece en la curva. Pliegues de tela blanca caen limpios bajo el palo ancho. La tela pálida toma luz ámbar de las lámparas como niebla suave.
+[135|NARRATOR_TARGET_es|0.75] El aire firme de noche crece en la curva del río. Cuerdas trenzadas de lino bajan limpias por el mástil. Pliegues de tela blanca caen bajo el palo ancho. La tela toma luz ámbar como niebla suave.
 [PAUSE|2.0]
-[135|NARRATOR_TARGET_es_repeat|0.70] Cuerdas trenzadas de lino bajan cuando el aire firme de noche crece en la curva. Pliegues de tela blanca caen limpios bajo el palo ancho. La tela pálida toma luz ámbar de las lámparas como niebla suave.
+[135|NARRATOR_TARGET_es_repeat|0.70] El aire firme de noche crece en la curva del río. Cuerdas trenzadas de lino bajan limpias por el mástil. Pliegues de tela blanca caen bajo el palo ancho. La tela toma luz ámbar como niebla suave.
 [PAUSE|4.0]
+[IMAGE|04] First-person night view from midships deck looking beneath the glowing white linen sail past a tall clay water amphora in a wooden tripod stand and a mast oil lamp toward the starry Milky Way over the Nile, no people
 [136|NARRATOR_NATIVE_en|0.80] Mild evening breeze fills the wide square sail into one calm curve. Soft woven flax hums lightly without straining any wooden rope. Under your feet, the cedar deck glides forward without noise.
 [PAUSE|2.0]
-[136|NARRATOR_TARGET_es|0.75] Brisa tibia de noche llena la vela ancha cuadrada en una curva calma. El lino suave suena bajo sin forzar ninguna cuerda de madera. Bajo tus pies, la cubierta de cedro gana un paso firme sin ruido.
+[136|NARRATOR_TARGET_es|0.75] Brisa tibia de noche llena la vela ancha cuadrada. La tela forma una curva calma arriba. El lino suave suena bajo sin forzar cuerdas. Bajo tus pies la cubierta gana un paso firme.
 [PAUSE|2.0]
-[136|NARRATOR_TARGET_es_repeat|0.70] Brisa tibia de noche llena la vela ancha cuadrada en una curva calma. El lino suave suena bajo sin forzar ninguna cuerda de madera. Bajo tus pies, la cubierta de cedro gana un paso firme sin ruido.
+[136|NARRATOR_TARGET_es_repeat|0.70] Brisa tibia de noche llena la vela ancha cuadrada. La tela forma una curva calma arriba. El lino suave suena bajo sin forzar cuerdas. Bajo tus pies la cubierta gana un paso firme.
 [PAUSE|4.0]
 [137|NARRATOR_NATIVE_en|0.80] Beneath the broad yardarm, you watch cream linen glow against indigo stars. Fine woven threads appear clearly where warm lamp rays reach the hem. Cool river wind passes the sail onto your cheeks.
 [PAUSE|2.0]
-[137|NARRATOR_TARGET_es|0.75] Bajo el palo ancho, miras el lino crema brillar contra estrellas oscuras. Hilos finos se ven claros donde la luz de lámpara toca el borde bajo. Viento fresco del río pasa por la vela hacia tus mejillas.
+[137|NARRATOR_TARGET_es|0.75] Estás bajo el palo ancho de madera. Miras el lino crema brillar contra estrellas oscuras. Hilos finos se ven claros con la luz tibia. Viento fresco del río toca tus mejillas.
 [PAUSE|2.0]
-[137|NARRATOR_TARGET_es_repeat|0.70] Bajo el palo ancho, miras el lino crema brillar contra estrellas oscuras. Hilos finos se ven claros donde la luz de lámpara toca el borde bajo. Viento fresco del río pasa por la vela hacia tus mejillas.
+[137|NARRATOR_TARGET_es_repeat|0.70] Estás bajo el palo ancho de madera. Miras el lino crema brillar contra estrellas oscuras. Hilos finos se ven claros con la luz tibia. Viento fresco del río toca tus mejillas.
 [PAUSE|4.0]
 [138|NARRATOR_NATIVE_en|0.80] Near the mast base, you feel calm wind lift through solid wood. Not a tremor shakes the dry cedar deck beneath your relaxed heels. Pale cloth holds the gentle night breeze effortlessly.
 [PAUSE|2.0]
-[138|NARRATOR_TARGET_es|0.75] Cerca de la base del mástil, sientes el viento calmo subir por la madera sólida. Ningún temblor toca la cubierta seca de cedro bajo tus talones sueltos. La tela pálida sostiene la brisa suave de noche sin esfuerzo.
+[138|NARRATOR_TARGET_es|0.75] Das un paso cerca de la base del mástil. Sientes el viento calmo subir por la madera sólida. Ningún temblor toca la cubierta seca de cedro. La tela pálida sostiene la brisa sin esfuerzo.
 [PAUSE|2.0]
-[138|NARRATOR_TARGET_es_repeat|0.70] Cerca de la base del mástil, sientes el viento calmo subir por la madera sólida. Ningún temblor toca la cubierta seca de cedro bajo tus talones sueltos. La tela pálida sostiene la brisa suave de noche sin esfuerzo.
+[138|NARRATOR_TARGET_es_repeat|0.70] Das un paso cerca de la base del mástil. Sientes el viento calmo subir por la madera sólida. Ningún temblor toca la cubierta seca de cedro. La tela pálida sostiene la brisa sin esfuerzo.
 [PAUSE|4.0]
 [139|NARRATOR_NATIVE_en|0.80] You lean both arms on the warm western cedar rail over dark water. Wide Nile swells mirror bright starlight in silver lines beside the hull. Distant mudbrick village walls sleep beneath riverbank trees.
 [PAUSE|2.0]
-[139|NARRATOR_TARGET_es|0.75] Apoyas ambos brazos en la baranda tibia de cedro oeste sobre el agua oscura. Olas anchas del Nilo reflejan luz de estrellas en líneas plateadas junto al casco. Muros lejanos de barro duermen sin ruido bajo árboles de la orilla.
+[139|NARRATOR_TARGET_es|0.75] Apoyas ambos brazos en la baranda tibia del lado oeste. Olas anchas del Nilo reflejan estrellas en líneas plateadas. Muros lejanos de barro duermen bajo árboles de la orilla. Todo el valle queda quieto.
 [PAUSE|2.0]
-[139|NARRATOR_TARGET_es_repeat|0.70] Apoyas ambos brazos en la baranda tibia de cedro oeste sobre el agua oscura. Olas anchas del Nilo reflejan luz de estrellas en líneas plateadas junto al casco. Muros lejanos de barro duermen sin ruido bajo árboles de la orilla.
+[139|NARRATOR_TARGET_es_repeat|0.70] Apoyas ambos brazos en la baranda tibia del lado oeste. Olas anchas del Nilo reflejan estrellas en líneas plateadas. Muros lejanos de barro duermen bajo árboles de la orilla. Todo el valle queda quieto.
 [PAUSE|4.0]
 [140|NARRATOR_NATIVE_en|0.80] Tiny pale eddies curl quietly away from smooth cedar planks below your arm. That continuous water hush sounds like soft cloth over river sand. Your calm breathing follows two ripples passing the hull.
 [PAUSE|2.0]
-[140|NARRATOR_TARGET_es|0.75] Giros pequeños y pálidos salen sin ruido de las tablas lisas de cedro bajo tu brazo. Ese sonido continuo del agua parece tela suave sobre arena del río. Tu respiración calma sigue dos olas que pasan el casco.
+[140|NARRATOR_TARGET_es|0.75] Giros pequeños y pálidos salen de las tablas lisas de cedro. Ese sonido continuo del agua parece tela sobre arena. Tu respiración calma sigue dos olas junto al casco. Mirar el agua vacía tu mente.
 [PAUSE|2.0]
-[140|NARRATOR_TARGET_es_repeat|0.70] Giros pequeños y pálidos salen sin ruido de las tablas lisas de cedro bajo tu brazo. Ese sonido continuo del agua parece tela suave sobre arena del río. Tu respiración calma sigue dos olas que pasan el casco.
+[140|NARRATOR_TARGET_es_repeat|0.70] Giros pequeños y pálidos salen de las tablas lisas de cedro. Ese sonido continuo del agua parece tela sobre arena. Tu respiración calma sigue dos olas junto al casco. Mirar el agua vacía tu mente.
 [PAUSE|4.0]
 [141|NARRATOR_NATIVE_en|0.80] A tall clay jar stands inside a wooden stand beside the mast. Cool filtered Nile water waits safely under a clean linen cover. Soft damp clay scent blends with dry cedar and breeze.
 [PAUSE|2.0]
-[141|NARRATOR_TARGET_es|0.75] Una jarra alta de barro está dentro de un soporte de madera junto al mástil. Agua fresca filtrada del Nilo espera segura bajo tela limpia de lino. Olor suave de barro húmedo se junta con cedro seco y brisa.
+[141|NARRATOR_TARGET_es|0.75] Junto al mástil hay una jarra alta de barro. Descansa dentro de un soporte de madera. Agua fresca del Nilo espera bajo tela limpia de lino. Olor suave de barro húmedo se junta con cedro seco.
 [PAUSE|2.0]
-[141|NARRATOR_TARGET_es_repeat|0.70] Una jarra alta de barro está dentro de un soporte de madera junto al mástil. Agua fresca filtrada del Nilo espera segura bajo tela limpia de lino. Olor suave de barro húmedo se junta con cedro seco y brisa.
+[141|NARRATOR_TARGET_es_repeat|0.70] Junto al mástil hay una jarra alta de barro. Descansa dentro de un soporte de madera. Agua fresca del Nilo espera bajo tela limpia de lino. Olor suave de barro húmedo se junta con cedro seco.
 [PAUSE|4.0]
 [142|NARRATOR_NATIVE_en|0.80] Overhead, the square linen sail keeps its steady curve against dark sky. Amber lamp light warms the lower cloth before yielding to blue starlight. Between deck and stars, the whole boat feels safe.
 [PAUSE|2.0]
-[142|NARRATOR_TARGET_es|0.75] Arriba, la vela cuadrada de lino guarda su curva firme contra el cielo oscuro. Luz ámbar calienta la tela baja antes de pasar a luz azul de estrellas. Entre cubierta y estrellas, todo el barco está muy seguro.
+[142|NARRATOR_TARGET_es|0.75] Arriba la vela cuadrada de lino guarda su curva firme. Luz ámbar calienta la parte baja de la tela. Arriba pasa a luz azul de estrellas. Entre cubierta y cielo todo el barco está seguro.
 [PAUSE|2.0]
-[142|NARRATOR_TARGET_es_repeat|0.70] Arriba, la vela cuadrada de lino guarda su curva firme contra el cielo oscuro. Luz ámbar calienta la tela baja antes de pasar a luz azul de estrellas. Entre cubierta y estrellas, todo el barco está muy seguro.
+[142|NARRATOR_TARGET_es_repeat|0.70] Arriba la vela cuadrada de lino guarda su curva firme. Luz ámbar calienta la parte baja de la tela. Arriba pasa a luz azul de estrellas. Entre cubierta y cielo todo el barco está seguro.
 [PAUSE|4.0]
 [143|NARRATOR_NATIVE_en|0.80] Steady evening draft passes cleanly by your cheek over the open cedar deck. Gentle air pushes the wide white sail without straining any rope. Dark water carries the royal boat effortlessly through the valley.
 [PAUSE|2.0]
-[143|NARRATOR_TARGET_es|0.75] Brisa firme de noche pasa limpia por tu mejilla sobre la cubierta abierta de cedro. Aire suave empuja la vela blanca ancha sin forzar ninguna cuerda. El agua oscura lleva el barco real sin esfuerzo por el valle.
+[143|NARRATOR_TARGET_es|0.75] Brisa firme de noche pasa por tu mejilla sobre la cubierta. Aire suave empuja la vela blanca ancha sin ruido. El agua oscura lleva el barco real por el valle. No hace falta ningún esfuerzo.
 [PAUSE|2.0]
-[143|NARRATOR_TARGET_es_repeat|0.70] Brisa firme de noche pasa limpia por tu mejilla sobre la cubierta abierta de cedro. Aire suave empuja la vela blanca ancha sin forzar ninguna cuerda. El agua oscura lleva el barco real sin esfuerzo por el valle.
+[143|NARRATOR_TARGET_es_repeat|0.70] Brisa firme de noche pasa por tu mejilla sobre la cubierta. Aire suave empuja la vela blanca ancha sin ruido. El agua oscura lleva el barco real por el valle. No hace falta ningún esfuerzo.
 [PAUSE|4.0]
 [144|NARRATOR_NATIVE_en|0.80] Passing the mast toward the right side, you see the river bend east. Tall palms and dense green reeds border the approaching bank. Warm lamps stay steady behind while cool shadows stretch ahead.
 [PAUSE|2.0]
-[144|NARRATOR_TARGET_es|0.75] Pasando el mástil hacia el lado derecho, ves el río girar al este. Palmas altas y juncos verdes densos siguen la orilla que se acerca. Lámparas tibias quedan firmes detrás mientras sombras frescas siguen adelante.
+[144|NARRATOR_TARGET_es|0.75] Pasas el mástil hacia el lado derecho del barco. Ves el río girar suave al este. Palmas altas y juncos verdes siguen la orilla cercana. Lámparas tibias quedan detrás de tus hombros.
 [PAUSE|2.0]
-[144|NARRATOR_TARGET_es_repeat|0.70] Pasando el mástil hacia el lado derecho, ves el río girar al este. Palmas altas y juncos verdes densos siguen la orilla que se acerca. Lámparas tibias quedan firmes detrás mientras sombras frescas siguen adelante.
+[144|NARRATOR_TARGET_es_repeat|0.70] Pasas el mástil hacia el lado derecho del barco. Ves el río girar suave al este. Palmas altas y juncos verdes siguen la orilla cercana. Lámparas tibias quedan detrás de tus hombros.
 [PAUSE|4.0]
 
 ## BLOCK: RECALL_2
+[IMAGE|05] First-person night view from the shaded cedar rail overlooking a quiet Nile cove framed by dense green papyrus reeds, a sprawling sycamore fig tree, white water lilies, and tall palms under a crescent moon, no people
 [145|NARRATOR_NATIVE_en|0.80] The royal barge drifts nearer the eastern bank beside dense green reeds. Tall papyrus stems sway gently above dark slow river shallows. Cool damp water air mixes with dry desert warmth.
 [PAUSE|2.0]
-[145|NARRATOR_TARGET_es|0.75] El barco real pasa cerca de la orilla este junto a juncos verdes densos. Tallos altos de papiro se mueven suaves sobre agua lenta y oscura. Aire húmedo y fresco se mezcla con calor seco del desierto.
+[145|NARRATOR_TARGET_es|0.75] El barco real pasa cerca de la orilla este. Juncos verdes densos bordean el agua oscura y lenta. Tallos altos de papiro se mueven suaves arriba. Aire húmedo se mezcla con calor seco del desierto.
 [PAUSE|2.0]
-[145|NARRATOR_TARGET_es_repeat|0.70] El barco real pasa cerca de la orilla este junto a juncos verdes densos. Tallos altos de papiro se mueven suaves sobre agua lenta y oscura. Aire húmedo y fresco se mezcla con calor seco del desierto.
+[145|NARRATOR_TARGET_es_repeat|0.70] El barco real pasa cerca de la orilla este. Juncos verdes densos bordean el agua oscura y lenta. Tallos altos de papiro se mueven suaves arriba. Aire húmedo se mezcla con calor seco del desierto.
 [PAUSE|4.0]
 [146|NARRATOR_NATIVE_en|0.80] Behind the green reeds, tall date palms rise into the starry sky. Broad curved fronds hang almost motionless above pale desert ridges. The quiet riverbank breathes slowly inside night stillness.
 [PAUSE|2.0]
-[146|NARRATOR_TARGET_es|0.75] Detrás de los juncos verdes, palmas altas suben hacia el cielo con estrellas. Hojas anchas y curvas quedan casi quietas sobre lomas pálidas del desierto. La orilla tranquila respira despacio en la quietud de noche.
+[146|NARRATOR_TARGET_es|0.75] Detrás de los juncos verdes suben palmas altas de dátil. Hojas anchas y curvas quedan casi quietas bajo las estrellas. Lomas pálidas del desierto descansan a lo lejos. La orilla entera respira despacio.
 [PAUSE|2.0]
-[146|NARRATOR_TARGET_es_repeat|0.70] Detrás de los juncos verdes, palmas altas suben hacia el cielo con estrellas. Hojas anchas y curvas quedan casi quietas sobre lomas pálidas del desierto. La orilla tranquila respira despacio en la quietud de noche.
+[146|NARRATOR_TARGET_es_repeat|0.70] Detrás de los juncos verdes suben palmas altas de dátil. Hojas anchas y curvas quedan casi quietas bajo las estrellas. Lomas pálidas del desierto descansan a lo lejos. La orilla entera respira despacio.
 [PAUSE|4.0]
 [147|NARRATOR_NATIVE_en|0.80] Soft wake ripples from the cedar hull reach riverside reeds in low whispers. Slender green stems bend slightly as water slides cleanly past their roots. Only that calm rustle follows your smooth glide.
 [PAUSE|2.0]
-[147|NARRATOR_TARGET_es|0.75] Olas suaves del casco de cedro llegan a los juncos en susurros bajos. Tallos finos verdes se doblan poco mientras el agua pasa limpia por sus raíces. Solo ese sonido calmo sigue tu paso suave.
+[147|NARRATOR_TARGET_es|0.75] Olas suaves del casco de cedro llegan a los juncos de orilla. Tallos finos verdes se doblan poco con el agua limpia. No hay ruidos bruscos en el barro. Solo ese sonido calmo sigue tu paso.
 [PAUSE|2.0]
-[147|NARRATOR_TARGET_es_repeat|0.70] Olas suaves del casco de cedro llegan a los juncos en susurros bajos. Tallos finos verdes se doblan poco mientras el agua pasa limpia por sus raíces. Solo ese sonido calmo sigue tu paso suave.
+[147|NARRATOR_TARGET_es_repeat|0.70] Olas suaves del casco de cedro llegan a los juncos de orilla. Tallos finos verdes se doblan poco con el agua limpia. No hay ruidos bruscos en el barro. Solo ese sonido calmo sigue tu paso.
 [PAUSE|4.0]
 [148|NARRATOR_NATIVE_en|0.80] Leaning lightly on the wooden rail, you breathe clean wet papyrus scent. Faint notes of wild river mint drift softly past your face. Each long slow breath feels cool inside your chest.
 [PAUSE|2.0]
-[148|NARRATOR_TARGET_es|0.75] Apoyado suave en la baranda de madera, respiras olor limpio de papiro húmedo. Notas finas de menta silvestre del río pasan suaves por tu cara. Cada respiración lenta se siente fresca dentro de tu pecho.
+[148|NARRATOR_TARGET_es|0.75] Apoyas el cuerpo suave en la baranda de madera. Respiras olor limpio de papiro húmedo. Notas finas de menta silvestre pasan por tu cara. Cada aire lento se siente fresco en tu pecho.
 [PAUSE|2.0]
-[148|NARRATOR_TARGET_es_repeat|0.70] Apoyado suave en la baranda de madera, respiras olor limpio de papiro húmedo. Notas finas de menta silvestre del río pasan suaves por tu cara. Cada respiración lenta se siente fresca dentro de tu pecho.
+[148|NARRATOR_TARGET_es_repeat|0.70] Apoyas el cuerpo suave en la baranda de madera. Respiras olor limpio de papiro húmedo. Notas finas de menta silvestre pasan por tu cara. Cada aire lento se siente fresco en tu pecho.
 [PAUSE|4.0]
 [149|NARRATOR_NATIVE_en|0.80] Beyond the narrow reeds, smooth banks of damp sand curve toward palm groves. Thin ribbons of silver starlight touch wet river silt silently along shore. Nothing breaks that peaceful dark line.
 [PAUSE|2.0]
-[149|NARRATOR_TARGET_es|0.75] Más allá de los juncos estrechos, orillas lisas de arena húmeda giran hacia palmas. Líneas finas de luz de estrellas tocan sin ruido el barro húmedo. Nada rompe esa línea oscura y tranquila.
+[149|NARRATOR_TARGET_es|0.75] Más allá de los juncos hay orillas lisas de arena húmeda. Suben suave hacia grupos oscuros de palmas. Líneas de luz de estrellas tocan sin ruido el barro. Nada rompe esa línea tranquila.
 [PAUSE|2.0]
-[149|NARRATOR_TARGET_es_repeat|0.70] Más allá de los juncos estrechos, orillas lisas de arena húmeda giran hacia palmas. Líneas finas de luz de estrellas tocan sin ruido el barro húmedo. Nada rompe esa línea oscura y tranquila.
+[149|NARRATOR_TARGET_es_repeat|0.70] Más allá de los juncos hay orillas lisas de arena húmeda. Suben suave hacia grupos oscuros de palmas. Líneas de luz de estrellas tocan sin ruido el barro. Nada rompe esa línea tranquila.
 [PAUSE|4.0]
 [150|NARRATOR_NATIVE_en|0.80] Walking slowly along the shaded side deck, you watch warm lamplight on water. Golden reflections break into rounded beads across ripples moving toward shore. Dry cedar planks stay warm beneath your soles.
 [PAUSE|2.0]
-[150|NARRATOR_TARGET_es|0.75] Caminas despacio por el lado en sombra y miras luz cálida sobre el agua. Reflejos dorados forman gotas redondas sobre olas hacia la orilla. Tablas secas de cedro guardan calor bajo tus pies.
+[150|NARRATOR_TARGET_es|0.75] Caminas despacio por el lado en sombra de la cubierta. Miras luz cálida de lámparas sobre el agua oscura. Reflejos dorados forman gotas sobre olas hacia la orilla. Tablas secas guardan calor bajo tus pies.
 [PAUSE|2.0]
-[150|NARRATOR_TARGET_es_repeat|0.70] Caminas despacio por el lado en sombra y miras luz cálida sobre el agua. Reflejos dorados forman gotas redondas sobre olas hacia la orilla. Tablas secas de cedro guardan calor bajo tus pies.
+[150|NARRATOR_TARGET_es_repeat|0.70] Caminas despacio por el lado en sombra de la cubierta. Miras luz cálida de lámparas sobre el agua oscura. Reflejos dorados forman gotas sobre olas hacia la orilla. Tablas secas guardan calor bajo tus pies.
 [PAUSE|4.0]
 [151|NARRATOR_NATIVE_en|0.80] Green papyrus opens onto a quiet cove floored in smooth river sand. The curved coastal beach rests completely dark and untouched beneath open sky. Deep evening shadow holds the empty shore softly.
 [PAUSE|2.0]
-[151|NARRATOR_TARGET_es|0.75] El papiro verde se abre a una bahía quieta con suelo liso de arena de río. La costa curva está del todo oscura y tranquila bajo el cielo abierto. Sombra honda de noche guarda suave la orilla vacía.
+[151|NARRATOR_TARGET_es|0.75] El papiro verde se abre a una bahía quieta de arena. El suelo liso de la costa está del todo oscuro. Ningún paso cruza la tierra fresca bajo el cielo abierto. Sombra honda guarda la orilla vacía.
 [PAUSE|2.0]
-[151|NARRATOR_TARGET_es_repeat|0.70] El papiro verde se abre a una bahía quieta con suelo liso de arena de río. La costa curva está del todo oscura y tranquila bajo el cielo abierto. Sombra honda de noche guarda suave la orilla vacía.
+[151|NARRATOR_TARGET_es_repeat|0.70] El papiro verde se abre a una bahía quieta de arena. El suelo liso de la costa está del todo oscuro. Ningún paso cruza la tierra fresca bajo el cielo abierto. Sombra honda guarda la orilla vacía.
 [PAUSE|4.0]
 [152|NARRATOR_NATIVE_en|0.80] An old sycamore fig spreads dark wide branches over a quiet river eddy. Thick round leaves shelter still water like a low green roof. Pale folded water lilies float calmly beside submerged roots.
 [PAUSE|2.0]
-[152|NARRATOR_TARGET_es|0.75] Un árbol viejo extiende ramas anchas y oscuras sobre un giro tranquilo del río. Hojas redondas cubren agua quieta como un techo bajo verde. Flores pálidas cerradas flotan calmas junto a raíces bajo el agua.
+[152|NARRATOR_TARGET_es|0.75] Un árbol viejo extiende ramas anchas sobre un giro del río. Hojas redondas cubren el agua quieta como un techo verde. Flores pálidas cerradas flotan junto a raíces oscuras. Ver esa calma frena tus ideas.
 [PAUSE|2.0]
-[152|NARRATOR_TARGET_es_repeat|0.70] Un árbol viejo extiende ramas anchas y oscuras sobre un giro tranquilo del río. Hojas redondas cubren agua quieta como un techo bajo verde. Flores pálidas cerradas flotan calmas junto a raíces bajo el agua.
+[152|NARRATOR_TARGET_es_repeat|0.70] Un árbol viejo extiende ramas anchas sobre un giro del río. Hojas redondas cubren el agua quieta como un techo verde. Flores pálidas cerradas flotan junto a raíces oscuras. Ver esa calma frena tus ideas.
 [PAUSE|4.0]
 [153|NARRATOR_NATIVE_en|0.80] As the barge passes the fig tree, cool air slips down from desert hills. Dry limestone and warm sand scent meets cool river vapor cleanly. Mild night air feels soft against your temples.
 [PAUSE|2.0]
-[153|NARRATOR_TARGET_es|0.75] Mientras el barco pasa el árbol, aire fresco baja desde colinas del desierto. Olor de piedra seca y arena tibia encuentra vapor fresco del río. El aire suave de noche toca tranquilo tus sienes.
+[153|NARRATOR_TARGET_es|0.75] El barco pasa junto al árbol grande de la orilla. Aire fresco baja desde colinas del desierto. Olor de piedra seca y arena tibia encuentra vapor del río. El aire suave toca tranquilo tus sienes.
 [PAUSE|2.0]
-[153|NARRATOR_TARGET_es_repeat|0.70] Mientras el barco pasa el árbol, aire fresco baja desde colinas del desierto. Olor de piedra seca y arena tibia encuentra vapor fresco del río. El aire suave de noche toca tranquilo tus sienes.
+[153|NARRATOR_TARGET_es_repeat|0.70] El barco pasa junto al árbol grande de la orilla. Aire fresco baja desde colinas del desierto. Olor de piedra seca y arena tibia encuentra vapor del río. El aire suave toca tranquilo tus sienes.
 [PAUSE|4.0]
 [154|NARRATOR_NATIVE_en|0.80] You rest one shoulder lightly beside a carved cedar pillar under the canopy. Painted bands of red ochre and gold climb smoothly up the wood. Woven reed awnings stir once overhead.
 [PAUSE|2.0]
-[154|NARRATOR_TARGET_es|0.75] Apoyas un hombro suave junto a un pilar tallado de cedro bajo el toldo. Líneas pintadas de ocre rojo y oro suben lisas por la madera. Techos tejidos de junco se mueven una vez arriba.
+[154|NARRATOR_TARGET_es|0.75] Paras cerca de un pilar tallado de cedro. Apoyas un hombro suave junto a la madera lisa. Líneas de ocre rojo y oro suben por el pilar. Techos de junco se mueven una vez arriba.
 [PAUSE|2.0]
-[154|NARRATOR_TARGET_es_repeat|0.70] Apoyas un hombro suave junto a un pilar tallado de cedro bajo el toldo. Líneas pintadas de ocre rojo y oro suben lisas por la madera. Techos tejidos de junco se mueven una vez arriba.
+[154|NARRATOR_TARGET_es_repeat|0.70] Paras cerca de un pilar tallado de cedro. Apoyas un hombro suave junto a la madera lisa. Líneas de ocre rojo y oro suben por el pilar. Techos de junco se mueven una vez arriba.
 [PAUSE|4.0]
 [155|NARRATOR_NATIVE_en|0.80] Across the wide middle Nile, dark water lies smooth behind the moving hull. No fishing boat or lantern ferry crosses the quiet stream tonight. Even the wooden rudder glides silently through dark current.
 [PAUSE|2.0]
-[155|NARRATOR_TARGET_es|0.75] Por el centro ancho del Nilo, el agua oscura está lisa tras el casco. Ningún barco ni luz cruza la corriente tranquila esta noche. Hasta el timón de madera pasa sin ruido por el agua oscura.
+[155|NARRATOR_TARGET_es|0.75] Por el centro ancho del Nilo el agua está muy lisa. Ningún barco ni barca con luz cruza la corriente esta noche. El timón de madera pasa sin ruido por el agua oscura. Todo el río es tuyo.
 [PAUSE|2.0]
-[155|NARRATOR_TARGET_es_repeat|0.70] Por el centro ancho del Nilo, el agua oscura está lisa tras el casco. Ningún barco ni luz cruza la corriente tranquila esta noche. Hasta el timón de madera pasa sin ruido por el agua oscura.
+[155|NARRATOR_TARGET_es_repeat|0.70] Por el centro ancho del Nilo el agua está muy lisa. Ningún barco ni barca con luz cruza la corriente esta noche. El timón de madera pasa sin ruido por el agua oscura. Todo el río es tuyo.
 [PAUSE|4.0]
 [156|NARRATOR_NATIVE_en|0.80] Listening calmly, you hear deep quietness grow beyond the gentle water lap. No wind howls through high cliffs, and no reeds scrape the cedar keel. Soft water kissing wood fills the night valley.
 [PAUSE|2.0]
-[156|NARRATOR_TARGET_es|0.75] Escuchando con calma, oyes un silencio hondo crecer tras el sonido del agua. Ningún viento grita en rocas altas ni roza la madera del casco. Agua suave contra madera llena el valle de noche.
+[156|NARRATOR_TARGET_es|0.75] Escuchas con calma unos momentos en la noche. Un silencio hondo crece más allá del sonido del agua. Ningún viento grita en rocas altas. Agua suave contra madera llena el valle oscuro.
 [PAUSE|2.0]
-[156|NARRATOR_TARGET_es_repeat|0.70] Escuchando con calma, oyes un silencio hondo crecer tras el sonido del agua. Ningún viento grita en rocas altas ni roza la madera del casco. Agua suave contra madera llena el valle de noche.
+[156|NARRATOR_TARGET_es_repeat|0.70] Escuchas con calma unos momentos en la noche. Un silencio hondo crece más allá del sonido del agua. Ningún viento grita en rocas altas. Agua suave contra madera llena el valle oscuro.
 [PAUSE|4.0]
 [157|NARRATOR_NATIVE_en|0.80] Your hands fall open comfortably inside deep river stillness along the dark channel. Small oil flames inside alabaster bowls burn with zero sound. Deep silence settles evenly across both river and deck.
 [PAUSE|2.0]
-[157|NARRATOR_TARGET_es|0.75] Tus manos descansan abiertas dentro de la calma del río en el canal oscuro. Llamas pequeñas en cuencos de alabastro arden sin ningún sonido. El silencio profundo queda parejo sobre río y cubierta.
+[157|NARRATOR_TARGET_es|0.75] Tus manos descansan abiertas a tus lados en el canal oscuro. Llamas pequeñas en cuencos de alabastro arden sin ruido. Colinas del desierto guardan silencio bajo estrellas claras. La paz cubre río y cubierta.
 [PAUSE|2.0]
-[157|NARRATOR_TARGET_es_repeat|0.70] Tus manos descansan abiertas dentro de la calma del río en el canal oscuro. Llamas pequeñas en cuencos de alabastro arden sin ningún sonido. El silencio profundo queda parejo sobre río y cubierta.
+[157|NARRATOR_TARGET_es_repeat|0.70] Tus manos descansan abiertas a tus lados en el canal oscuro. Llamas pequeñas en cuencos de alabastro arden sin ruido. Colinas del desierto guardan silencio bajo estrellas claras. La paz cubre río y cubierta.
 [PAUSE|4.0]
 [158|NARRATOR_NATIVE_en|0.80] Reed thickets thin slowly, opening a wider view toward the desert horizon. Pale sandstone cliffs glow faintly under stars beyond the green river strip. The ancient valley sleeps calmly between water and ridge.
 [PAUSE|2.0]
-[158|NARRATOR_TARGET_es|0.75] Los juncos bajan despacio y abren vista ancha hacia el horizonte del desierto. Rocas pálidas brillan suaves bajo estrellas tras la franja verde del río. El valle antiguo duerme calmo entre agua y lomas.
+[158|NARRATOR_TARGET_es|0.75] Los juncos bajan despacio y abren la vista del horizonte. Rocas pálidas brillan suaves bajo estrellas tras la orilla verde. El valle antiguo duerme calmo entre agua y lomas. Tus ojos miran sin esfuerzo.
 [PAUSE|2.0]
-[158|NARRATOR_TARGET_es_repeat|0.70] Los juncos bajan despacio y abren vista ancha hacia el horizonte del desierto. Rocas pálidas brillan suaves bajo estrellas tras la franja verde del río. El valle antiguo duerme calmo entre agua y lomas.
+[158|NARRATOR_TARGET_es_repeat|0.70] Los juncos bajan despacio y abren la vista del horizonte. Rocas pálidas brillan suaves bajo estrellas tras la orilla verde. El valle antiguo duerme calmo entre agua y lomas. Tus ojos miran sin esfuerzo.
 [PAUSE|4.0]
 [159|NARRATOR_NATIVE_en|0.80] Lifting your gaze past dark palm tops, you see the clear Egyptian sky. Hundreds of bright stars shine cleanly through dry desert night air. Quiet constellations mirror softly across flat patches of dark river water.
 [PAUSE|2.0]
-[159|NARRATOR_TARGET_es|0.75] Subiendo tu mirada sobre copas oscuras de palmas, ves el cielo claro. Cientos de estrellas claras brillan limpias en el aire seco de noche. Luces quietas se reflejan suaves en partes planas del río oscuro.
+[159|NARRATOR_TARGET_es|0.75] Subes tu mirada por encima de copas oscuras de palmas. Ves el cielo claro de noche sobre el mástil. Cientos de estrellas brillan limpias en el aire seco. Luces quietas se reflejan en el río oscuro.
 [PAUSE|2.0]
-[159|NARRATOR_TARGET_es_repeat|0.70] Subiendo tu mirada sobre copas oscuras de palmas, ves el cielo claro. Cientos de estrellas claras brillan limpias en el aire seco de noche. Luces quietas se reflejan suaves en partes planas del río oscuro.
+[159|NARRATOR_TARGET_es_repeat|0.70] Subes tu mirada por encima de copas oscuras de palmas. Ves el cielo claro de noche sobre el mástil. Cientos de estrellas brillan limpias en el aire seco. Luces quietas se reflejan en el río oscuro.
 [PAUSE|4.0]
 [160|NARRATOR_NATIVE_en|0.80] A pale milky band of starlight stretches cleanly above the tall cedar spar. Gentle white pinpoints shine calmly without glare while your eyes stay relaxed. Watching distant sky lights brings easy quiet peace.
 [PAUSE|2.0]
-[160|NARRATOR_TARGET_es|0.75] Una banda pálida de luz de estrellas cruza limpia sobre el palo alto de cedro. Puntos blancos suaves brillan calmos mientras tus ojos descansan. Mirar luces lejanas del cielo trae paz tranquila y fácil.
+[160|NARRATOR_TARGET_es|0.75] Una banda pálida de luz de estrellas cruza sobre el palo alto. Puntos blancos brillan calmos en el cielo oscuro. Tus ojos descansan abiertos y sin tensión. Mirar arriba trae paz serena.
 [PAUSE|2.0]
-[160|NARRATOR_TARGET_es_repeat|0.70] Una banda pálida de luz de estrellas cruza limpia sobre el palo alto de cedro. Puntos blancos suaves brillan calmos mientras tus ojos descansan. Mirar luces lejanas del cielo trae paz tranquila y fácil.
+[160|NARRATOR_TARGET_es_repeat|0.70] Una banda pálida de luz de estrellas cruza sobre el palo alto. Puntos blancos brillan calmos en el cielo oscuro. Tus ojos descansan abiertos y sin tensión. Mirar arriba trae paz serena.
 [PAUSE|4.0]
 [161|NARRATOR_NATIVE_en|0.80] Warm amber points glimmer softly ahead above dark palm trees along the bend. Stone oil-lamp stands mark a quiet sandstone temple landing near shore. Smooth river current guides the barge calmly around the curve.
 [PAUSE|2.0]
-[161|NARRATOR_TARGET_es|0.75] Puntos cálidos brillan suaves adelante sobre palmas oscuras junto a la curva. Lámparas en piedra marcan un muelle calmo de templo cerca de la orilla. La corriente suave lleva el barco por la curva.
+[161|NARRATOR_TARGET_es|0.75] Luces tibias de ámbar brillan adelante sobre palmas oscuras. Soportes de piedra con lámparas marcan un muelle de templo. La corriente suave lleva el barco por la curva del río. Piedra cálida espera cerca.
 [PAUSE|2.0]
-[161|NARRATOR_TARGET_es_repeat|0.70] Puntos cálidos brillan suaves adelante sobre palmas oscuras junto a la curva. Lámparas en piedra marcan un muelle calmo de templo cerca de la orilla. La corriente suave lleva el barco por la curva.
+[161|NARRATOR_TARGET_es_repeat|0.70] Luces tibias de ámbar brillan adelante sobre palmas oscuras. Soportes de piedra con lámparas marcan un muelle de templo. La corriente suave lleva el barco por la curva del río. Piedra cálida espera cerca.
 [PAUSE|4.0]
 [162|NARRATOR_NATIVE_en|0.80] You look again at bright stars shining in the clear dark sky. Every steady light hangs peacefully above the wide calm Nile. Cool air brushes your face as distant stone walls draw near.
 [PAUSE|2.0]
-[162|NARRATOR_TARGET_es|0.75] Miras otra vez las estrellas claras que brillan en el cielo oscuro y limpio. Cada luz firme cuelga en paz sobre el río Nilo ancho y calmo. Aire fresco toca tu cara mientras muros de piedra quedan cerca.
+[162|NARRATOR_TARGET_es|0.75] Miras otra vez las estrellas claras en el cielo oscuro. Cada luz firme cuelga en paz sobre el Nilo ancho. Aire fresco toca tu cara en el barco. Muros lejanos de piedra quedan más cerca.
 [PAUSE|2.0]
-[162|NARRATOR_TARGET_es_repeat|0.70] Miras otra vez las estrellas claras que brillan en el cielo oscuro y limpio. Cada luz firme cuelga en paz sobre el río Nilo ancho y calmo. Aire fresco toca tu cara mientras muros de piedra quedan cerca.
+[162|NARRATOR_TARGET_es_repeat|0.70] Miras otra vez las estrellas claras en el cielo oscuro. Cada luz firme cuelga en paz sobre el Nilo ancho. Aire fresco toca tu cara en el barco. Muros lejanos de piedra quedan más cerca.
 [PAUSE|4.0]
 [163|NARRATOR_NATIVE_en|0.80] The royal barge glides smoothly past tall sandstone temple pylons on the western bank. Massive stone walls catch faint amber glow from empty courtyard oil lamps. The sacred riverfront sleeps in complete quietness.
 [PAUSE|2.0]
-[163|NARRATOR_TARGET_es|0.75] El barco real pasa suave junto a muros altos de templo en la orilla oeste. Piedras grandes toman brillo cálido de lámparas en un patio vacío. La orilla sagrada duerme en silencio completo.
+[163|NARRATOR_TARGET_es|0.75] El barco real pasa junto a muros altos de templo en la orilla oeste. Grandes bloques toman luz ámbar de lámparas en un patio vacío. Ningún paso suena en la piedra. La orilla entera duerme tranquila.
 [PAUSE|2.0]
-[163|NARRATOR_TARGET_es_repeat|0.70] El barco real pasa suave junto a muros altos de templo en la orilla oeste. Piedras grandes toman brillo cálido de lámparas en un patio vacío. La orilla sagrada duerme en silencio completo.
+[163|NARRATOR_TARGET_es_repeat|0.70] El barco real pasa junto a muros altos de templo en la orilla oeste. Grandes bloques toman luz ámbar de lámparas en un patio vacío. Ningún paso suena en la piedra. La orilla entera duerme tranquila.
 [PAUSE|4.0]
 [164|NARRATOR_NATIVE_en|0.80] Broad stone stairs lead down from the temple gate toward dark Nile water. Twin carved stone sphinxes rest peacefully beside the empty swept landing. Cool blue shadows fill tall colonnades behind the outer wall.
 [PAUSE|2.0]
-[164|NARRATOR_TARGET_es|0.75] Escalones anchos de piedra bajan de la puerta del templo hacia el agua oscura. Dos figuras talladas descansan en paz junto al muelle vacío y limpio. Sombras azules frescas llenan columnas altas detrás del muro.
+[164|NARRATOR_TARGET_es|0.75] Escaleras anchas de piedra bajan del templo hacia el agua oscura. Dos esfinges talladas descansan junto al paso limpio de piedra. Sombras azules llenan las columnas altas detrás del muro. Todo queda muy quieto.
 [PAUSE|2.0]
-[164|NARRATOR_TARGET_es_repeat|0.70] Escalones anchos de piedra bajan de la puerta del templo hacia el agua oscura. Dos figuras talladas descansan en paz junto al muelle vacío y limpio. Sombras azules frescas llenan columnas altas detrás del muro.
+[164|NARRATOR_TARGET_es_repeat|0.70] Escaleras anchas de piedra bajan del templo hacia el agua oscura. Dos esfinges talladas descansan junto al paso limpio de piedra. Sombras azules llenan las columnas altas detrás del muro. Todo queda muy quieto.
 [PAUSE|4.0]
 [165|NARRATOR_NATIVE_en|0.80] Standing beside the starboard rail, you gaze across water toward the ancient temple. Deep shadow rests inside tall porticoes between heavy lotus columns. Warm lamp light grazes only carved reliefs along outer sandstone walls.
 [PAUSE|2.0]
-[165|NARRATOR_TARGET_es|0.75] De pie junto a la baranda derecha, miras por el agua hacia el templo antiguo. Sombra honda descansa entre columnas altas con flores talladas. Luz tibia toca solo dibujos en los muros exteriores de piedra.
+[165|NARRATOR_TARGET_es|0.75] Estás junto a la baranda derecha del barco. Miras el agua hacia el templo antiguo de piedra. Sombra honda descansa entre columnas pesadas de loto. Luz tibia toca solo dibujos tallados afuera.
 [PAUSE|2.0]
-[165|NARRATOR_TARGET_es_repeat|0.70] De pie junto a la baranda derecha, miras por el agua hacia el templo antiguo. Sombra honda descansa entre columnas altas con flores talladas. Luz tibia toca solo dibujos en los muros exteriores de piedra.
+[165|NARRATOR_TARGET_es_repeat|0.70] Estás junto a la baranda derecha del barco. Miras el agua hacia el templo antiguo de piedra. Sombra honda descansa entre columnas pesadas de loto. Luz tibia toca solo dibujos tallados afuera.
 [PAUSE|4.0]
 [166|NARRATOR_NATIVE_en|0.80] Tall sycamores inside the temple garden rise smoothly above a mudbrick wall. Faint sweet myrrh resin and dry lotus scent drift out over dark water. Only gentle wind slides silently past sandstone corners.
 [PAUSE|2.0]
-[166|NARRATOR_TARGET_es|0.75] Árboles altos dentro del jardín del templo suben sobre un muro de barro. Olor suave de resina y loto seco llega sobre el agua oscura. Solo viento blando pasa sin ruido por las esquinas de piedra.
+[166|NARRATOR_TARGET_es|0.75] Árboles altos del jardín del templo suben sobre un muro de barro. Olor suave de resina y loto seco llega sobre el agua oscura. No hay cantos de noche. Solo viento suave pasa por las esquinas.
 [PAUSE|2.0]
-[166|NARRATOR_TARGET_es_repeat|0.70] Árboles altos dentro del jardín del templo suben sobre un muro de barro. Olor suave de resina y loto seco llega sobre el agua oscura. Solo viento blando pasa sin ruido por las esquinas de piedra.
+[166|NARRATOR_TARGET_es_repeat|0.70] Árboles altos del jardín del templo suben sobre un muro de barro. Olor suave de resina y loto seco llega sobre el agua oscura. No hay cantos de noche. Solo viento suave pasa por las esquinas.
 [PAUSE|4.0]
 [167|NARRATOR_NATIVE_en|0.80] Soft pearl-white glow brightens low eastern desert ridges above dark palm trees. A pale crescent moon rises calmly over the quiet valley. Dark Nile water begins mirroring thin silver lines across ripples.
 [PAUSE|2.0]
-[167|NARRATOR_TARGET_es|0.75] Un brillo blanco suave ilumina colinas bajas del desierto sobre palmas oscuras. Una luna pálida y fina sube calma sobre el valle quieto. El agua oscura del Nilo refleja líneas finas de plata.
+[167|NARRATOR_TARGET_es|0.75] Un brillo blanco suave aclara lomas bajas del desierto al este. Una luna pálida en media curva sube sobre el valle tranquilo. Estrellas cercanas bajan un poco su brillo. El agua del Nilo refleja hilos de plata.
 [PAUSE|2.0]
-[167|NARRATOR_TARGET_es_repeat|0.70] Un brillo blanco suave ilumina colinas bajas del desierto sobre palmas oscuras. Una luna pálida y fina sube calma sobre el valle quieto. El agua oscura del Nilo refleja líneas finas de plata.
+[167|NARRATOR_TARGET_es_repeat|0.70] Un brillo blanco suave aclara lomas bajas del desierto al este. Una luna pálida en media curva sube sobre el valle tranquilo. Estrellas cercanas bajan un poco su brillo. El agua del Nilo refleja hilos de plata.
 [PAUSE|4.0]
 [168|NARRATOR_NATIVE_en|0.80] The pale curved moon climbs gently higher above smooth desert sand dunes. Soft ivory light spills across dark Nile swells toward the cedar hull. Silver ripples gleam silently beside the boat without dazzling your eyes.
 [PAUSE|2.0]
-[168|NARRATOR_TARGET_es|0.75] La luna pálida y curva sube más alta sobre dunas lisas de arena del desierto. Luz blanca suave cae por olas oscuras hacia el casco de cedro. Ondas de plata brillan en silencio junto al barco.
+[168|NARRATOR_TARGET_es|0.75] La luna pálida sube despacio sobre dunas lisas de arena. Luz blanca cae suave hacia olas oscuras del Nilo. Reflejos de plata brillan sin ruido junto al casco. Desierto y río descansan en calma.
 [PAUSE|2.0]
-[168|NARRATOR_TARGET_es_repeat|0.70] La luna pálida y curva sube más alta sobre dunas lisas de arena del desierto. Luz blanca suave cae por olas oscuras hacia el casco de cedro. Ondas de plata brillan en silencio junto al barco.
+[168|NARRATOR_TARGET_es_repeat|0.70] La luna pálida sube despacio sobre dunas lisas de arena. Luz blanca cae suave hacia olas oscuras del Nilo. Reflejos de plata brillan sin ruido junto al casco. Desierto y río descansan en calma.
 [PAUSE|4.0]
 [169|NARRATOR_NATIVE_en|0.80] Under cool silver moonlight, carved temple reliefs soften into grey and cream stone. Tall colonnades look timeless standing watch beside the silent river edge. Your chest rises and falls easily inside mild night air.
 [PAUSE|2.0]
-[169|NARRATOR_TARGET_es|0.75] Bajo la luz fría de luna, muros tallados del templo quedan suaves en piedra gris y crema. Columnas altas cuidan en paz la orilla silenciosa del río. Tu pecho sube y baja fácil en el aire suave.
+[169|NARRATOR_TARGET_es|0.75] Bajo la luz de luna los dibujos del templo quedan grises y suaves. Columnas altas guardan la orilla silenciosa sin prisa. Tu pecho sube y baja suave en el aire tibio. Nada apura la noche.
 [PAUSE|2.0]
-[169|NARRATOR_TARGET_es_repeat|0.70] Bajo la luz fría de luna, muros tallados del templo quedan suaves en piedra gris y crema. Columnas altas cuidan en paz la orilla silenciosa del río. Tu pecho sube y baja fácil en el aire suave.
+[169|NARRATOR_TARGET_es_repeat|0.70] Bajo la luz de luna los dibujos del templo quedan grises y suaves. Columnas altas guardan la orilla silenciosa sin prisa. Tu pecho sube y baja suave en el aire tibio. Nada apura la noche.
 [PAUSE|4.0]
 [170|NARRATOR_NATIVE_en|0.80] You stroll calmly past shaded awnings toward the center deck lantern stand. Smooth cedar planks feel cool beneath your soles in slanted moonlight. Sweet lotus breeze drifts softly across the quiet open walkway.
 [PAUSE|2.0]
-[170|NARRATOR_TARGET_es|0.75] Caminas calmo tras toldos en sombra hacia la lámpara del centro de la cubierta. Tablas lisas de cedro están frescas bajo tus pies bajo la luna. Brisa dulce de loto pasa suave por el paso abierto.
+[170|NARRATOR_TARGET_es|0.75] Caminas tranquilo bajo toldos hacia la lámpara del centro. Tablas lisas de cedro están frescas bajo la luz de luna. Brisa dulce de loto cruza el paso abierto. Cada respiración entra más honda.
 [PAUSE|2.0]
-[170|NARRATOR_TARGET_es_repeat|0.70] Caminas calmo tras toldos en sombra hacia la lámpara del centro de la cubierta. Tablas lisas de cedro están frescas bajo tus pies bajo la luna. Brisa dulce de loto pasa suave por el paso abierto.
+[170|NARRATOR_TARGET_es_repeat|0.70] Caminas tranquilo bajo toldos hacia la lámpara del centro. Tablas lisas de cedro están frescas bajo la luz de luna. Brisa dulce de loto cruza el paso abierto. Cada respiración entra más honda.
 [PAUSE|4.0]
 [171|NARRATOR_NATIVE_en|0.80] Pausing halfway along the broad timber deck, you feel cool air pass cleanly. Steady Nile water whispers along dark curved planks beneath your feet. Your body relaxes effortlessly into the slow river rhythm.
 [PAUSE|2.0]
-[171|NARRATOR_TARGET_es|0.75] Paras a mitad de la cubierta ancha sintiendo aire fresco pasar limpio. Agua firme del Nilo suena suave contra las tablas oscuras bajo tus pies. Tu cuerpo descansa sin esfuerzo en el ritmo lento del río.
+[171|NARRATOR_TARGET_es|0.75] Paras a mitad de la cubierta ancha de madera. Sientes aire fresco pasar limpio por tus hombros. Agua firme del Nilo suena suave contra tablas oscuras. Tu cuerpo descansa en el ritmo lento del río.
 [PAUSE|2.0]
-[171|NARRATOR_TARGET_es_repeat|0.70] Paras a mitad de la cubierta ancha sintiendo aire fresco pasar limpio. Agua firme del Nilo suena suave contra las tablas oscuras bajo tus pies. Tu cuerpo descansa sin esfuerzo en el ritmo lento del río.
+[171|NARRATOR_TARGET_es_repeat|0.70] Paras a mitad de la cubierta ancha de madera. Sientes aire fresco pasar limpio por tus hombros. Agua firme del Nilo suena suave contra tablas oscuras. Tu cuerpo descansa en el ritmo lento del río.
 [PAUSE|4.0]
 [172|NARRATOR_NATIVE_en|0.80] Looking back across the stern wake, you see warm temple lights shrink slowly. Twin alabaster gate lamps shine like fallen stars against dark sandstone. Smooth ripples melt gradually back into the glassy river.
 [PAUSE|2.0]
-[172|NARRATOR_TARGET_es|0.75] Mirando atrás sobre el agua, ves luces tibias del templo hacerse pequeñas despacio. Dos lámparas de alabastro brillan como estrellas caídas contra la piedra oscura. Ondas lisas vuelven poco a poco al río tranquilo.
+[172|NARRATOR_TARGET_es|0.75] Miras atrás sobre la estela del barco en el agua. Luces tibias del templo se hacen pequeñas a lo lejos. Dos lámparas de alabastro brillan como estrellas caídas. Ondas lisas vuelven al río calmo.
 [PAUSE|2.0]
-[172|NARRATOR_TARGET_es_repeat|0.70] Mirando atrás sobre el agua, ves luces tibias del templo hacerse pequeñas despacio. Dos lámparas de alabastro brillan como estrellas caídas contra la piedra oscura. Ondas lisas vuelven poco a poco al río tranquilo.
+[172|NARRATOR_TARGET_es_repeat|0.70] Miras atrás sobre la estela del barco en el agua. Luces tibias del templo se hacen pequeñas a lo lejos. Dos lámparas de alabastro brillan como estrellas caídas. Ondas lisas vuelven al río calmo.
 [PAUSE|4.0]
 [173|NARRATOR_NATIVE_en|0.80] Low bronze oil bowls still mark the quiet courtyard edge before sanctuary doors. Warm golden circles glow steadily against pale moonlight without flickering once. Soon the gentle river bend hides those distant stone walls.
 [PAUSE|2.0]
-[173|NARRATOR_TARGET_es|0.75] Cuencos bajos de bronce marcan todavía el patio tranquilo ante las puertas del templo. Círculos dorados brillan firmes contra la luna pálida sin moverse. Pronto la curva suave del río tapa aquellos muros lejanos.
+[173|NARRATOR_TARGET_es|0.75] Cuencos bajos de bronce marcan el borde del patio ante el templo. Círculos dorados brillan firmes contra la luz pálida de luna. Pronto la curva del río oculta los muros de piedra. Sombra tranquila cierra el paso.
 [PAUSE|2.0]
-[173|NARRATOR_TARGET_es_repeat|0.70] Cuencos bajos de bronce marcan todavía el patio tranquilo ante las puertas del templo. Círculos dorados brillan firmes contra la luna pálida sin moverse. Pronto la curva suave del río tapa aquellos muros lejanos.
+[173|NARRATOR_TARGET_es_repeat|0.70] Cuencos bajos de bronce marcan el borde del patio ante el templo. Círculos dorados brillan firmes contra la luz pálida de luna. Pronto la curva del río oculta los muros de piedra. Sombra tranquila cierra el paso.
 [PAUSE|4.0]
 [174|NARRATOR_NATIVE_en|0.80] Small oil lamps burn gently beside the dark outer gate behind river palms. The ancient sandstone temple stays far behind inside soft silver shadow. Ahead opens the wide moonlit Nile valley completely unobstructed.
 [PAUSE|2.0]
-[174|NARRATOR_TARGET_es|0.75] Lámparas pequeñas de aceite arden suaves junto a la puerta oscura tras las palmas. El templo antiguo de piedra queda lejos atrás en sombra plateada. Adelante se abre ancho el valle del Nilo bajo la luna.
+[174|NARRATOR_TARGET_es|0.75] Lámparas pequeñas arden cerca de la puerta oscura tras las palmas. El templo antiguo queda lejos en sombra plateada. Adelante se abre el valle ancho del Nilo bajo la luna. Todo sigue más silencioso.
 [PAUSE|2.0]
-[174|NARRATOR_TARGET_es_repeat|0.70] Lámparas pequeñas de aceite arden suaves junto a la puerta oscura tras las palmas. El templo antiguo de piedra queda lejos atrás en sombra plateada. Adelante se abre ancho el valle del Nilo bajo la luna.
+[174|NARRATOR_TARGET_es_repeat|0.70] Lámparas pequeñas arden cerca de la puerta oscura tras las palmas. El templo antiguo queda lejos en sombra plateada. Adelante se abre el valle ancho del Nilo bajo la luna. Todo sigue más silencioso.
 [PAUSE|4.0]
 [175|NARRATOR_NATIVE_en|0.80] Slender date palms and low mudbrick walls line both moonlit riverbanks now. Silver light outlines feathery fronds cleanly above pale quiet sandbars. The royal barge holds the whole wide serene river alone tonight.
 [PAUSE|2.0]
-[175|NARRATOR_TARGET_es|0.75] Palmas finas y muros bajos de barro siguen ahora ambas orillas bajo la luna. Luz de plata dibuja hojas suaves sobre bancos pálidos y quietos de arena. El barco real tiene solo todo el río ancho esta noche.
+[175|NARRATOR_TARGET_es|0.75] Palmas finas y muros bajos de barro siguen ambas orillas. Luz de plata dibuja hojas claras sobre bancos de arena. Ningún otro barco cruza el río ancho esta noche. Tu barco lleva todo el Nilo en calma.
 [PAUSE|2.0]
-[175|NARRATOR_TARGET_es_repeat|0.70] Palmas finas y muros bajos de barro siguen ahora ambas orillas bajo la luna. Luz de plata dibuja hojas suaves sobre bancos pálidos y quietos de arena. El barco real tiene solo todo el río ancho esta noche.
+[175|NARRATOR_TARGET_es_repeat|0.70] Palmas finas y muros bajos de barro siguen ambas orillas. Luz de plata dibuja hojas claras sobre bancos de arena. Ningún otro barco cruza el río ancho esta noche. Tu barco lleva todo el Nilo en calma.
 [PAUSE|4.0]
 [176|NARRATOR_NATIVE_en|0.80] Mild northern breeze brushes through dark palms with a dry whisper like sand. That soft sigh blends cleanly with slow water lapping the cedar keel. Air around the cabin entrance stays comfortable and mild.
 [PAUSE|2.0]
-[176|NARRATOR_TARGET_es|0.75] Brisa tibia del norte pasa por palmas oscuras con sonido seco como arena. Ese susurro suave se junta con agua lenta en la madera del casco. El aire junto a la entrada de la cabina está cómodo.
+[176|NARRATOR_TARGET_es|0.75] Brisa suave del norte pasa por palmas oscuras como arena seca. Ese susurro se une al agua lenta contra la madera. El aire junto a la cabina queda tibio y cómodo. Nada enfría tus brazos.
 [PAUSE|2.0]
-[176|NARRATOR_TARGET_es_repeat|0.70] Brisa tibia del norte pasa por palmas oscuras con sonido seco como arena. Ese susurro suave se junta con agua lenta en la madera del casco. El aire junto a la entrada de la cabina está cómodo.
+[176|NARRATOR_TARGET_es_repeat|0.70] Brisa suave del norte pasa por palmas oscuras como arena seca. Ese susurro se une al agua lenta contra la madera. El aire junto a la cabina queda tibio y cómodo. Nada enfría tus brazos.
 [PAUSE|4.0]
 [177|NARRATOR_NATIVE_en|0.80] Dry palm leaves sound softly along the riverbank whenever light night breeze passes. Bright stars and the pale moon watch quietly over darkened fields. Calm evening stillness holds every tree, shore, and stone safely together.
 [PAUSE|2.0]
-[177|NARRATOR_TARGET_es|0.75] Hojas secas de palma suenan suaves por la orilla cuando pasa la brisa de noche. Estrellas claras y la luna pálida cuidan campos oscuros en silencio. La noche en calma guarda juntos cada árbol, orilla y piedra.
+[177|NARRATOR_TARGET_es|0.75] Hojas secas de palma suenan suaves con la brisa de noche. Estrellas claras y la luna pálida miran campos oscuros en silencio. Nada corre hacia el amanecer. La noche guarda árboles, orillas y piedras.
 [PAUSE|2.0]
-[177|NARRATOR_TARGET_es_repeat|0.70] Hojas secas de palma suenan suaves por la orilla cuando pasa la brisa de noche. Estrellas claras y la luna pálida cuidan campos oscuros en silencio. La noche en calma guarda juntos cada árbol, orilla y piedra.
+[177|NARRATOR_TARGET_es_repeat|0.70] Hojas secas de palma suenan suaves con la brisa de noche. Estrellas claras y la luna pálida miran campos oscuros en silencio. Nada corre hacia el amanecer. La noche guarda árboles, orillas y piedras.
 [PAUSE|4.0]
 [178|NARRATOR_NATIVE_en|0.80] You walk calmly aft beneath the broad pale linen awning behind the mast. Woven cloth throws soft silvery shadow across polished cedar floor planks. Warm alabaster lanterns glow softly beside low cushioned benches.
 [PAUSE|2.0]
-[178|NARRATOR_TARGET_es|0.75] Caminas calmo atrás bajo el toldo ancho de lino pálido tras el mástil. Tela tejida da sombra plateada suave sobre tablas limpias de cedro. Lámparas tibias de alabastro brillan suaves junto a bancos bajos.
+[178|NARRATOR_TARGET_es|0.75] Caminas despacio atrás bajo el toldo ancho de lino pálido. La tela arroja sombra plateada sobre tablas limpias de cedro. Lámparas tibias de alabastro brillan junto a bancos bajos. La popa invita a descansar.
 [PAUSE|2.0]
-[178|NARRATOR_TARGET_es_repeat|0.70] Caminas calmo atrás bajo el toldo ancho de lino pálido tras el mástil. Tela tejida da sombra plateada suave sobre tablas limpias de cedro. Lámparas tibias de alabastro brillan suaves junto a bancos bajos.
+[178|NARRATOR_TARGET_es_repeat|0.70] Caminas despacio atrás bajo el toldo ancho de lino pálido. La tela arroja sombra plateada sobre tablas limpias de cedro. Lámparas tibias de alabastro brillan junto a bancos bajos. La popa invita a descansar.
 [PAUSE|4.0]
 [179|NARRATOR_NATIVE_en|0.80] Overhead, the white square sail swells calmly in mild desert wind. Braided flax ropes remain completely silent along wooden cleats and rings. Twin rudder blades trail smoothly through silver river water below.
 [PAUSE|2.0]
-[179|NARRATOR_TARGET_es|0.75] Arriba, la vela blanca cuadrada crece calma en el viento suave del desierto. Cuerdas trenzadas quedan del todo quietas sobre piezas y aros de madera. Dos timones pasan lisos por el agua plateada abajo.
+[179|NARRATOR_TARGET_es|0.75] Arriba la vela blanca cuadrada toma la brisa del desierto. Cuerdas trenzadas de lino quedan en silencio junto a piezas de madera. Dos remos de timón siguen suaves por el agua plateada. El barco avanza sin ruido.
 [PAUSE|2.0]
-[179|NARRATOR_TARGET_es_repeat|0.70] Arriba, la vela blanca cuadrada crece calma en el viento suave del desierto. Cuerdas trenzadas quedan del todo quietas sobre piezas y aros de madera. Dos timones pasan lisos por el agua plateada abajo.
+[179|NARRATOR_TARGET_es_repeat|0.70] Arriba la vela blanca cuadrada toma la brisa del desierto. Cuerdas trenzadas de lino quedan en silencio junto a piezas de madera. Dos remos de timón siguen suaves por el agua plateada. El barco avanza sin ruido.
 [PAUSE|4.0]
 [180|NARRATOR_NATIVE_en|0.80] Resting your hands on the stern beam, you feel smooth forward motion. Pale white linen catches slow night breeze, guiding the boat without noise. You turn calmly toward the covered stern canopy ahead.
 [PAUSE|2.0]
-[180|NARRATOR_TARGET_es|0.75] Apoyando tus manos en la madera de popa, sientes el paso suave adelante. El lino blanco toma la brisa lenta de noche y lleva el barco sin ruido. Giras con calma hacia el techo cubierto adelante.
+[180|NARRATOR_TARGET_es|0.75] Apoyas tus manos en la madera de la popa. Sientes un paso suave y limpio adelante. El lino blanco toma la brisa lenta de noche. Giras con calma hacia el techo cubierto.
 [PAUSE|2.0]
-[180|NARRATOR_TARGET_es_repeat|0.70] Apoyando tus manos en la madera de popa, sientes el paso suave adelante. El lino blanco toma la brisa lenta de noche y lleva el barco sin ruido. Giras con calma hacia el techo cubierto adelante.
+[180|NARRATOR_TARGET_es_repeat|0.70] Apoyas tus manos en la madera de la popa. Sientes un paso suave y limpio adelante. El lino blanco toma la brisa lenta de noche. Giras con calma hacia el techo cubierto.
 [PAUSE|4.0]
 
 ## BLOCK: RECALL_3
+[IMAGE|06] First-person night view inside the covered stern canopy of a royal Nile barge with painted lotus pillars, woven reed mats, an alabaster oil bowl on a wooden stand, and an inlaid cedar chest overlooking the moonlit Nile and distant temples, no people
 [181|NARRATOR_NATIVE_en|0.80] You step beneath the shaded stern canopy onto soft woven palm mats. Painted cedar pillars hold carved lotus petals and pale gold bands. Warm oil lamps fill the space with honey light.
 [PAUSE|2.0]
-[181|NARRATOR_TARGET_es|0.75] Entras bajo el techo en sombra de popa sobre esteras suaves de palma. Pilares pintados de cedro tienen flores talladas y líneas pálidas de oro. Lámparas cálidas llenan el lugar de luz miel.
+[181|NARRATOR_TARGET_es|0.75] Entras bajo el techo alto en sombra de la popa. Pisas esteras suaves tejidas de palma sobre la madera. Pilares pintados de cedro llevan flores de loto y bandas de oro. Lámparas tibias dan luz color miel.
 [PAUSE|2.0]
-[181|NARRATOR_TARGET_es_repeat|0.70] Entras bajo el techo en sombra de popa sobre esteras suaves de palma. Pilares pintados de cedro tienen flores talladas y líneas pálidas de oro. Lámparas cálidas llenan el lugar de luz miel.
+[181|NARRATOR_TARGET_es_repeat|0.70] Entras bajo el techo alto en sombra de la popa. Pisas esteras suaves tejidas de palma sobre la madera. Pilares pintados de cedro llevan flores de loto y bandas de oro. Lámparas tibias dan luz color miel.
 [PAUSE|4.0]
 [182|NARRATOR_NATIVE_en|0.80] Low cedar chests inlaid with ivory and ebony stand beside the cabin wall. Fine golden trim catches yellow lamp glow along smooth wooden corners. Every object aboard rests in quiet evening order.
 [PAUSE|2.0]
-[182|NARRATOR_TARGET_es|0.75] Cofres bajos de cedro con marfil y madera oscura están junto al muro de cabina. Bordes finos de oro toman luz amarilla en las esquinas lisas. Cada objeto en el barco descansa en orden tranquilo.
+[182|NARRATOR_TARGET_es|0.75] Cofres bajos de cedro con marfil y madera oscura siguen junto al muro. Bordes finos de oro toman la luz amarilla de lámpara. No hay desorden en las tapas lisas. Todo descansa en paz.
 [PAUSE|2.0]
-[182|NARRATOR_TARGET_es_repeat|0.70] Cofres bajos de cedro con marfil y madera oscura están junto al muro de cabina. Bordes finos de oro toman luz amarilla en las esquinas lisas. Cada objeto en el barco descansa en orden tranquilo.
+[182|NARRATOR_TARGET_es_repeat|0.70] Cofres bajos de cedro con marfil y madera oscura siguen junto al muro. Bordes finos de oro toman la luz amarilla de lámpara. No hay desorden en las tapas lisas. Todo descansa en paz.
 [PAUSE|4.0]
 [183|NARRATOR_NATIVE_en|0.80] Two fingers brush the smooth corner of a dark cedar chest. Thin bright lines of hammered gold gleam cleanly along dry polished wood. Everything inside this sheltered space feels clean and still.
 [PAUSE|2.0]
-[183|NARRATOR_TARGET_es|0.75] Dos dedos rozan la esquina lisa de un cofre oscuro de cedro. Líneas finas de oro brillan limpias sobre la madera seca y pulida. Todo dentro de este lugar cubierto está limpio y quieto.
+[183|NARRATOR_TARGET_es|0.75] Dos dedos rozan la esquina lisa de un cofre oscuro de cedro. La madera seca está tibia y pulida al tacto. Líneas finas de oro brillan limpias en la sombra. El espacio cerrado se siente seguro.
 [PAUSE|2.0]
-[183|NARRATOR_TARGET_es_repeat|0.70] Dos dedos rozan la esquina lisa de un cofre oscuro de cedro. Líneas finas de oro brillan limpias sobre la madera seca y pulida. Todo dentro de este lugar cubierto está limpio y quieto.
+[183|NARRATOR_TARGET_es_repeat|0.70] Dos dedos rozan la esquina lisa de un cofre oscuro de cedro. La madera seca está tibia y pulida al tacto. Líneas finas de oro brillan limpias en la sombra. El espacio cerrado se siente seguro.
 [PAUSE|4.0]
 [184|NARRATOR_NATIVE_en|0.80] On a low wooden stand rests a shallow alabaster bowl of oil. Its steady wick burns softly with sweet scent of wild lotus. Warm golden rings shine across nearby woven reed mats.
 [PAUSE|2.0]
-[184|NARRATOR_TARGET_es|0.75] Sobre un pie bajo de madera descansa un cuenco de alabastro con aceite. Su mecha firme arde suave con olor dulce de loto silvestre. Aros cálidos de oro brillan sobre las esteras cercanas de junco.
+[184|NARRATOR_TARGET_es|0.75] Sobre un soporte bajo de madera hay un cuenco de alabastro. Contiene aceite limpio de sésamo. Su llama firme arde suave con olor dulce de loto. Anillos dorados brillan en esteras cercanas.
 [PAUSE|2.0]
-[184|NARRATOR_TARGET_es_repeat|0.70] Sobre un pie bajo de madera descansa un cuenco de alabastro con aceite. Su mecha firme arde suave con olor dulce de loto silvestre. Aros cálidos de oro brillan sobre las esteras cercanas de junco.
+[184|NARRATOR_TARGET_es_repeat|0.70] Sobre un soporte bajo de madera hay un cuenco de alabastro. Contiene aceite limpio de sésamo. Su llama firme arde suave con olor dulce de loto. Anillos dorados brillan en esteras cercanas.
 [PAUSE|4.0]
+[IMAGE|07] First-person night view from the carved cedar stern rail beside the gilded falcon sternpost and twin painted rudder paddles gliding cleanly down the calm moonlit Nile lined with dark date palms, no people
 [185|NARRATOR_NATIVE_en|0.80] Walking toward the open stern rail, you look down at moonlit water. Twin painted rudder blades slice cleanly through the dark Nile without foam. Amber lamp light reaches gently toward the water edge.
 [PAUSE|2.0]
-[185|NARRATOR_TARGET_es|0.75] Caminas hacia la baranda abierta de popa y miras el agua bajo la luna. Dos timones pintados cortan limpios el Nilo oscuro sin espuma. La luz ámbar de lámpara llega suave hasta el borde del agua.
+[185|NARRATOR_TARGET_es|0.75] Caminas hacia la baranda abierta de la popa. Miras abajo el agua iluminada por la luna. Dos remos pintados cortan el Nilo oscuro sin espuma. Luz ámbar llega suave al borde del agua.
 [PAUSE|2.0]
-[185|NARRATOR_TARGET_es_repeat|0.70] Caminas hacia la baranda abierta de popa y miras el agua bajo la luna. Dos timones pintados cortan limpios el Nilo oscuro sin espuma. La luz ámbar de lámpara llega suave hasta el borde del agua.
+[185|NARRATOR_TARGET_es_repeat|0.70] Caminas hacia la baranda abierta de la popa. Miras abajo el agua iluminada por la luna. Dos remos pintados cortan el Nilo oscuro sin espuma. Luz ámbar llega suave al borde del agua.
 [PAUSE|4.0]
 [186|NARRATOR_NATIVE_en|0.80] The oil lamp gives soft sweet light beside the dark stern rail. Warm amber brightness mixes gently with moonlight on dark moving river ripples. Smooth water shines quietly near the wooden hull edge.
 [PAUSE|2.0]
-[186|NARRATOR_TARGET_es|0.75] La lámpara de aceite da luz suave y dulce junto a la baranda oscura. Brillo cálido se mezcla con luz de luna en olas oscuras del río. El agua lisa brilla quieta cerca del borde de madera.
+[186|NARRATOR_TARGET_es|0.75] La lámpara de aceite da luz dulce junto a la baranda oscura. Brillo ámbar se mezcla con luz de luna en olas lentas. El agua lisa brilla quieta cerca del borde de madera. Tu respiración sigue ese paso.
 [PAUSE|2.0]
-[186|NARRATOR_TARGET_es_repeat|0.70] La lámpara de aceite da luz suave y dulce junto a la baranda oscura. Brillo cálido se mezcla con luz de luna en olas oscuras del río. El agua lisa brilla quieta cerca del borde de madera.
+[186|NARRATOR_TARGET_es_repeat|0.70] La lámpara de aceite da luz dulce junto a la baranda oscura. Brillo ámbar se mezcla con luz de luna en olas lentas. El agua lisa brilla quieta cerca del borde de madera. Tu respiración sigue ese paso.
 [PAUSE|4.0]
 [187|NARRATOR_NATIVE_en|0.80] You gaze back over the wide Nile stretching southward behind the boat. Palm-lined banks frame a long silver avenue beneath the rising moon. The entire river valley sleeps in serene unbroken balance.
 [PAUSE|2.0]
-[187|NARRATOR_TARGET_es|0.75] Miras atrás sobre el Nilo ancho que sigue al sur detrás del barco. Orillas con palmas enmarcan un camino plateado bajo la luna que sube. Todo el valle del río duerme en paz y equilibrio.
+[187|NARRATOR_TARGET_es|0.75] Miras atrás por el Nilo ancho hacia el sur. Orillas con palmas forman un camino largo de plata bajo la luna. No hay nubes sobre las lomas del desierto. Todo el valle duerme en equilibrio.
 [PAUSE|2.0]
-[187|NARRATOR_TARGET_es_repeat|0.70] Miras atrás sobre el Nilo ancho que sigue al sur detrás del barco. Orillas con palmas enmarcan un camino plateado bajo la luna que sube. Todo el valle del río duerme en paz y equilibrio.
+[187|NARRATOR_TARGET_es_repeat|0.70] Miras atrás por el Nilo ancho hacia el sur. Orillas con palmas forman un camino largo de plata bajo la luna. No hay nubes sobre las lomas del desierto. Todo el valle duerme en equilibrio.
 [PAUSE|4.0]
 [188|NARRATOR_NATIVE_en|0.80] High above the wide silver river hangs a pale crescent moon. Bright Egyptian stars gleam steadily across the deep indigo night sky. Warm lantern glow stays low behind your relaxed shoulder.
 [PAUSE|2.0]
-[188|NARRATOR_TARGET_es|0.75] Alto sobre el río plateado cuelga una luna pálida y fina. Estrellas claras brillan firmes por el cielo azul oscuro de noche. La luz tibia de lámpara queda baja detrás de tu hombro suelto.
+[188|NARRATOR_TARGET_es|0.75] Alto sobre el río plateado cuelga una luna blanca en media curva. Estrellas claras brillan firmes por el cielo azul oscuro. La luz tibia queda baja detrás de tu hombro. Mirar el cielo calma tu vista.
 [PAUSE|2.0]
-[188|NARRATOR_TARGET_es_repeat|0.70] Alto sobre el río plateado cuelga una luna pálida y fina. Estrellas claras brillan firmes por el cielo azul oscuro de noche. La luz tibia de lámpara queda baja detrás de tu hombro suelto.
+[188|NARRATOR_TARGET_es_repeat|0.70] Alto sobre el río plateado cuelga una luna blanca en media curva. Estrellas claras brillan firmes por el cielo azul oscuro. La luz tibia queda baja detrás de tu hombro. Mirar el cielo calma tu vista.
 [PAUSE|4.0]
 [189|NARRATOR_NATIVE_en|0.80] You linger by the smooth rail watching the white moon over water. Bright stars stay completely still high above the dark cedar mast. Your eyelids feel pleasantly heavy inside that silver calm.
 [PAUSE|2.0]
-[189|NARRATOR_TARGET_es|0.75] Quedas junto a la baranda lisa mirando la luna blanca sobre el agua. Las estrellas claras quedan del todo quietas sobre el mástil oscuro de cedro. Tus párpados pesan cómodos dentro de esa calma plateada.
+[189|NARRATOR_TARGET_es|0.75] Quedas junto a la baranda lisa frente al agua. Miras la luna blanca sobre ondas oscuras del río. Las estrellas claras quedan quietas sobre el mástil de cedro. Tus párpados pesan cómodos en esa calma.
 [PAUSE|2.0]
-[189|NARRATOR_TARGET_es_repeat|0.70] Quedas junto a la baranda lisa mirando la luna blanca sobre el agua. Las estrellas claras quedan del todo quietas sobre el mástil oscuro de cedro. Tus párpados pesan cómodos dentro de esa calma plateada.
+[189|NARRATOR_TARGET_es_repeat|0.70] Quedas junto a la baranda lisa frente al agua. Miras la luna blanca sobre ondas oscuras del río. Las estrellas claras quedan quietas sobre el mástil de cedro. Tus párpados pesan cómodos en esa calma.
 [PAUSE|4.0]
 [190|NARRATOR_NATIVE_en|0.80] Resting both arms along curved cedar wood, you feel gentle night air. Cool river breeze glides softly across your cheeks and lifts faint warmth. Distant palm fronds rustle gently before fading into water hush.
 [PAUSE|2.0]
-[190|NARRATOR_TARGET_es|0.75] Apoyando ambos brazos en madera curva de cedro, sientes aire suave de noche. Brisa fresca del río pasa por tus mejillas y quita calor leve. Hojas lejanas de palma suenan suaves en el sonido del agua.
+[190|NARRATOR_TARGET_es|0.75] Apoyas ambos brazos en la madera curva de cedro. Sientes aire suave de noche pasar por tus mejillas. Brisa fresca quita calor leve de tu frente. Hojas lejanas de palma suenan muy bajas.
 [PAUSE|2.0]
-[190|NARRATOR_TARGET_es_repeat|0.70] Apoyando ambos brazos en madera curva de cedro, sientes aire suave de noche. Brisa fresca del río pasa por tus mejillas y quita calor leve. Hojas lejanas de palma suenan suaves en el sonido del agua.
+[190|NARRATOR_TARGET_es_repeat|0.70] Apoyas ambos brazos en la madera curva de cedro. Sientes aire suave de noche pasar por tus mejillas. Brisa fresca quita calor leve de tu frente. Hojas lejanas de palma suenan muy bajas.
 [PAUSE|4.0]
 [191|NARRATOR_NATIVE_en|0.80] A low cushioned bench under the canopy holds plump cream linen bolsters. You breathe clean river air one calm minute longer beside the rail. Warm cedar walls keep the evening air comfortable and dry.
 [PAUSE|2.0]
-[191|NARRATOR_TARGET_es|0.75] Un banco bajo con cojines bajo el techo tiene almohadas crema de lino. Respiras aire limpio del río un minuto calmo más junto a la baranda. Muros cálidos de cedro guardan el aire cómodo y seco.
+[191|NARRATOR_TARGET_es|0.75] Un banco bajo con cojines espera bajo el techo de popa. Tiene almohadas gruesas de lino en color crema natural. Respiras aire limpio del río un minuto más junto al borde. Muros de cedro guardan aire seco.
 [PAUSE|2.0]
-[191|NARRATOR_TARGET_es_repeat|0.70] Un banco bajo con cojines bajo el techo tiene almohadas crema de lino. Respiras aire limpio del río un minuto calmo más junto a la baranda. Muros cálidos de cedro guardan el aire cómodo y seco.
+[191|NARRATOR_TARGET_es_repeat|0.70] Un banco bajo con cojines espera bajo el techo de popa. Tiene almohadas gruesas de lino en color crema natural. Respiras aire limpio del río un minuto más junto al borde. Muros de cedro guardan aire seco.
 [PAUSE|4.0]
 [192|NARRATOR_NATIVE_en|0.80] Your bare palm glides down the smooth carved wooden rail once more. Cool night wind refreshes your face with zero dust or harsh chill. Ready to rest, you look toward the sheltered cabin door.
 [PAUSE|2.0]
-[192|NARRATOR_TARGET_es|0.75] Tu palma pasa una vez más por la baranda lisa de madera tallada. El viento fresco de noche refresca tu cara sin polvo ni frío duro. Listo para descansar, miras hacia la puerta cubierta de cabina.
+[192|NARRATOR_TARGET_es|0.75] Tu palma pasa otra vez por la baranda lisa de madera. El viento de noche refresca tu cara sin polvo ni frío. Tu boca descansa suelta y sin tensión. Miras listo hacia la puerta de cabina.
 [PAUSE|2.0]
-[192|NARRATOR_TARGET_es_repeat|0.70] Tu palma pasa una vez más por la baranda lisa de madera tallada. El viento fresco de noche refresca tu cara sin polvo ni frío duro. Listo para descansar, miras hacia la puerta cubierta de cabina.
+[192|NARRATOR_TARGET_es_repeat|0.70] Tu palma pasa otra vez por la baranda lisa de madera. El viento de noche refresca tu cara sin polvo ni frío. Tu boca descansa suelta y sin tensión. Miras listo hacia la puerta de cabina.
 [PAUSE|4.0]
 [193|NARRATOR_NATIVE_en|0.80] Turning away from the stern rail, you walk back beneath the canopy. Above the wooden frame, the white square sail glows against dark stars. Smooth river current carries the royal barge easily through the night.
 [PAUSE|2.0]
-[193|NARRATOR_TARGET_es|0.75] Girando lejos de la baranda de popa, vuelves bajo el techo de madera. Arriba, la vela cuadrada blanca brilla contra estrellas oscuras. La corriente suave lleva fácil el barco real durante la noche.
+[193|NARRATOR_TARGET_es|0.75] Dejas la baranda de popa y vuelves bajo el techo de madera. Arriba la vela cuadrada blanca brilla contra estrellas oscuras. No hay voces ni remos en el agua. La corriente lleva el barco real sin esfuerzo.
 [PAUSE|2.0]
-[193|NARRATOR_TARGET_es_repeat|0.70] Girando lejos de la baranda de popa, vuelves bajo el techo de madera. Arriba, la vela cuadrada blanca brilla contra estrellas oscuras. La corriente suave lleva fácil el barco real durante la noche.
+[193|NARRATOR_TARGET_es_repeat|0.70] Dejas la baranda de popa y vuelves bajo el techo de madera. Arriba la vela cuadrada blanca brilla contra estrellas oscuras. No hay voces ni remos en el agua. La corriente lleva el barco real sin esfuerzo.
 [PAUSE|4.0]
 [194|NARRATOR_NATIVE_en|0.80] Soft woven reed mats cushion every quiet step toward the cabin wall. Thick braided rushes silence your heels completely across clean cedar wood. Warm honey light shines softly beneath pale linen doorway curtains.
 [PAUSE|2.0]
-[194|NARRATOR_TARGET_es|0.75] Esteras suaves de junco reciben cada paso tranquilo hacia el muro de cabina. Juncos gruesos quitan todo ruido bajo tus pies sobre madera limpia de cedro. Luz miel tibia brilla suave bajo cortinas pálidas de lino.
+[194|NARRATOR_TARGET_es|0.75] Esteras suaves de junco reciben cada paso hacia la cabina. Gruesos juncos quitan todo sonido bajo tus pies. Luz tibia color miel sale bajo cortinas claras de lino. La entrada espera muy cerca.
 [PAUSE|2.0]
-[194|NARRATOR_TARGET_es_repeat|0.70] Esteras suaves de junco reciben cada paso tranquilo hacia el muro de cabina. Juncos gruesos quitan todo ruido bajo tus pies sobre madera limpia de cedro. Luz miel tibia brilla suave bajo cortinas pálidas de lino.
+[194|NARRATOR_TARGET_es_repeat|0.70] Esteras suaves de junco reciben cada paso hacia la cabina. Gruesos juncos quitan todo sonido bajo tus pies. Luz tibia color miel sale bajo cortinas claras de lino. La entrada espera muy cerca.
 [PAUSE|4.0]
 [195|NARRATOR_NATIVE_en|0.80] Pausing halfway toward the draped doorway, you glance up at the sail. Pale linen stays completely still above your head in gentle wind. The wide Nile river carries the wooden boat toward quiet midnight rest.
 [PAUSE|2.0]
-[195|NARRATOR_TARGET_es|0.75] Paras a mitad hacia la puerta con cortina y miras arriba la vela. El lino pálido está del todo quieto sobre tu cabeza en el viento suave. El río ancho del Nilo lleva el barco hacia el descanso.
+[195|NARRATOR_TARGET_es|0.75] Paras a medio camino ante la puerta con cortinas. Miras arriba hacia la tela pálida de la vela. El lino está quieto sobre tu cabeza en el viento suave. El río ancho lleva el barco al descanso.
 [PAUSE|2.0]
-[195|NARRATOR_TARGET_es_repeat|0.70] Paras a mitad hacia la puerta con cortina y miras arriba la vela. El lino pálido está del todo quieto sobre tu cabeza en el viento suave. El río ancho del Nilo lleva el barco hacia el descanso.
+[195|NARRATOR_TARGET_es_repeat|0.70] Paras a medio camino ante la puerta con cortinas. Miras arriba hacia la tela pálida de la vela. El lino está quieto sobre tu cabeza en el viento suave. El río ancho lleva el barco al descanso.
 [PAUSE|4.0]
 [196|NARRATOR_NATIVE_en|0.80] Tall curtains of fine Egyptian linen hang neatly across the cabin lintel. Mild river draft stirs the pale pleated folds barely a fraction. Low golden warmth glows steadily behind the soft woven cloth.
 [PAUSE|2.0]
-[196|NARRATOR_TARGET_es|0.75] Cortinas altas de lino fino cuelgan ordenadas sobre la puerta de la cabina. Brisa leve del río mueve poco la tela pálida y suave. Luz baja dorada brilla firme detrás del lino tejido.
+[196|NARRATOR_TARGET_es|0.75] Cortinas altas de lino fino cuelgan ordenadas en la puerta. Brisa leve del río mueve poco los pliegues pálidos. Calor bajo y dorado brilla firme detrás de la tela suave. Ahí empieza el descanso interior.
 [PAUSE|2.0]
-[196|NARRATOR_TARGET_es_repeat|0.70] Cortinas altas de lino fino cuelgan ordenadas sobre la puerta de la cabina. Brisa leve del río mueve poco la tela pálida y suave. Luz baja dorada brilla firme detrás del lino tejido.
+[196|NARRATOR_TARGET_es_repeat|0.70] Cortinas altas de lino fino cuelgan ordenadas en la puerta. Brisa leve del río mueve poco los pliegues pálidos. Calor bajo y dorado brilla firme detrás de la tela suave. Ahí empieza el descanso interior.
 [PAUSE|4.0]
 [197|NARRATOR_NATIVE_en|0.80] Lifting one relaxed hand, you part the cool ivory linen curtain aside. Fine cloth smells lightly of sun-bleached flax and dried cedar shavings. Beyond opens a quiet room paneled in warm wood and rush mats.
 [PAUSE|2.0]
-[197|NARRATOR_TARGET_es|0.75] Levantando una mano suelta, abres a un lado la cortina fresca de lino blanco. La tela fina huele suave a lino limpio y cedro seco. Adentro se abre un cuarto calmo con madera tibia y esteras.
+[197|NARRATOR_TARGET_es|0.75] Levantas una mano suelta y apartas la cortina fresca de lino blanco. La tela fina huele suave a lino limpio y cedro seco. Adentro se abre un cuarto calmo con madera tibia y esteras. No hay luz fuerte.
 [PAUSE|2.0]
-[197|NARRATOR_TARGET_es_repeat|0.70] Levantando una mano suelta, abres a un lado la cortina fresca de lino blanco. La tela fina huele suave a lino limpio y cedro seco. Adentro se abre un cuarto calmo con madera tibia y esteras.
+[197|NARRATOR_TARGET_es_repeat|0.70] Levantas una mano suelta y apartas la cortina fresca de lino blanco. La tela fina huele suave a lino limpio y cedro seco. Adentro se abre un cuarto calmo con madera tibia y esteras. No hay luz fuerte.
 [PAUSE|4.0]
 [198|NARRATOR_NATIVE_en|0.80] Stepping over the wooden sill, you let the fine cloth curtain close. Outside breezes soften at once into a muffled river whisper beneath the floor. The sheltered sleeping room waits calmly in soft golden shadow.
 [PAUSE|2.0]
-[198|NARRATOR_TARGET_es|0.75] Cruzando el umbral de madera, dejas cerrar la cortina fina de tela. El viento de afuera baja pronto a un sonido suave del río bajo el suelo. El cuarto cerrado para dormir espera en silencio y sombra dorada.
+[198|NARRATOR_TARGET_es|0.75] Cruzas el umbral liso de madera hacia adentro. La cortina fina de tela se cierra detrás de tus hombros. El viento de afuera baja a un susurro bajo el suelo. El cuarto cerrado espera en sombra dorada.
 [PAUSE|2.0]
-[198|NARRATOR_TARGET_es_repeat|0.70] Cruzando el umbral de madera, dejas cerrar la cortina fina de tela. El viento de afuera baja pronto a un sonido suave del río bajo el suelo. El cuarto cerrado para dormir espera en silencio y sombra dorada.
+[198|NARRATOR_TARGET_es_repeat|0.70] Cruzas el umbral liso de madera hacia adentro. La cortina fina de tela se cierra detrás de tus hombros. El viento de afuera baja a un susurro bajo el suelo. El cuarto cerrado espera en sombra dorada.
 [PAUSE|4.0]
 [199|NARRATOR_NATIVE_en|0.80] Thick cedar walls lined with woven reeds keep every stray draft outside. Painted gold stars gleam calmly across the dark blue ceiling beams above. Low alabaster oil lamps fill the cabin with soft peace.
 [PAUSE|2.0]
-[199|NARRATOR_TARGET_es|0.75] Muros gruesos de cedro con juncos dejan fuera todo aire frío. Estrellas doradas pintadas brillan suaves en el techo azul oscuro arriba. Lámparas bajas de alabastro llenan la cabina de paz suave.
+[199|NARRATOR_TARGET_es|0.75] Muros gruesos de cedro con juncos dejan afuera todo aire frío. Estrellas doradas pintadas brillan en el techo azul oscuro arriba. Esteras lisas cubren el suelo limpio. Lámparas bajas llenan el cuarto de paz.
 [PAUSE|2.0]
-[199|NARRATOR_TARGET_es_repeat|0.70] Muros gruesos de cedro con juncos dejan fuera todo aire frío. Estrellas doradas pintadas brillan suaves en el techo azul oscuro arriba. Lámparas bajas de alabastro llenan la cabina de paz suave.
+[199|NARRATOR_TARGET_es_repeat|0.70] Muros gruesos de cedro con juncos dejan afuera todo aire frío. Estrellas doradas pintadas brillan en el techo azul oscuro arriba. Esteras lisas cubren el suelo limpio. Lámparas bajas llenan el cuarto de paz.
 [PAUSE|4.0]
 [200|NARRATOR_NATIVE_en|0.80] Against the inner wall stands a low royal couch of dark wood. Crisp white linen sheets lie turned neatly down across soft leather straps. A folded woven cotton throw rests cleanly beside the wooden headrest.
 [PAUSE|2.0]
-[200|NARRATOR_TARGET_es|0.75] Junto al muro interior está una cama baja real de madera oscura. Sábanas blancas limpias de lino descansan ordenadas sobre cuerdas suaves. Una manta doblada de algodón espera limpia junto a la cabecera de madera.
+[200|NARRATOR_TARGET_es|0.75] Junto al muro interior hay una cama baja de madera oscura. Sábanas blancas de lino cubren las correas firmes de cuero. Una manta ligera doblada descansa junto a la cabecera. Todo espera limpio y fresco.
 [PAUSE|2.0]
-[200|NARRATOR_TARGET_es_repeat|0.70] Junto al muro interior está una cama baja real de madera oscura. Sábanas blancas limpias de lino descansan ordenadas sobre cuerdas suaves. Una manta doblada de algodón espera limpia junto a la cabecera de madera.
+[200|NARRATOR_TARGET_es_repeat|0.70] Junto al muro interior hay una cama baja de madera oscura. Sábanas blancas de lino cubren las correas firmes de cuero. Una manta ligera doblada descansa junto a la cabecera. Todo espera limpio y fresco.
 [PAUSE|4.0]
 [201|NARRATOR_NATIVE_en|0.80] Both palms brush across the cool linen sheets on the low bed. Smooth dry cloth smells faintly of dried root and cedar. Soft linen invites your tired body downward to rest.
 [PAUSE|2.0]
-[201|NARRATOR_TARGET_es|0.75] Ambas palmas pasan por las sábanas frescas de lino sobre la cama baja. La tela lisa y seca huele suave a raíz seca y cedro. El lino suave invita a tu cuerpo cansado abajo para descansar.
+[201|NARRATOR_TARGET_es|0.75] Ambas palmas rozan las sábanas frescas de lino sobre la cama. La tela lisa y seca huele suave a raíz seca y cedro. Tocas el borde sin desordenar la cama. La suavidad invita a acostarse.
 [PAUSE|2.0]
-[201|NARRATOR_TARGET_es_repeat|0.70] Ambas palmas pasan por las sábanas frescas de lino sobre la cama baja. La tela lisa y seca huele suave a raíz seca y cedro. El lino suave invita a tu cuerpo cansado abajo para descansar.
+[201|NARRATOR_TARGET_es_repeat|0.70] Ambas palmas rozan las sábanas frescas de lino sobre la cama. La tela lisa y seca huele suave a raíz seca y cedro. Tocas el borde sin desordenar la cama. La suavidad invita a acostarse.
 [PAUSE|4.0]
 [202|NARRATOR_NATIVE_en|0.80] Sitting lightly on the couch edge, you feel leather straps yield silently. Reed sandals come off neatly side by side upon cool rush matting. Your bare feet lift easily onto crisp white Egyptian linen sheets.
 [PAUSE|2.0]
-[202|NARRATOR_TARGET_es|0.75] Te sientas suave en el borde de la cama y sientes las tiras ceder sin ruido. Tus sandalias quedan ordenadas lado a lado sobre la estera fresca. Tus pies descalzos suben fácil sobre sábanas blancas y limpias.
+[202|NARRATOR_TARGET_es|0.75] Te sientas ligero en el borde de la cama baja. Sientes ceder sin ruido las correas de cuero. Tus sandalias quedan juntas sobre esteras frescas. Tus pies suben despacio a las sábanas blancas de lino.
 [PAUSE|2.0]
-[202|NARRATOR_TARGET_es_repeat|0.70] Te sientas suave en el borde de la cama y sientes las tiras ceder sin ruido. Tus sandalias quedan ordenadas lado a lado sobre la estera fresca. Tus pies descalzos suben fácil sobre sábanas blancas y limpias.
+[202|NARRATOR_TARGET_es_repeat|0.70] Te sientas ligero en el borde de la cama baja. Sientes ceder sin ruido las correas de cuero. Tus sandalias quedan juntas sobre esteras frescas. Tus pies suben despacio a las sábanas blancas de lino.
 [PAUSE|4.0]
 [203|NARRATOR_NATIVE_en|0.80] Leaning onto one elbow, you pull the light throw over your shoulders. Cool bottom sheets soothe your legs after the warm evening air. Resting your head on padded linen releases every trace of neck tension.
 [PAUSE|2.0]
-[203|NARRATOR_TARGET_es|0.75] Apoyado en un codo, subes la tela ligera sobre tus hombros. Sábanas frescas calman tus piernas tras el aire tibio de tarde. Tu cabeza descansa en lino suave y suelta toda tensión del cuello.
+[203|NARRATOR_TARGET_es|0.75] Apoyas un lado del cuerpo y subes la manta ligera a tus hombros. Sábanas frescas calman tus piernas tras el aire tibio. Tu cabeza descansa en lino suave sobre la madera. Tu cuello suelta toda fuerza.
 [PAUSE|2.0]
-[203|NARRATOR_TARGET_es_repeat|0.70] Apoyado en un codo, subes la tela ligera sobre tus hombros. Sábanas frescas calman tus piernas tras el aire tibio de tarde. Tu cabeza descansa en lino suave y suelta toda tensión del cuello.
+[203|NARRATOR_TARGET_es_repeat|0.70] Apoyas un lado del cuerpo y subes la manta ligera a tus hombros. Sábanas frescas calman tus piernas tras el aire tibio. Tu cabeza descansa en lino suave sobre la madera. Tu cuello suelta toda fuerza.
 [PAUSE|4.0]
 [204|NARRATOR_NATIVE_en|0.80] In the quiet cabin corner sits a small alabaster lamp inside bronze. Soft yellow light glows through pale stone without touching your closed eyes. Its tiny still flame never trembles inside the calm room air.
 [PAUSE|2.0]
-[204|NARRATOR_TARGET_es|0.75] En el rincón tranquilo de cabina está una lámpara pequeña de alabastro en bronce. Luz amarilla suave brilla por la piedra pálida sin molestar tus ojos. Su llama quieta no se mueve nunca en el cuarto calmo.
+[204|NARRATOR_TARGET_es|0.75] En un rincón tranquilo hay una lámpara pequeña de alabastro. Descansa dentro de un plato de bronce. Luz amarilla brilla por la piedra pálida sin tocar tus ojos. Su llama quieta no se mueve.
 [PAUSE|2.0]
-[204|NARRATOR_TARGET_es_repeat|0.70] En el rincón tranquilo de cabina está una lámpara pequeña de alabastro en bronce. Luz amarilla suave brilla por la piedra pálida sin molestar tus ojos. Su llama quieta no se mueve nunca en el cuarto calmo.
+[204|NARRATOR_TARGET_es_repeat|0.70] En un rincón tranquilo hay una lámpara pequeña de alabastro. Descansa dentro de un plato de bronce. Luz amarilla brilla por la piedra pálida sin tocar tus ojos. Su llama quieta no se mueve.
 [PAUSE|4.0]
 [205|NARRATOR_NATIVE_en|0.80] Settling onto your side facing the wooden lattice window, you rest still. Solid cedar bed frames hold your whole weight in complete silence. Your hands lie open and warm atop smooth cool white linen.
 [PAUSE|2.0]
-[205|NARRATOR_TARGET_es|0.75] Acostado de lado frente a la ventana de madera, descansas muy quieto. El marco firme de cedro sostiene todo tu peso en silencio completo. Tus manos quedan abiertas y tibias sobre el lino blanco y fresco.
+[205|NARRATOR_TARGET_es|0.75] Te acomodas de lado frente a la ventana tallada de madera. La cama firme de cedro sostiene todo tu peso en silencio. Tus rodillas descansan cómodas bajo la manta ligera. Tus manos quedan abiertas sobre lino fresco.
 [PAUSE|2.0]
-[205|NARRATOR_TARGET_es_repeat|0.70] Acostado de lado frente a la ventana de madera, descansas muy quieto. El marco firme de cedro sostiene todo tu peso en silencio completo. Tus manos quedan abiertas y tibias sobre el lino blanco y fresco.
+[205|NARRATOR_TARGET_es_repeat|0.70] Te acomodas de lado frente a la ventana tallada de madera. La cama firme de cedro sostiene todo tu peso en silencio. Tus rodillas descansan cómodas bajo la manta ligera. Tus manos quedan abiertas sobre lino fresco.
 [PAUSE|4.0]
 [206|NARRATOR_NATIVE_en|0.80] Cool river air enters softly through fine carved lattice above your pillow. Sweet scent of water lilies blends easily with dry cabin cedarwood. Your jaw loosens completely while quiet breath enters deep and slow.
 [PAUSE|2.0]
-[206|NARRATOR_TARGET_es|0.75] Aire fresco del río entra suave por la madera tallada sobre tu almohada. Olor dulce de flores de agua se mezcla fácil con cedro seco. Tu boca descansa suelta mientras respiras hondo y despacio.
+[206|NARRATOR_TARGET_es|0.75] Aire fresco del río entra por la madera tallada sobre tu almohada. Olor dulce de flores de agua se mezcla con cedro seco. Tu boca descansa suelta contra la tela limpia. Respiras hondo y despacio.
 [PAUSE|2.0]
-[206|NARRATOR_TARGET_es_repeat|0.70] Aire fresco del río entra suave por la madera tallada sobre tu almohada. Olor dulce de flores de agua se mezcla fácil con cedro seco. Tu boca descansa suelta mientras respiras hondo y despacio.
+[206|NARRATOR_TARGET_es_repeat|0.70] Aire fresco del río entra por la madera tallada sobre tu almohada. Olor dulce de flores de agua se mezcla con cedro seco. Tu boca descansa suelta contra la tela limpia. Respiras hondo y despacio.
 [PAUSE|4.0]
 [207|NARRATOR_NATIVE_en|0.80] Beneath solid cedar planks and rush mats, steady Nile water glides past. That soft river sound feels rounded and gentle inside the sheltered cabin. Listening calmly makes your eyelids feel wonderfully warm and heavy.
 [PAUSE|2.0]
-[207|NARRATOR_TARGET_es|0.75] Bajo las tablas firmes de cedro y esteras, el agua del Nilo pasa pareja. Ese sonido suave del río se siente dulce dentro de la cabina cerrada. Escuchar con calma hace tus párpados tibios y pesados.
+[207|NARRATOR_TARGET_es|0.75] Bajo tablas sólidas de cedro y esteras corre el agua firme del Nilo. Ese sonido bajo del río suena suave dentro de la cabina. Cada ola mece el barco apenas un poco. Escuchar da peso tibio a tus párpados.
 [PAUSE|2.0]
-[207|NARRATOR_TARGET_es_repeat|0.70] Bajo las tablas firmes de cedro y esteras, el agua del Nilo pasa pareja. Ese sonido suave del río se siente dulce dentro de la cabina cerrada. Escuchar con calma hace tus párpados tibios y pesados.
+[207|NARRATOR_TARGET_es_repeat|0.70] Bajo tablas sólidas de cedro y esteras corre el agua firme del Nilo. Ese sonido bajo del río suena suave dentro de la cabina. Cada ola mece el barco apenas un poco. Escuchar da peso tibio a tus párpados.
 [PAUSE|4.0]
 [208|NARRATOR_NATIVE_en|0.80] Cool Nile breath enters gently through your nose without any effort. Your chest rises and sinks softly beneath the light woven linen cover. Quiet cabin stillness deepens calmly between one gentle ripple and the next.
 [PAUSE|2.0]
-[208|NARRATOR_TARGET_es|0.75] Aire fresco del Nilo entra suave por tu nariz sin ningún esfuerzo. Tu pecho sube y baja blando bajo la tela ligera de lino. El silencio calmo de cabina crece hondo entre cada ola suave.
+[208|NARRATOR_TARGET_es|0.75] Aire fresco del Nilo entra por tu nariz sin ningún esfuerzo. Tu pecho sube y baja suave bajo la tela ligera de lino. El silencio de cabina crece entre cada ola lenta. Ningún ruido rompe esa calma.
 [PAUSE|2.0]
-[208|NARRATOR_TARGET_es_repeat|0.70] Aire fresco del Nilo entra suave por tu nariz sin ningún esfuerzo. Tu pecho sube y baja blando bajo la tela ligera de lino. El silencio calmo de cabina crece hondo entre cada ola suave.
+[208|NARRATOR_TARGET_es_repeat|0.70] Aire fresco del Nilo entra por tu nariz sin ningún esfuerzo. Tu pecho sube y baja suave bajo la tela ligera de lino. El silencio de cabina crece entre cada ola lenta. Ningún ruido rompe esa calma.
 [PAUSE|4.0]
 [209|NARRATOR_NATIVE_en|0.80] Through small openings in the wooden window shines dark indigo night sky. One bright star hangs steadily beside the thin silver crescent moon. Soft pale light touches moving river swells outside without disturbing you.
 [PAUSE|2.0]
-[209|NARRATOR_TARGET_es|0.75] Por huecos pequeños de la ventana de madera brilla el cielo azul oscuro. Una estrella clara cuelga firme junto a la luna fina de plata. Luz suave pálida toca las olas del río afuera sin molestarte.
+[209|NARRATOR_TARGET_es|0.75] Por huecos pequeños de la ventana brilla el cielo azul oscuro. Una estrella clara cuelga firme junto a la luna blanca. Luz pálida toca olas lentas afuera sobre el río. Todo afuera sigue sereno.
 [PAUSE|2.0]
-[209|NARRATOR_TARGET_es_repeat|0.70] Por huecos pequeños de la ventana de madera brilla el cielo azul oscuro. Una estrella clara cuelga firme junto a la luna fina de plata. Luz suave pálida toca las olas del río afuera sin molestarte.
+[209|NARRATOR_TARGET_es_repeat|0.70] Por huecos pequeños de la ventana brilla el cielo azul oscuro. Una estrella clara cuelga firme junto a la luna blanca. Luz pálida toca olas lentas afuera sobre el río. Todo afuera sigue sereno.
 [PAUSE|4.0]
 [210|NARRATOR_NATIVE_en|0.80] Looking calmly through the window frame, you see that bright quiet star. The white moon lights smooth Nile ripples gliding steadily beside the barge. Even the bright star looks peaceful and ready for sleep.
 [PAUSE|2.0]
-[210|NARRATOR_TARGET_es|0.75] Mirando calmo por el marco de ventana, ves esa estrella clara y quieta. La luna blanca ilumina olas lisas del Nilo junto al barco. Hasta la estrella clara parece tranquila y lista para dormir.
+[210|NARRATOR_TARGET_es|0.75] Miras con calma por el marco de madera de la ventana. Ves esa estrella clara en el aire seco. La luna blanca ilumina olas lisas del Nilo junto al barco. Hasta la estrella parece lista para dormir.
 [PAUSE|2.0]
-[210|NARRATOR_TARGET_es_repeat|0.70] Mirando calmo por el marco de ventana, ves esa estrella clara y quieta. La luna blanca ilumina olas lisas del Nilo junto al barco. Hasta la estrella clara parece tranquila y lista para dormir.
+[210|NARRATOR_TARGET_es_repeat|0.70] Miras con calma por el marco de madera de la ventana. Ves esa estrella clara en el aire seco. La luna blanca ilumina olas lisas del Nilo junto al barco. Hasta la estrella parece lista para dormir.
 [PAUSE|4.0]
 [211|NARRATOR_NATIVE_en|0.80] Letting eyelids sink halfway down, you watch the distant lamp blur gently. Carved wooden pillars soften smoothly into warm brown shadow along the walls. Closing your eyes completely feels natural, welcome, and effortless now.
 [PAUSE|2.0]
-[211|NARRATOR_TARGET_es|0.75] Dejando bajar tus párpados a medias, ves la lámpara lejana hacerse suave. Pilares tallados de madera pasan a sombra tibia por los muros. Cerrar los ojos del todo se siente natural y fácil ahora.
+[211|NARRATOR_TARGET_es|0.75] Tus párpados bajan a medias sobre tus ojos cansados. Ves la lámpara lejana hacerse un halo tibio. Pilares tallados pasan a sombra suave por los muros. Cerrar los ojos del todo llega natural ahora.
 [PAUSE|2.0]
-[211|NARRATOR_TARGET_es_repeat|0.70] Dejando bajar tus párpados a medias, ves la lámpara lejana hacerse suave. Pilares tallados de madera pasan a sombra tibia por los muros. Cerrar los ojos del todo se siente natural y fácil ahora.
+[211|NARRATOR_TARGET_es_repeat|0.70] Tus párpados bajan a medias sobre tus ojos cansados. Ves la lámpara lejana hacerse un halo tibio. Pilares tallados pasan a sombra suave por los muros. Cerrar los ojos del todo llega natural ahora.
 [PAUSE|4.0]
 [212|NARRATOR_NATIVE_en|0.80] Behind closed lids linger quiet visions of moonlit sand and green reeds. Heavy forearms rest completely still beside your pillow without moving once. Warm cedarwood and sweet iris scent stay softly in cabin air.
 [PAUSE|2.0]
-[212|NARRATOR_TARGET_es|0.75] Tras los ojos cerrados quedan imágenes quietas de arena bajo la luna y juncos verdes. Tus brazos pesados descansan quietos junto a la almohada sin moverse. Olor cálido de cedro queda suave en el aire de cabina.
+[212|NARRATOR_TARGET_es|0.75] Detrás de ojos cerrados quedan imágenes de arena blanca y juncos. Tus brazos pesan cómodos y quietos junto a la almohada. Olor tibio de cedro queda en el aire de cabina. El descanso corre de frente a pies.
 [PAUSE|2.0]
-[212|NARRATOR_TARGET_es_repeat|0.70] Tras los ojos cerrados quedan imágenes quietas de arena bajo la luna y juncos verdes. Tus brazos pesados descansan quietos junto a la almohada sin moverse. Olor cálido de cedro queda suave en el aire de cabina.
+[212|NARRATOR_TARGET_es_repeat|0.70] Detrás de ojos cerrados quedan imágenes de arena blanca y juncos. Tus brazos pesan cómodos y quietos junto a la almohada. Olor tibio de cedro queda en el aire de cabina. El descanso corre de frente a pies.
 [PAUSE|4.0]
 [213|NARRATOR_NATIVE_en|0.80] Upstream behind the drifting barge, riverside palms and temples stay far away. Smooth Nile current guides the wooden vessel safely downstream without your care. The whole royal boat rests in calm beneath clear desert stars.
 [PAUSE|2.0]
-[213|NARRATOR_TARGET_es|0.75] Río arriba detrás del barco, palmas y templos quedan lejos bajo estrellas. La corriente suave lleva seguro el barco de madera río abajo sin esfuerzo. Todo el barco real descansa en calma bajo estrellas del desierto.
+[213|NARRATOR_TARGET_es|0.75] Río arriba detrás del barco, las palmas y los templos quedan lejos. La corriente suave lleva la madera sin ayuda de manos. Nada en las orillas oscuras pide atención. Todo el barco descansa en calma.
 [PAUSE|2.0]
-[213|NARRATOR_TARGET_es_repeat|0.70] Río arriba detrás del barco, palmas y templos quedan lejos bajo estrellas. La corriente suave lleva seguro el barco de madera río abajo sin esfuerzo. Todo el barco real descansa en calma bajo estrellas del desierto.
+[213|NARRATOR_TARGET_es_repeat|0.70] Río arriba detrás del barco, las palmas y los templos quedan lejos. La corriente suave lleva la madera sin ayuda de manos. Nada en las orillas oscuras pide atención. Todo el barco descansa en calma.
 [PAUSE|4.0]
 [214|NARRATOR_NATIVE_en|0.80] Gentle river swells keep brushing softly against the smooth cedar keel. Your heartbeat slows effortlessly beneath that patient cadence of dark moving water. Cool Nile air and crisp white linen remain beside your shoulder.
 [PAUSE|2.0]
-[214|NARRATOR_TARGET_es|0.75] Olas suaves del río siguen tocando con calma la madera lisa del barco. Tu pulso baja fácil bajo ese ritmo paciente del agua oscura. Aire fresco del Nilo y lino blanco quedan junto a tu hombro.
+[214|NARRATOR_TARGET_es|0.75] Olas suaves del río tocan con calma la madera lisa del barco. Tu pulso baja despacio bajo ese ritmo paciente de agua oscura. Aire fresco del Nilo queda cerca de tu hombro. Toda idea del día desaparece.
 [PAUSE|2.0]
-[214|NARRATOR_TARGET_es_repeat|0.70] Olas suaves del río siguen tocando con calma la madera lisa del barco. Tu pulso baja fácil bajo ese ritmo paciente del agua oscura. Aire fresco del Nilo y lino blanco quedan junto a tu hombro.
+[214|NARRATOR_TARGET_es_repeat|0.70] Olas suaves del río tocan con calma la madera lisa del barco. Tu pulso baja despacio bajo ese ritmo paciente de agua oscura. Aire fresco del Nilo queda cerca de tu hombro. Toda idea del día desaparece.
 [PAUSE|4.0]
 [215|NARRATOR_NATIVE_en|0.80] Quiet Spanish phrases drift softly past like moonlight on smooth Nile ripples. Crisp linen holds your cheek gently while woven cloth warms your limbs. Everything inside the quiet wooden cabin remains safe and undisturbed.
 [PAUSE|2.0]
-[215|NARRATOR_TARGET_es|0.75] Frases calmas en español pasan suaves como luz de luna en olas del Nilo. Lino fresco sostiene tu mejilla mientras tela suave cubre tu cuerpo. Todo dentro de la cabina tranquila de madera queda seguro y en paz.
+[215|NARRATOR_TARGET_es|0.75] Frases calmas en español pasan como luz de luna en olas del Nilo. Ya no guardas palabras ni horas esta noche. Lino fresco sostiene tu mejilla y cubre tu cuerpo. Todo dentro de la cabina queda seguro.
 [PAUSE|2.0]
-[215|NARRATOR_TARGET_es_repeat|0.70] Frases calmas en español pasan suaves como luz de luna en olas del Nilo. Lino fresco sostiene tu mejilla mientras tela suave cubre tu cuerpo. Todo dentro de la cabina tranquila de madera queda seguro y en paz.
+[215|NARRATOR_TARGET_es_repeat|0.70] Frases calmas en español pasan como luz de luna en olas del Nilo. Ya no guardas palabras ni horas esta noche. Lino fresco sostiene tu mejilla y cubre tu cuerpo. Todo dentro de la cabina queda seguro.
 [PAUSE|4.0]
 [216|NARRATOR_NATIVE_en|0.80] Under painted stars and steady lamp light, the boat glides in peace. Wrapped in fine linen, you close your eyes in serene night. The quiet silence of the Nile stays with you until morning.
 [PAUSE|2.0]
-[216|NARRATOR_TARGET_es|0.75] Bajo estrellas pintadas y luz firme de lámpara, el barco avanza en paz. Cubierto de lino fino, cierras los ojos en la noche serena. El silencio tranquilo del Nilo queda hondo contigo hasta la mañana.
+[216|NARRATOR_TARGET_es|0.75] Bajo estrellas pintadas el barco avanza en paz hasta el alba. Envuelto en lino fino, cierras los ojos en la noche serena. El silencio del río queda contigo. La noche oscura sigue suave hasta la mañana.
 [PAUSE|2.0]
-[216|NARRATOR_TARGET_es_repeat|0.70] Bajo estrellas pintadas y luz firme de lámpara, el barco avanza en paz. Cubierto de lino fino, cierras los ojos en la noche serena. El silencio tranquilo del Nilo queda hondo contigo hasta la mañana.
+[216|NARRATOR_TARGET_es_repeat|0.70] Bajo estrellas pintadas el barco avanza en paz hasta el alba. Envuelto en lino fino, cierras los ojos en la noche serena. El silencio del río queda contigo. La noche oscura sigue suave hasta la mañana.
 [PAUSE|4.0]
+
+## BLOCK: PLOT_TARGET_1
+[IMAGE|01] First-person night view from sandstone pier steps flanked by two glowing bronze braziers looking across the dark moonlit Nile toward tall date palms and distant temple silhouettes, no people
+[217|NARRATOR_TARGET_es|0.75] Estás al inicio de un camino ancho de piedra que baja despacio hacia el río oscuro del Nilo. El calor del día sube del valle y deja aire fresco y seco en tu frente. Polvo pálido cubre losas lisas de piedra bajo tus pies. Adelante, lámparas tibias de aceite marcan un muelle quieto.
+[PAUSE|2.5]
+[218|NARRATOR_TARGET_es|0.75] Das tu primer paso lento por la rampa pálida de piedra y notas calor suave todavía dentro de los bloques. Tus sandalias de junco tocan la piedra plana sin ruido ni prisa. A los lados, bordes bajos guardan poca arena del río. Cada paso acerca el sonido suave del agua.
+[PAUSE|2.5]
+[219|NARRATOR_TARGET_es|0.75] Palmas altas de dátil suben parejas por la orilla izquierda como formas oscuras contra el cielo azul. Sus hojas curvas suenan una vez con una brisa ligera del desierto hacia el río. No hay voces ni carros en la orilla esta noche. Solo palmas y agua lenta comparten la curva.
+[PAUSE|2.5]
+[220|NARRATOR_TARGET_es|0.75] Paras a mitad de la bajada suave y la brisa fresca del río pasa por tu cuello y brazos. Arriba, el cielo limpio se abre ancho desde rocas del este hasta dunas del oeste. Una luz suave violeta queda en el horizonte lejano. Todo en la orilla tranquila espera sin apuro.
+[PAUSE|2.5]
+[221|NARRATOR_TARGET_es|0.75] Sigues escalones bajos de piedra junto a un muro de barro y arbustos cortos de acacia. Hojas pálidas quedan cerradas para la noche sin moverse nada. La tierra seca junto al paso huele limpio a barro cocido y limo del río. Tus rodillas bajan sueltas hacia el agua.
+[PAUSE|2.5]
+[222|NARRATOR_TARGET_es|0.75] Junto al paso bajo, grupos verdes de papiro suben altos del barro oscuro en la orilla. Tallos finos se mueven juntos y olas lentas pasan por sus raíces. Un olor dulce de juncos húmedos sube al aire tibio. Adelante, bloques de piedra bajan suaves al río oscuro.
+[PAUSE|2.5]
+[223|NARRATOR_TARGET_es|0.75] Dos braseros de bronce esperan sobre piedra junto a la entrada del muelle con brasas bajas de cedro. Luz naranja suave toca flores talladas de loto en la baranda de piedra. Hilos finos de incienso dulce suben despacio bajo las estrellas. Especia tibia y seca queda cerca de los escalones.
+[PAUSE|2.5]
+[224|NARRATOR_TARGET_es|0.75] Extiendes tu mano derecha y pasas la palma abierta por la baranda ancha de piedra del muelle. Bloques lisos guardan un poco de calor del sol bajo la brisa fresca. Arena fina dorada descansa en líneas antiguas bajo tus dedos. Apoyas tu peso tranquilo antes de seguir.
+[PAUSE|2.5]
+[225|NARRATOR_TARGET_es|0.75] Sales al muelle largo de piedra y oyes el Nilo hablar bajo justo debajo de tus sandalias. Agua oscura pasa firme junto a piedras bajas en olas suaves y redondas. Reflejos chicos de lámparas se estiran y rompen sobre el agua. Nada en el muelle ancho apura la brisa nocturna.
+[PAUSE|2.5]
+[226|NARRATOR_TARGET_es|0.75] Junto al muro bajo descansa un barco real fino hecho de cedro oscuro y oloroso. Su proa curva y popa alta suben como flores de loto cubiertas de oro. Toldos anchos de lino cubren la cubierta central en sombra blanca. No hay remos en el agua y solo cuerdas quietas sujetan el barco.
+[PAUSE|2.5]
+[227|NARRATOR_TARGET_es|0.75] Caminas despacio por el borde de piedra y miras el largo casco oscuro junto al muelle. Lámparas de aceite en cuencos de alabastro dan luz blanca tibia sobre tablas pulidas de cedro. La corriente suave empuja el barco contra defensas de junco sin golpes. El barco espera listo y sereno.
+[PAUSE|2.5]
+[228|NARRATOR_TARGET_es|0.75] Paras junto a un poste tallado de granito y miras giros oscuros y claros junto a la popa. El agua espesa trae olor fresco desde saltos lejanos y campos verdes río arriba. Bajo la luz ámbar, estrellas de plata brillan limpias en cada vuelta lenta. Tus hombros bajan más cómodos.
+[PAUSE|2.5]
+[229|NARRATOR_TARGET_es|0.75] Miras la corriente oscura pasar por el muelle y sientes tus ideas tomar esa calma lenta. El agua lisa no lucha contra esquinas de piedra ni duda junto a la madera. Cada ola pequeña pasa sin ruido por el timón tallado y sigue abajo. Quedas muy quieto y oyes ese paso sin fin.
+[PAUSE|2.5]
+[IMAGE|02] First-person night view of a cedar gangplank leading from a sandstone quay onto a moored Egyptian royal barge with carved lotus prow, painted cabin, and an alabaster oil lamp glowing beside the pier rail, no people
+[230|NARRATOR_TARGET_es|0.75] Una tabla ancha de cedro descansa limpia desde el escalón alto hasta la cubierta del barco real. Barandas bajas con cuerda trenzada de lino dan apoyo firme sin apretar la mano. La madera seca huele suave a resina de cedro, cera tibia y aire del Nilo. Luz ámbar invita al otro lado.
+[PAUSE|2.5]
+[231|NARRATOR_TARGET_es|0.75] Pones una sandalia ligera sobre la tabla plana y notas lo firme y quieto que flota el barco ancho. Ningún movimiento ni ruido responde a tu peso al avanzar limpio. Aire fresco sube ligero entre la madera y el agua bajo tus talones. Un paso tranquilo te lleva a la cubierta real.
+[PAUSE|2.5]
+[232|NARRATOR_TARGET_es|0.75] Bajas de la tabla a las tablas lisas y sientes el cedro recibir tus pies con calor seco y firme. Detrás de ti, el muelle de piedra queda en sombra suave bajo palmas altas. Rollos gruesos de cuerda descansan atados junto a piezas bajas de madera. La cubierta amplia sigue hacia el mástil alto.
+[PAUSE|2.5]
+[233|NARRATOR_TARGET_es|0.75] Justo junto a la baranda de entrada hay una lámpara tallada de alabastro dentro de un aro bajo de bronce. La piedra pálida brilla como miel tibia con una llama firme de aceite. Insectos chicos giran arriba del mástil sin tocar la luz junto a tu rodilla. Rayos dorados suavizan toda la madera.
+[PAUSE|2.5]
+[234|NARRATOR_TARGET_es|0.75] Giras suave hacia el canal ancho del río y ves salir sin ruido las cuerdas de los postes hacia la cubierta. La corriente lisa toma la proa curva de cedro y gira el barco al centro del agua. Ninguna voz ni tambor rompe la noche. Tu viaje tranquilo por el Nilo empieza en total paz.
+[PAUSE|2.5]
+[IMAGE|03] First-person night view along the polished cedar deck of a royal Nile barge looking past a gold-inlaid mast collar and unfurled linen sail toward the gilded lotus prow under a crescent moon, no people
+[235|NARRATOR_TARGET_es|0.75] Ahora el barco real avanza libre por el centro del río y deja atrás el muelle en la luz baja. Tablas gruesas de cedro siguen lisas bajo tus pies con uniones firmes de madera. Arriba, un mástil alto sube limpio hacia las primeras estrellas. Lámparas de alabastro dejan círculos dorados en las vigas.
+[PAUSE|2.5]
+[236|NARRATOR_TARGET_es|0.75] Caminas suave hacia la proa alta y pasas una palma abierta por el borde liso de cedro. La madera seca al sol se siente tibia, firme y muy lisa bajo tus dedos. Cera fina cierra cada tabla contra la humedad del río. Miras abajo y sigues el agua oscura abrirse sin ruido junto al casco.
+[PAUSE|2.5]
+[237|NARRATOR_TARGET_es|0.75] Llegas a la plataforma alta de proa y quedas junto al loto tallado que sube sobre el río. Hojas finas de oro cubren los pétalos de madera y toman luz de estrellas y de lámparas. Bajo la proa alta, el agua se abre en dos líneas oscuras sin salpicar arriba. La cubierta delantera queda seca y quieta.
+[PAUSE|2.5]
+[238|NARRATOR_TARGET_es|0.75] Aire fresco del desierto corre firme desde el norte con olor seco de colinas claras y flores lejanas de acacia. Tu túnica de lino se mueve suave en tus tobillos sin dar frío a tus hombros. A lo lejos en ambas orillas, copas oscuras de palmas hacen un borde bajo las estrellas. Respiras hondo y calmo.
+[PAUSE|2.5]
+[239|NARRATOR_TARGET_es|0.75] Vuelves por el lado derecho y pasas dos esteras anchas de junco junto a la base del mástil. Los juncos tejidos descansan secos y limpios sobre la cubierta bajo luz ámbar. Adelante sube la cabina alta de madera con pilares pintados y cortinas claras. Pasas despacio sin ninguna prisa.
+[PAUSE|2.5]
+[240|NARRATOR_TARGET_es|0.75] Por el borde exterior de la cabina, pintores antiguos dibujaron flores azules de loto y olas calmas sobre madera clara. Bandas de azul y oro ocre brillan suaves donde llega la luz de las lámparas. No paras a contar cada signo en la madera. Líneas rítmicas descansan tus ojos al pasar.
+[PAUSE|2.5]
+[241|NARRATOR_TARGET_es|0.75] Cerca de la base central del mástil, un aro ancho de bronce con oro brillante sujeta el cedro firme a la cubierta. Llama tibia de una lámpara cercana brilla en los bordes curvos de metal. Nada suena ni golpea contra la madera y el barco avanza suave al norte. Cada unión guarda silencio firme.
+[PAUSE|2.5]
+[242|NARRATOR_TARGET_es|0.75] Miras arriba por el mástil alto de cedro donde palos largos de madera esperan sobre tus hombros. Rollos apretados de tela crema de lino descansan ordenados en el palo alto. Pronto una brisa suave de noche llena esa tela blanca sin esfuerzo. Por ahora, solo la corriente lleva el casco adelante.
+[PAUSE|2.5]
+[243|NARRATOR_TARGET_es|0.75] La brisa firme crece poco a poco en la curva ancha y cuerdas trenzadas de lino bajan con un susurro de madera. Pliegues sueltos de tela fina caen limpios por el palo ancho sobre la cubierta. La tela pálida toma luz ámbar desde abajo como niebla tibia. El barco sigue firme bajo el paño blanco.
+[PAUSE|2.5]
+[IMAGE|04] First-person night view from midships deck looking beneath the glowing white linen sail past a tall clay water amphora in a wooden tripod stand and a mast oil lamp toward the starry Milky Way over the Nile, no people
+[244|NARRATOR_TARGET_es|0.75] Brisa ligera de noche llena la vela ancha cuadrada y levanta cada pliegue en una curva tranquila. Ninguna tela dura golpea ni fuerza las cuerdas en el aire calmo del río. En cambio, el lino suave suena apenas bajo el paso del viento. Bajo tus sandalias, la cubierta gana un paso firme y liso.
+[PAUSE|2.5]
+[245|NARRATOR_TARGET_es|0.75] Quedas justo debajo del palo ancho y miras arriba el lino crema brillar contra estrellas oscuras. Hilos finos de lino se ven limpios donde la luz tibia toca el borde bajo. Viento fresco del río pasa bajo la vela y refresca tus mejillas. Mirar arriba quita toda fuerza de tu cuello.
+[PAUSE|2.5]
+[246|NARRATOR_TARGET_es|0.75] Das un paso lento hacia la base del mástil y sientes la fuerza calma de la vela bajar por la madera sólida. Ningún temblor mueve las tablas y solo un paso sereno lleva todo el barco real. Arriba de ti, la tela pálida guarda la brisa suave sin esfuerzo. Agua oscura desliza lisa junto al casco.
+[PAUSE|2.5]
+[247|NARRATOR_TARGET_es|0.75] Caminas calmo hacia la baranda izquierda, apoyas ambos brazos en madera tibia y miras la orilla oeste. El agua ancha del Nilo refleja estrellas en líneas largas de plata junto al casco. Muros lejanos de barro duermen oscuros y quietos bajo árboles de la orilla. Ningún sonido sube del campo plano.
+[PAUSE|2.5]
+[248|NARRATOR_TARGET_es|0.75] Justo debajo de tu brazo, pequeños giros pálidos salen limpios del casco liso de cedro y quedan atrás. Ese susurro continuo suena como seda suave sobre arena fina de río. Tu respiración baja despacio hasta seguir dos olas junto a la madera. Mirar el agua pasar vacía cada idea pequeña.
+[PAUSE|2.5]
+[249|NARRATOR_TARGET_es|0.75] Junto al mástil principal descansa una jarra alta de barro dentro de un soporte tallado de madera. Agua fresca del Nilo espera adentro bajo una tapa limpia de lino atada con cuerda. Olor suave de barro húmedo se mezcla limpio con cedro seco y brisa. Dejas la jarra intacta sin sentir sed.
+[PAUSE|2.5]
+[250|NARRATOR_TARGET_es|0.75] Arriba de todo, la vela cuadrada de lino mantiene su arco firme contra el cielo oscuro sin moverse una vez. Luz ámbar de las lámparas sube hasta la mitad de la tela y luego cede a luz azul de estrellas. Entre tablas y cielo, el barco entero se siente seguro. Tus hombros descansan más bajos.
+[PAUSE|2.5]
+[251|NARRATOR_TARGET_es|0.75] Giras despacio hacia el paso del medio y sientes la brisa firme pasar limpia por tu mejilla y la cubierta abierta. Aire suave empuja la vela ancha sin forzar ninguna cuerda ni viga de madera. Por el agua silenciosa, el casco real avanza libre hacia el valle abierto. Respiras hondo aire fresco de noche.
+[PAUSE|2.5]
+[252|NARRATOR_TARGET_es|0.75] Pasas el mástil hacia el lado derecho y ves el río girar suave al este hacia juncos espesos. Tallos finos de papiro y palmas altas suben por la curva como un muro verde y quieto. Lámparas tibias arden detrás de tus hombros y sombras frescas siguen delante. El barco entra en mayor calma.
+[PAUSE|2.5]
+
+## BLOCK: PLOT_TARGET_2
+[IMAGE|05] First-person night view from the shaded cedar rail overlooking a quiet Nile cove framed by dense green papyrus reeds, a sprawling sycamore fig tree, white water lilies, and tall palms under a crescent moon, no people
+[253|NARRATOR_TARGET_es|0.75] El barco real entra suave cerca de la orilla este donde juncos densos bordean el agua oscura y lenta. Tallos altos de papiro suben sobre el barro con copas verdes finas que se mueven poco. Aire húmedo y fresco sube del río bajo y se mezcla con calor del desierto. Todo sonido suena más cercano junto a los juncos.
+[PAUSE|2.5]
+[254|NARRATOR_TARGET_es|0.75] Detrás de la franja verde de juncos, palmas altas suben limpias hacia el cielo con estrellas como columnas oscuras. Hojas anchas cuelgan casi quietas bajo luz suave de las estrellas altas del valle. Entre troncos se ven lomas pálidas del desierto en la media luz. Toda la orilla respira lenta en calma.
+[PAUSE|2.5]
+[255|NARRATOR_TARGET_es|0.75] Olas suaves que salen del casco de cedro llegan a los juncos de la orilla en susurros bajos. Tallos finos verdes se doblan poco con el agua limpia por sus raíces. Ninguna rana canta fuerte ni salta del barro esta noche. Solo el roce del agua en los tallos acompaña tu paso.
+[PAUSE|2.5]
+[256|NARRATOR_TARGET_es|0.75] Te apoyas ligero en la baranda derecha de madera y respiras el olor limpio y verde del papiro mojado. El polvo seco de las horas cálidas desaparece bajo la frescura del río. Notas suaves de menta silvestre y juncos flotan por tu cara. Cada aire lento se siente fresco y ligero en el pecho.
+[PAUSE|2.5]
+[257|NARRATOR_TARGET_es|0.75] Más allá de la franja oscura de juncos, orillas lisas de arena húmeda suben hacia palmas dormidas. Hilos finos de plata tocan el barro mojado al borde del agua sin despertar aves. La orilla cambia despacio de juncos a bancos planos de arena. Nada en la costa rompe la línea oscura y tranquila.
+[PAUSE|2.5]
+[258|NARRATOR_TARGET_es|0.75] Caminas lento por el paso en sombra y notas cómo la luz tibia de alabastro se suaviza en el agua oscura. Brillos dorados forman gotas redondas sobre olas suaves que van a la orilla. Dentro del paso cubierto junto a la cabina, las tablas secas quedan tibias bajo tus pies. Tu paseo sigue sin prisa.
+[PAUSE|2.5]
+[259|NARRATOR_TARGET_es|0.75] Justo adelante, el muro verde de papiro se abre a una bahía quieta con suelo liso de arena de río. Oscura por la sombra y el agua fresca, la costa curva queda vacía e intacta bajo el cielo abierto. Ninguna pisada cruza esa tierra fresca esta noche. Toda la playa descansa en sombra profunda.
+[PAUSE|2.5]
+[260|NARRATOR_TARGET_es|0.75] Al otro lado de la bahía, un árbol viejo inclina ramas anchas y oscuras sobre un giro quieto del Nilo. Hojas redondas cubren el agua silenciosa abajo como un techo verde bajo. Flores pálidas de agua flotan cerradas junto a raíces oscuras hasta el alba. Mirar ese rincón quieto calma tus ideas.
+[PAUSE|2.5]
+[261|NARRATOR_TARGET_es|0.75] El barco pasa suave junto al árbol grande y aire fresco baja desde la meseta del desierto tras las palmas. Ese aire seco huele suave a piedra tibia, arena al sol y hojas lejanas. Al tocar el vapor del río sobre la cubierta, la brisa queda suave en tus sienes. No hay calor ni frío en tu piel.
+[PAUSE|2.5]
+[262|NARRATOR_TARGET_es|0.75] Paras cerca de un pilar tallado de cedro que sostiene el techo y apoyas un hombro junto a la madera lisa. Bandas pintadas de rojo ocre y oro pálido suben parejas por la columna sin aspereza. Arriba, techos tejidos de junco se mueven apenas con el aire del río. Estar aquí se siente firme y muy cómodo.
+[PAUSE|2.5]
+[263|NARRATOR_TARGET_es|0.75] En el centro ancho del Nilo, el agua oscura queda casi lisa salvo líneas suaves detrás del casco. Ninguna barca de pesca ni luz de paso cruza el canal adelante esta noche. Tienes todo el río sereno para ti dentro de una paz antigua. Hasta el timón de madera corta sin ruido ni crujidos.
+[PAUSE|2.5]
+[264|NARRATOR_TARGET_es|0.75] Escuchas con atención unas respiraciones lentas y notas qué hondo crece el silencio tras el agua suave. Ningún viento aúlla por rocas altas ni ningún junco raspa el cedro del casco. Solo agua suave contra madera llena el valle de noche con calma firme. Ese silencio descansa claro en tus oídos.
+[PAUSE|2.5]
+[265|NARRATOR_TARGET_es|0.75] Dejas ambas manos abiertas a los lados dentro de esa quietud ancha sobre el canal oscuro del Nilo. Hasta las llamas pequeñas en cuencos de alabastro arden sin ningún sonido ni chispa. Lejos en la loma este, colinas del desierto guardan silencio bajo estrellas claras. Paz pareja descansa sobre río y cubierta.
+[PAUSE|2.5]
+[266|NARRATOR_TARGET_es|0.75] Poco a poco los juncos bajan otra vez y abren una vista limpia hacia el horizonte ancho del desierto. Rocas oscuras de piedra brillan pálidas bajo estrellas más allá de la franja verde. Entre agua oscura y lomas lejanas, el valle antiguo duerme en paz. Tus ojos miran esa línea lejana sin esfuerzo.
+[PAUSE|2.5]
+[267|NARRATOR_TARGET_es|0.75] Subes despacio la mirada desde las copas oscuras de palmas y miras el cielo nocturno entero sobre el mástil. Cientos de estrellas claras brillan limpias en el aire seco sin nubes ni niebla. Luces del cielo se reflejan suaves en tramos planos del agua oscura abajo. Todo arriba se ve eterno y sereno.
+[PAUSE|2.5]
+[268|NARRATOR_TARGET_es|0.75] Una banda pálida de luz estelar cruza limpia del sur al norte justo arriba del palo alto de cedro. Puntos blancos suaves brillan calmos sin fuerza y dejan tus ojos del todo sueltos. No buscas formas ni nombres entre esas luces lejanas esta noche. Solo mirar ese brillo suave sobre la vela trae descanso.
+[PAUSE|2.5]
+[269|NARRATOR_TARGET_es|0.75] Adelante en la curva izquierda del Nilo, puntos tibios de ámbar empiezan a brillar sobre palmas oscuras de orilla. No son antorchas fuertes ni muelles ruidosos, sino lámparas de piedra junto a un templo antiguo. La corriente lleva el barco cerca de la curva ancha. Piedra tibia y paz esperan adelante.
+[PAUSE|2.5]
+[270|NARRATOR_TARGET_es|0.75] Antes de girar hacia la orilla iluminada del templo, miras una vez más el techo oscuro lleno de estrellas quietas. Cada punto cuelga firme en su lugar antiguo sobre la corriente ancha del Nilo. Aire fresco toca tu cara y el barco sigue en silencio. Tu mirada baja suave al acercarse los muros altos.
+[PAUSE|2.5]
+[271|NARRATOR_TARGET_es|0.75] Al pasar la curva ancha del río, el barco real desliza junto a muros altos de templo en la orilla oeste. Grandes bloques de piedra dorada toman luz ámbar de lámparas puestas en un patio vacío. Postes oscuros quedan en silencio contra el cielo estrellado. Toda la orilla sagrada duerme en calma grande.
+[PAUSE|2.5]
+[272|NARRATOR_TARGET_es|0.75] Escaleras anchas de piedra bajan calmas desde la puerta del templo hasta el borde del Nilo con olas bajas. A cada lado descansan dos esfinges talladas con patas al frente hacia el río. Ningún paso pisa el patio limpio ni el polvo tranquilo esta noche. Sombra azul fresca llena los portales altos.
+[PAUSE|2.5]
+[273|NARRATOR_TARGET_es|0.75] Quedas cómodo junto a la baranda derecha y miras sobre el agua oscura hacia el templo antiguo en la orilla. Sombra honda llena los pasos cubiertos entre columnas gruesas de loto sin luz de lámpara. Brillo suave toca solo dibujos exteriores de juncos y discos alados. La piedra antigua guarda la noche sin esfuerzo.
+[PAUSE|2.5]
+[274|NARRATOR_TARGET_es|0.75] Más allá por el muelle de piedra, árboles altos del jardín del templo suben copas redondas sobre el muro de barro. Olor suave de resina de mirra y loto seco llega por el agua oscura hasta el barco. No suena canto ni bronce en las salas tras caer la noche. Solo viento suave toca las esquinas de piedra.
+[PAUSE|2.5]
+[275|NARRATOR_TARGET_es|0.75] Miras algo al este sobre lomas oscuras del desierto y ves una luz blanca suave aclarar el borde de la arena. Luego sube una luna pálida en media curva sobre el valle con luz de plata por arena y palmas. Las estrellas cercanas bajan un poco su brillo en esa luz limpia. El Nilo empieza a reflejar hilos plateados.
+[PAUSE|2.5]
+[276|NARRATOR_TARGET_es|0.75] Miras esa luna pálida curva subir despacio sobre dunas lisas de arena en el desierto este. Claridad blanca cae por la arena y cruza olas oscuras del Nilo hasta el casco de cedro. Reflejos de plata brillan en silencio junto al lado izquierdo sin molestar tus ojos. Desierto y río brillan en equilibrio calmo.
+[PAUSE|2.5]
+[277|NARRATOR_TARGET_es|0.75] Bajo la luz fría de plata, los dibujos pintados en el muro del templo toman tonos grises y crema suave. Columnas altas parecen eternas y hacen guardia en silencio junto al borde del río. Ninguna prisa toca el valle, los bloques de piedra ni el casco que avanza. Tu pecho sube y baja libre en el aire tibio.
+[PAUSE|2.5]
+[278|NARRATOR_TARGET_es|0.75] Giras algo hacia el centro abierto de la cubierta y caminas despacio bajo toldos hacia la lámpara del medio. Tablas lisas de cedro quedan frescas bajo tus sandalias donde entra la luz de luna bajo la vela. La brisa trae olor dulce de flores de río por todo el paso. Cada respiración entra más honda y limpia.
+[PAUSE|2.5]
+[279|NARRATOR_TARGET_es|0.75] Paras a mitad de la cubierta ancha, cierras los labios suaves y sientes el aire fresco pasar por tus hombros. Bajo el casco, agua firme del Nilo susurra por tablas oscuras en olas pacientes. Ningún golpe brusco rompe ese murmullo bajo del agua. Tu cuerpo descansa en el ritmo largo del ancho río.
+[PAUSE|2.5]
+[280|NARRATOR_TARGET_es|0.75] Miras atrás sobre la estela de popa y ves luces ámbar del templo hacerse pequeñas y suaves a lo lejos. Dos lámparas de alabastro en la puerta brillan como estrellas caídas contra la piedra oscura. Ondas lisas detrás del barco vuelven al río plateado. Ningún eco te sigue río abajo desde la orilla.
+[PAUSE|2.5]
+[281|NARRATOR_TARGET_es|0.75] Por la orilla oeste, cuencos bajos de bronce sobre pilares cortos aún marcan el borde del patio ante las puertas. Sus halos dorados brillan quietos contra la luz de luna sin temblar en la brisa. Pronto la curva suave del río oculta esos muros lejanos de vista. Oscuridad tranquila cierra los escalones sagrados.
+[PAUSE|2.5]
+[282|NARRATOR_TARGET_es|0.75] Sigues el último punto ámbar junto a la puerta oscura hasta que palmas altas cruzan delante de tu vista. Muros pesados vuelven a la sombra plateada del río sin dejar ningún eco atrás. Adelante el valle ancho del Nilo se abre libre bajo la luna fresca. Todo tras la curva se siente aún más silencioso.
+[PAUSE|2.5]
+[283|NARRATOR_TARGET_es|0.75] Ahora solo palmas finas de dátil y muros bajos de barro siguen la orilla bajo la luna en ambos lados. Luz plateada dibuja hojas claras sobre bancos pálidos de arena y canales quietos. Ningún otro barco sube ni baja por el agua ancha de plata. El barco real es dueño de todo el Nilo sereno esta noche.
+[PAUSE|2.5]
+[284|NARRATOR_TARGET_es|0.75] Viento tibio de noche entra firme del norte y roza palmas oscuras de orilla con susurro seco como arena fina. Ese sonido suave se junta limpio con olas lentas contra la madera oscura del casco. Quedas calmo junto a la entrada en sombra sin sentir frío en tus brazos. Todo en el barco sigue templado.
+[PAUSE|2.5]
+[285|NARRATOR_TARGET_es|0.75] Escuchas tranquilo los grupos lejanos de palmas y oyes hojas secas sonar suaves con el paso del aire nocturno. Arriba, estrellas claras y la luna pálida miran campos oscuros y agua quieta en silencio. Nada en todo el valle corre hacia el amanecer esta noche. La quietud guarda juntos orilla, árbol y piedra.
+[PAUSE|2.5]
+[286|NARRATOR_TARGET_es|0.75] Caminas calmo atrás hacia la cubierta cubierta de popa y pasas bajo el toldo ancho de lino tras el mástil. Tela lisa deja sombra plateada sobre el suelo pulido de cedro. Lámparas tibias de alabastro en soportes de madera alumbran bancos bajos con cojines. La plataforma trasera invita a quedar bajo las estrellas.
+[PAUSE|2.5]
+[287|NARRATOR_TARGET_es|0.75] Sobre tu cabeza, la vela blanca cuadrada se hincha calma otra vez con brisa suave del desierto en el lino. Cuerdas gruesas quedan mudas en cada pieza y aro de madera. Miras abajo sobre la baranda de popa y ves dos remos de timón seguir lisos en agua de plata. Todo el barco avanza sin hacer ruido.
+[PAUSE|2.5]
+[288|NARRATOR_TARGET_es|0.75] Apoyas tus palmas ligeras en la viga trasera y sientes un paso liso llevar el casco tranquilo río abajo. El lino blanco arriba toma la brisa de noche y guía el barco por el centro plateado. Ningún golpe, ruido ni voz molesta el paso silencioso. Giras calmo hacia el techo cubierto de popa.
+[PAUSE|2.5]
+
+## BLOCK: PLOT_TARGET_3
+[IMAGE|06] First-person night view inside the covered stern canopy of a royal Nile barge with painted lotus pillars, woven reed mats, an alabaster oil bowl on a wooden stand, and an inlaid cedar chest overlooking the moonlit Nile and distant temples, no people
+[289|NARRATOR_TARGET_es|0.75] Entras suave bajo el techo alto en sombra que cubre la popa tranquila del barco real. Pilares finos pintados de cedro siguen parejos a ambos lados con flores de loto y bandas pálidas de oro. Bajo tus sandalias, esteras de palma suavizan cada paso en la madera limpia. Lámparas tibias tiñen todo de miel dorada.
+[PAUSE|2.5]
+[290|NARRATOR_TARGET_es|0.75] Junto al muro protegido de la cabina real descansan cofres bajos de cedro con líneas de marfil y madera oscura. Bordes dorados toman luz amarilla suave por esquinas lisas y piezas de bronce. Nada queda suelto sobre las tapas pulidas ni las esteras tejidas. Cada objeto a bordo guarda orden sereno de noche.
+[PAUSE|2.5]
+[291|NARRATOR_TARGET_es|0.75] Bajas suave dos dedos y rozas la esquina lisa de un cofre con incrustaciones junto al pilar en sombra. La madera oscura está tibia, seca y muy lisa con finas líneas brillantes de oro. No hay ni un grano de polvo ni humedad en el acabado fino. Estar dentro de este espacio cubierto se siente seguro.
+[PAUSE|2.5]
+[292|NARRATOR_TARGET_es|0.75] Sobre un soporte bajo de madera junto a la baranda abierta descansa un cuenco poco hondo de alabastro con aceite dorado. Su mecha flotante arde firme con olor dulce y suave de flor de loto. Luz cálida pasa por la piedra crema y pinta aros dorados en esteras cercanas. Mirar esa llama suelta tus ojos.
+[PAUSE|2.5]
+[IMAGE|07] First-person night view from the carved cedar stern rail beside the gilded falcon sternpost and twin painted rudder paddles gliding cleanly down the calm moonlit Nile lined with dark date palms, no people
+[293|NARRATOR_TARGET_es|0.75] Avanzas dos pasos lentos hacia la popa curva abierta y paras junto a la baranda tallada sobre agua iluminada. Lejos bajo la popa dorada de loto, dos remos pintados cortan el agua oscura sin levantar espuma. Luz suave del cuenco de alabastro cruza tablas oscuras hasta el borde. Olas lisas toman chispas de oro.
+[PAUSE|2.5]
+[294|NARRATOR_TARGET_es|0.75] Te inclinas apenas adelante y miras la luz cálida de lámpara unirse en paz con luz de luna en olas oscuras. Cada ola pequeña brilla ámbar junto al casco antes de volver a sombra azul del río. El agua quieta sigue oscura y mansa bajo la popa. Tu propia respiración sigue ese paso largo y unido.
+[PAUSE|2.5]
+[295|NARRATOR_TARGET_es|0.75] Subes un poco la vista desde la estela del timón y miras el Nilo ancho seguir hacia el sur detrás. Orillas con palmas forman un camino largo de plata bajo la luna alta. Ninguna nube tapa las lomas del desierto ni las estrellas bajas sobre bancos de arena. Todo el valle antiguo duerme en calma.
+[PAUSE|2.5]
+[296|NARRATOR_TARGET_es|0.75] Alto sobre el río ancho de plata, la luna pálida curva queda del todo quieta en el cielo azul profundo. Alrededor brillan estrellas limpias con luz firme sin pedir nada a tu mirada. La luz cálida queda baja detrás de tu hombro para no molestar tus ojos. Mirar arriba descansa la vista sin esfuerzo.
+[PAUSE|2.5]
+[297|NARRATOR_TARGET_es|0.75] Quedas cómodo junto a la baranda lisa y guardas en la vista ese reflejo ancho de luna y río. Luz blanca de luna cae suave en olas oscuras y estrellas claras quedan quietas arriba. Nada en cielo o río apura la mañana esta noche. Tus párpados pesan cómodos ante esa calma de plata.
+[PAUSE|2.5]
+[298|NARRATOR_TARGET_es|0.75] Apoyas ambos brazos en la viga curva de cedro y sientes calor suave en madera pulida frente al aire fresco del río. Brisa tibia pasa por tus mejillas y quita calor seco de tu cabello. Hojas lejanas de palma suenan bajas en la orilla invisible antes de perderse en el agua. Tus hombros quedan sueltos junto a la viga.
+[PAUSE|2.5]
+[299|NARRATOR_TARGET_es|0.75] Un banco bajo con cojines bajo el techo de popa guarda almohadas gordas de lino color crema natural. Quedas de pie junto a la baranda un minuto calmo más y respiras aire limpio del río. La frescura del agua no da frío bajo el techo cubierto. Muros tibios de cedro mantienen el aire seco y cómodo.
+[PAUSE|2.5]
+[300|NARRATOR_TARGET_es|0.75] Pasas tu palma desnuda despacio por la baranda tallada y sientes aire fresco del río rozar tu frente y párpados. El aire seco no trae polvo ni calor sobre el agua ancha, solo frescura limpia en la piel. Tu boca cuelga suelta y respiras despacio por la nariz. Listo al fin, miras hacia la puerta de cabina.
+[PAUSE|2.5]
+[301|NARRATOR_TARGET_es|0.75] Dejas con suavidad la baranda de popa y vuelves bajo el largo completo del techo en sombra. Arriba del marco de madera, la vela cuadrada brilla quieta contra estrellas oscuras sin mover su curva. No hay voces ni remos contra los lados de cedro. El río mismo lleva el barco real por la noche sin ayuda.
+[PAUSE|2.5]
+[302|NARRATOR_TARGET_es|0.75] Caminas suave por esteras blandas de junco hacia el muro de la cabina y notas qué mudo suena cada paso. Gruesos juncos quitan todo ruido bajo tus talones por la madera limpia. Luz cálida color miel sale por debajo de cortinas claras sobre la entrada ancha. Ese umbral calmo espera a solo tres pasos.
+[PAUSE|2.5]
+[303|NARRATOR_TARGET_es|0.75] Paras a mitad entre la baranda y la puerta con cortinas y miras una vez más la tela silenciosa arriba. Quieta y pálida en la brisa suave, la vela de lino guía el barco por la corriente plateada. Bajo tus talones, el agua paciente pasa tablas oscuras hacia el descanso. Luz cálida llama desde la puerta.
+[PAUSE|2.5]
+[304|NARRATOR_TARGET_es|0.75] Te acercas a la entrada cubierta y ves cortinas altas de lino egipcio fino colgadas ordenadas en el marco de madera. Brisa leve del río mueve apenas los pliegues pálidos sobre el umbral. Por ese velo suave brilla calor bajo ámbar de lámparas en el cuarto de dormir. Aire fresco encuentra paz interior aquí.
+[PAUSE|2.5]
+[305|NARRATOR_TARGET_es|0.75] Levantas una mano relajada y apartas a un lado la cortina fresca de lino blanco con tus dedos. La tela fina se siente suave y limpia contra la mano con olor leve a lino al sol y cedro seco. Más allá se abre un cuarto recto con muros de madera tibia y esteras suaves. No hay luz fuerte para despertar tus ojos.
+[PAUSE|2.5]
+[306|NARRATOR_TARGET_es|0.75] Cruzas limpio el umbral liso de madera y la cortina pálida vuelve a su lugar en silencio detrás de tus hombros. Brisas de afuera y palmas lejanas bajan al instante a un susurro apagado bajo el suelo. Adentro, el cuarto real guarda sombra dorada y quietud completa. Tu paseo largo por la cubierta termina aquí.
+[PAUSE|2.5]
+[307|NARRATOR_TARGET_es|0.75] Dentro de la cabina protegida, muros gruesos de cedro con juncos dejan afuera toda corriente de aire. Vigas anchas sostienen un techo plano azul profundo pintado con estrellas pálidas de oro. Esteras lisas cubren el suelo limpio de madera de muro a muro. Luz tibia de alabastro llena el cuarto de paz.
+[PAUSE|2.5]
+[308|NARRATOR_TARGET_es|0.75] En el centro contra el muro interior de cedro espera una cama real baja de madera oscura pulida con patas talladas. Sábanas blancas de lino fino descansan abiertas sobre correas firmes de cuero. Junto a la cabecera tallada hay una manta ligera doblada para noches frescas. Todo espera limpio y muy acogedor.
+[PAUSE|2.5]
+[309|NARRATOR_TARGET_es|0.75] Extiendes suaves ambas manos y pasas las palmas por las sábanas frescas de lino sobre la cama baja. La tela fina se siente lisa, ligera y seca con olor leve a raíz seca y arca de cedro. Tus dedos siguen el borde cosido sin arrugar la tela quieta. La suavidad invita abajo hacia el descanso.
+[PAUSE|2.5]
+[310|NARRATOR_TARGET_es|0.75] Te sientas ligero en el borde largo de la cama baja y sientes ceder en silencio las correas suaves de cuero. Quitas tus sandalias de junco una a una sobre esteras frescas. Tus pies tocan los juncos lisos y suben sobre lino blanco. Calor cómodo abraza tus piernas.
+[PAUSE|2.5]
+[311|NARRATOR_TARGET_es|0.75] Te inclinas suave de lado sobre un codo y subes la manta ligera de lino por caderas y hombros cansados. Sábanas frescas abajo calman tus piernas tras el aire tibio de afuera. Tu cabeza descansa ligera en la cabecera tallada con lino doblado. Tu cuello suelta hasta la última gota de esfuerzo.
+[PAUSE|2.5]
+[312|NARRATOR_TARGET_es|0.75] Al otro lado del cuarto tranquilo, en un rincón protegido, hay una lámpara chica de alabastro dentro de un plato de bronce. Su llama firme brilla tibia por piedra pálida y deja sombras doradas en el suelo sin dar en tus ojos. Ninguna brisa entra por la cortina para mover la luz. El cuarto guarda calma ámbar.
+[PAUSE|2.5]
+[313|NARRATOR_TARGET_es|0.75] Te acomodas de lado frente a la ventana calada de madera junto a la cama y sientes el cedro del todo quieto. Ninguna cuerda suena ni se mueve al bajar tu cuerpo en apoyo suave. Tus rodillas doblan cómodas bajo la manta ligera y tus manos descansan abiertas en lino fresco. Paz corre por tu espalda.
+[PAUSE|2.5]
+[314|NARRATOR_TARGET_es|0.75] Por la madera calada fina sobre tu almohada entra aire fresco del río por tu frente sin enfriar tus brazos ni pecho. Olor dulce de flores de agua se mezcla suave con cedro seco dentro de la cabina. Tu boca queda suelta contra el lino doblado y respiras hondo y mudo. El aire entra calmo en tu pecho.
+[PAUSE|2.5]
+[315|NARRATOR_TARGET_es|0.75] Justo debajo del casco sólido de cedro y el suelo de junco, agua firme del Nilo pasa las tablas lisas. Ese murmullo apagado suena redondo, suave y muy calmante dentro de muros cubiertos. Cada ola pequeña mece el barco apenas un suspiro, igual que aire lento. Oírlo da peso tibio a tus párpados.
+[PAUSE|2.5]
+[316|NARRATOR_TARGET_es|0.75] Aire entra suave por tu nariz, fresco con agua limpia del Nilo y loto seco, y sale sin ningún esfuerzo. Notas qué suave sube y baja tu pecho contra la manta ligera de lino. Entre una ola suave del casco y la otra, el silencio en la cabina crece calmo alrededor de tu cuerpo. Ningún ruido rompe la paz.
+[PAUSE|2.5]
+[317|NARRATOR_TARGET_es|0.75] Por pequeños huecos en la ventana tallada de cedro brilla una franja del cielo azul oscuro afuera. Una estrella clara cuelga firme junto a la luna blanca curva y da luz suave en olas oscuras. No alzas la cabeza para sentir ese valle inmenso pasar en silencio. Todo afuera sigue sereno.
+[PAUSE|2.5]
+[318|NARRATOR_TARGET_es|0.75] Miras tranquilo por el marco de madera de la ventana y ves luz de luna brillar suave en olas quietas junto al barco. Sobre formas oscuras de palmas, esa estrella clara descansa inmóvil en el aire seco. Ni viento ni ola piden guardia esta noche en el río abierto. Hasta la estrella parece lista para dormir.
+[PAUSE|2.5]
+[319|NARRATOR_TARGET_es|0.75] Bajas los párpados hasta la mitad y miras la lámpara lejana de alabastro hacerse un halo tibio color miel. Pilares de loto y estrellas pintadas arriba pasan a sombra honda de madera y azul oscuro. Todo borde duro en la cabina se borra suave de tu vista. Cerrar los ojos llega del todo natural ahora.
+[PAUSE|2.5]
+[320|NARRATOR_TARGET_es|0.75] Detrás de ojos apenas cerrados quedan imágenes calmas de bancos de arena, papiro verde y muros de piedra bajo la luna. Tus brazos pesan cómodos y del todo quietos junto a la almohada sin moverse una vez. Olor tibio de cedro y raíz dulce queda en el aire quieto. Descanso hondo corre de cabeza a pies.
+[PAUSE|2.5]
+[321|NARRATOR_TARGET_es|0.75] Río arriba detrás del barco, palmas de orilla y templos antiguos ya duermen tranquilos bajo estrellas claras del desierto. La corriente lisa del Nilo lleva el barco de madera sin manos en vela ni timón. Nada en las orillas oscuras pide cuidado en la noche profunda. Cada árbol y piedra descansa.
+[PAUSE|2.5]
+[322|NARRATOR_TARGET_es|0.75] Olas suaves rozan despacio la madera lisa del casco en pausas largas y firmes para dormir hondo. Tu pulso baja suave bajo ese ritmo paciente junto con el barco. Solo aire fresco del Nilo, lino limpio y calma antigua quedan junto a tu hombro. Cada idea del día se va al agua.
+[PAUSE|2.5]
+[323|NARRATOR_TARGET_es|0.75] Alguna frase tranquila en español pasa suave por tu mente como luz de luna sobre olas lisas del Nilo. Ya no guardas palabras, escenas ni horas esta noche. Lino fresco sostiene tu mejilla y tela ligera descansa suave sobre tu cuerpo. Todo dentro de la cabina de madera queda seguro y sin ruido.
+[PAUSE|2.5]
+[324|NARRATOR_TARGET_es|0.75] Bajo estrellas pintadas del techo y brillo firme de alabastro, el barco real avanza en paz por el Nilo hasta el alba. Envuelto en lino fino, nada te pide despertar, moverte ni pensar en las horas oscuras. Tus ojos siguen cerrados y el agua lenta lleva el barco suave hacia la mañana.
+[PAUSE|2.5]
 
 ## PLAYLIST_SEQUENCE
 PLAY: ACT_1_NILE_PIER, ACT_2_CEDAR_DECK, ACT_3_PAPYRUS_SHORE (mode=full, repeat=1)
 PLAY: ACT_4_TEMPLE_BANKS, ACT_5_CANOPY_STERN, ACT_6_ROYAL_CABIN (mode=full, repeat=1)
 PLAY: RECALL_1, RECALL_2, RECALL_3 (mode=full, repeat=1)
-PLAY: RECALL_1, RECALL_2, RECALL_3 (mode=target_only, speed_mult=0.85, extra_pause=5.0, repeat=1)
+PLAY: PLOT_TARGET_1, PLOT_TARGET_2, PLOT_TARGET_3 (mode=full, speed_mult=0.82, repeat=1)
