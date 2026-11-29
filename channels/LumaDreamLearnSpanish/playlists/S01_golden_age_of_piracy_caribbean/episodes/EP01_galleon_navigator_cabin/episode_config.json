@@ -1,6 +1,6 @@
 {
-  "target_min_minutes": 15,
-  "target_max_minutes": 20,
+  "target_min_minutes": 15.0,
+  "target_max_minutes": 20.0,
   "words_per_minute": 125,
   "update_bible_recap": false,
   "target_frame_count": null,
@@ -17,6 +17,6 @@
   "dim_during_speech": true,
   "dim_min_brightness": 0.5,
   "dim_start_minutes": 37.5,
-  "dim_start_sec": 2250.0,
-  "dim_fade_sec": 90.0
+  "dim_fade_sec": 90.0,
+  "dim_start_sec": 2250.0
 }
