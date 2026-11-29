@@ -194,15 +194,16 @@ def _read_mux_meta(cache: Path) -> tuple[float, float, float]:
 
 
 def _ffmpeg() -> str:
+    # imageio-ffmpeg 9 портит -c copy + faststart на длинном ролике: NAL с первой секунды.
+    exe = shutil.which("ffmpeg")
+    if exe:
+        return exe
     try:
         import imageio_ffmpeg
 
         return imageio_ffmpeg.get_ffmpeg_exe()
     except ImportError:
-        exe = shutil.which("ffmpeg")
-        if exe:
-            return exe
-        raise
+        raise RuntimeError("ffmpeg не найден ни в PATH, ни в imageio-ffmpeg")
 
 
 def _run(args: list[str]) -> subprocess.CompletedProcess:
