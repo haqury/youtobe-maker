@@ -101,6 +101,8 @@ def test_fps_steps_down_to_end() -> None:
 
 def test_ken_burns_variant_zero_matches_old_zoom() -> None:
     vf = ken_burns_vf(0)
+    assert vf.index("format=gbrp") < vf.index("zoompan")
+    assert vf.endswith("format=yuv420p")
     assert "zoompan=z='1+0.0700*on/287'" in vf
     assert "s=1280x720" in vf
     assert ken_burns_vf(1) != vf

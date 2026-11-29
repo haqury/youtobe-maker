@@ -400,7 +400,9 @@ def ken_burns_vf(variant: int = 0, fps: int = FPS) -> str:
         x = "iw/2-(iw/zoom/2)"
         y = "ih/2-(ih/zoom/2)"
     zoom = f"zoompan=z='{z}':x='{x}':y='{y}':d=1:s={WIDTH}x{HEIGHT}:fps={fps}"
+    # zoompan в yuv420p портит цветность: первые кадры клипа уходят в фиолетовый.
     return (
+        f"format=gbrp,"
         f"scale={big_w}:{big_h}:force_original_aspect_ratio=increase,"
         f"crop={big_w}:{big_h},{zoom},format=yuv420p"
     )
@@ -596,7 +598,7 @@ def encode_batch(
         active_overlays = []
 
     if active_overlays:
-        graph += f";[{last}]setsar=1[vbase]"
+        graph += f";[{last}]format=gbrp,setsar=1[vbase]"
         last = "vbase"
         for idx, spec in enumerate(active_overlays):
             ov_index = len(clips) + idx
@@ -609,7 +611,7 @@ def encode_batch(
                 ov_filters.append("hflip")
             ov_filters.append(
                 f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
-                f"crop={WIDTH}:{HEIGHT},setsar=1,format=yuv420p"
+                f"crop={WIDTH}:{HEIGHT},setsar=1,format=gbrp"
             )
             ov_label = f"ov{idx}"
             out_label = f"vlay{idx}"
@@ -619,6 +621,8 @@ def encode_batch(
                 f";[{last}][{ov_label}]blend=all_mode=screen:all_opacity={opacity:.3f}:shortest=1[{out_label}]"
             )
             last = out_label
+        graph += f";[{last}]format=yuv420p[vbase_yuv]"
+        last = "vbase_yuv"
 
     graph, last = _apply_brightness(graph, last, brightness, ramp)
     out_fps = max(1, int(timeline_fps or fps))
@@ -694,13 +698,14 @@ def mux(
 
 def _clip_cache_path(cache: Path, image: Path, variant: int, fps: int = FPS) -> Path:
     fps = max(1, int(fps))
+    tag = "rgb"
     if variant <= 0 and fps == FPS:
-        return cache / f"{image.stem}.mp4"
+        return cache / f"{image.stem}_{tag}.mp4"
     if variant <= 0:
-        return cache / f"{image.stem}_f{fps}.mp4"
+        return cache / f"{image.stem}_f{fps}_{tag}.mp4"
     if fps == FPS:
-        return cache / f"{image.stem}_k{variant}.mp4"
-    return cache / f"{image.stem}_f{fps}_k{variant}.mp4"
+        return cache / f"{image.stem}_k{variant}_{tag}.mp4"
+    return cache / f"{image.stem}_f{fps}_k{variant}_{tag}.mp4"
 
 
 def _ensure_clip(cache: Path, image: Path, variant: int, fps: int = FPS) -> Path:
