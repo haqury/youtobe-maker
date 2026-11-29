@@ -545,7 +545,11 @@ async def _render_plan(episode_dir: Path, plan: list[Step], output: Path) -> Pat
 async def render(episode_dir: Path, script_path: Path) -> Path:
     text = script_path.read_text(encoding="utf-8-sig")
     plan = build_plan(text)
-    return await _render_plan(episode_dir, plan, episode_dir / "voiceover.mp3")
+    output = await _render_plan(episode_dir, plan, episode_dir / "voiceover.mp3")
+    from isekai_subtitles import write_episode_captions
+
+    write_episode_captions(episode_dir, plan)
+    return output
 
 
 async def render_blocks(

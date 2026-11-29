@@ -1022,6 +1022,9 @@ def build_story_mux_stage(plan: LongBuildPlan, story_slice: StorySlice | None = 
     mark_story_mux_stage(episode_dir)
     final = episode_dir / OUTPUT_NAME
     shutil.copy2(output, final)
+    from isekai_subtitles import write_from_script
+
+    write_from_script(episode_dir, lead_sec=lead)
     print(f"Готово: этап story_mux — {output.name} → {final.name}", flush=True)
     return final
 
