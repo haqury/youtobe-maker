@@ -40,8 +40,8 @@ def render_tail_build_block(
     tv_ok = tail_video_ready(episode_dir)
     a_ok = ambient_stage_ready(episode_dir)
     st.caption(
-        f"После сюжета до **{plan.total / 60:.0f} мин**: картинка (tail_video) + "
-        f"уникальный эмбиент (bed + tail)."
+        f"Отдельные файлы хвоста до **{plan.total / 60:.0f} мин**. "
+        "В `final_video.mp4` они не попадают — финал собирается в блоке 4."
     )
     c1, c2 = st.columns(2)
     with c1:

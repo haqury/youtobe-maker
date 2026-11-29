@@ -11,9 +11,11 @@ import streamlit as st
 def _before_video_job(episode_dir: Path, ep_key: str, persist_config, channel_slug, channel_dir) -> None:
     from studio.animation_session import persist_animation_from_session
     from studio_ai import load_episode_config
+    from tail_controls import save_tail_fields
 
     if persist_animation_from_session(episode_dir, ep_key):
         st.toast("Настройки оживления сохранены в review.json")
+    save_tail_fields(episode_dir, channel_slug, ep_key)
     epi = load_episode_config(episode_dir, channel_slug, channel_dir)
     persist_config(episode_dir, ep_key, epi)
 
@@ -35,14 +37,13 @@ def render_story_build_block(
     if not _can_stage_long(episode_dir):
         st.warning("Нет voiceover.mp3 или эпизод не подходит для длинной FFmpeg-сборки.")
         if render_animation is not None and frame_stem_options is not None:
-            with st.expander("🎞️ Оживление / Анимация", expanded=False):
-                render_animation(
-                    episode_dir,
-                    ep_key,
-                    frame_stem_options,
-                    channel_slug=channel_slug,
-                    channel_dir=channel_dir,
-                )
+            render_animation(
+                episode_dir,
+                ep_key,
+                frame_stem_options,
+                channel_slug=channel_slug,
+                channel_dir=channel_dir,
+            )
         return False
 
     from isekai_video import inspect_long_episode
@@ -63,21 +64,27 @@ def render_story_build_block(
             persist_config(episode_dir, ep_key, epi)
             launch_job("build_video", episode_dir, script)
         if render_animation is not None and frame_stem_options is not None:
-            with st.expander("🎞️ Оживление / Анимация", expanded=False):
-                render_animation(
-                    episode_dir,
-                    ep_key,
-                    frame_stem_options,
-                    channel_slug=channel_slug,
-                    channel_dir=channel_dir,
-                )
+            render_animation(
+                episode_dir,
+                ep_key,
+                frame_stem_options,
+                channel_slug=channel_slug,
+                channel_dir=channel_dir,
+            )
         return False
 
-    st.markdown("**Сюжет (вся озвучка)**")
+    st.markdown("**Сюжет (вся озвучка) → final_video.mp4**")
     st.caption(
-        f"Длина речи **≈{plan.duration / 60:.1f} мин**. Хвост — блок **5**, финал — **6**. "
-        "Интро добавляется на **① Видео** (если включено в конфиге). "
-        "**①** — картинка + 2.5D; **②** — voiceover поверх готового видео."
+        f"Длина речи **≈{plan.duration / 60:.1f} мин**. Хвост в ролик не добавляется. "
+        "Интро — на **①** (если включено). **①** картинка, **②** voiceover → `final_video.mp4`."
+    )
+    from studio_ai import load_episode_config
+    from tail_controls import render_picture_timing_controls
+
+    render_picture_timing_controls(
+        episode_dir,
+        ep_key,
+        load_episode_config(episode_dir, channel_slug, channel_dir),
     )
 
     v_ok = video_stage_ready(episode_dir)
@@ -91,14 +98,19 @@ def render_story_build_block(
     with c2:
         st.caption("✅ Со звуком" if s_ok else "⬜ Со звуком")
         if st.button(
-            "② Свести сюжет + voiceover",
+            "② Собрать final_video",
             key=f"story_mux_{ep_key}",
             use_container_width=True,
             disabled=not v_ok,
         ):
+            _before_video_job(episode_dir, ep_key, persist_config, channel_slug, channel_dir)
             launch_job("build_video", episode_dir, "build_sleep_video.py", "--stage", "story_mux")
 
-    if s_ok:
+    final = episode_dir / "final_video.mp4"
+    if final.is_file():
+        st.caption(f"Финал: `{final.name}`")
+        st.video(str(final))
+    elif s_ok:
         prev = story_with_audio_path(episode_dir)
         st.caption(f"Превью: `{prev.name}`")
         st.video(str(prev))
@@ -106,12 +118,11 @@ def render_story_build_block(
         _render_stage_previews(episode_dir, ep_key, key_ns="story_vid", show_video=True)
 
     if render_animation is not None and frame_stem_options is not None:
-        with st.expander("🎞️ Оживление / Анимация", expanded=False):
-            render_animation(
-                episode_dir,
-                ep_key,
-                frame_stem_options,
-                channel_slug=channel_slug,
-                channel_dir=channel_dir,
-            )
+        render_animation(
+            episode_dir,
+            ep_key,
+            frame_stem_options,
+            channel_slug=channel_slug,
+            channel_dir=channel_dir,
+        )
     return True

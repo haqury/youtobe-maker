@@ -753,17 +753,8 @@ def build_long_video_stage(plan: LongBuildPlan, story_slice: StorySlice | None =
     total_steps = len(images) + 3
     if use_tail and tail is not None:
         print(
-            f"Эмбиент-хвост: речь {duration / 60:.1f} мин, итог {total / 60:.1f} мин, "
-            f"категория {tail.category}, громкость {tail.volume:.0%}."
-        )
-        dim_at = dim_start_for(
-            duration,
-            dim_during_speech=tail.dim_during_speech,
-            dim_start_sec=tail.dim_start_sec,
-        )
-        print(
-            f"Затемнение до {int(tail.dim_min_brightness * 100)}% "
-            f"с {dim_at / 60:.1f} мин (хвост; сюжет в блоке 4 без затемнения)."
+            f"Эмбиент под речь: {duration / 60:.1f} мин, "
+            f"категория {tail.category}, громкость {tail.volume:.0%}. В видео хвост не добавляется."
         )
     from animation_settings import load_episode_animation, resolve_overlay_paths
     from episode_timing import describe_fps_schedule, episode_timing_from_config, fps_at
@@ -772,6 +763,25 @@ def build_long_video_stage(plan: LongBuildPlan, story_slice: StorySlice | None =
     fps_start = int(timing["fps_start"])
     fps_end = int(timing["fps_end"])
     fps_every = float(timing["fps_interval_min"])
+    dim_floor = float(timing.get("dim_min_brightness", 0.50) or 0.50)
+    dim_fade = float(timing.get("dim_fade_sec", 90) or 90)
+    dim_during = bool(timing.get("dim_during_speech", True))
+    dim_start_sec = float(
+        timing.get("dim_start_sec") or float(timing.get("dim_start_minutes", 37.5) or 37.5) * 60.0
+    )
+    story_dim_start = (
+        None
+        if story_slice is not None
+        else dim_start_for(
+            duration,
+            dim_during_speech=dim_during,
+            dim_start_sec=dim_start_sec,
+        )
+    )
+    if story_dim_start is not None:
+        print(
+            f"Затемнение сюжета до {int(dim_floor * 100)}% с {story_dim_start / 60:.1f} мин."
+        )
     anim = load_episode_animation(episode_dir)
     overlay_paths = resolve_overlay_paths(anim, episode_dir)
     overlay_opacity = float(anim.get("overlay_opacity", 0.22) or 0.22)
@@ -813,18 +823,13 @@ def build_long_video_stage(plan: LongBuildPlan, story_slice: StorySlice | None =
         )
     print(
         f"Длинный ролик: озвучка {duration / 60:.1f} мин, "
-        f"видеодорожка до {total / 60:.1f} мин "
-        f"({'хвост вкл' if use_tail else 'без хвоста на таймлайне'}), "
+        f"видеодорожка {total / 60:.1f} мин (без хвоста), "
         f"кадров {len(images)} (ffmpeg, без MoviePy)."
     )
     print(
         f"FPS сюжета ({total / 60:.1f} мин): "
         f"{describe_fps_schedule(total, fps_start, fps_end, fps_every)}"
     )
-    if use_tail:
-        print(
-            f"Хвост на таймлайне ({full_total / 60:.1f} мин всего) — отдельный этап tail_video."
-        )
 
     ov_durations = {path: probe_duration(path) for path in overlay_paths}
     ov_pool = build_overlay_variants(
@@ -877,9 +882,8 @@ def build_long_video_stage(plan: LongBuildPlan, story_slice: StorySlice | None =
         stale.unlink(missing_ok=True)
     unique: dict[tuple, Path] = {}
     sequence: list[Path] = []
-    # Сюжет (этап video): полная яркость на всём таймлайне речи
-    dim_start = None
-    dim_kw: dict = {}
+    dim_start = story_dim_start
+    dim_kw = {"dim_floor": dim_floor, "dim_fade_sec": dim_fade}
     emit_progress(len(images) + 1, total_steps, f"Batch xfade (всего {batch_count})")
     for batch in range(batch_count):
         spec = planned[batch] if planned else None
@@ -1010,8 +1014,10 @@ def build_story_mux_stage(plan: LongBuildPlan, story_slice: StorySlice | None = 
         print(f"Сюжет: voiceover + {ambient.name}.")
     mux(video_path, plan.voice, ambient, vid_dur, output, lead_sec=lead)
     mark_story_mux_stage(episode_dir)
-    print(f"Готово: этап story_mux — {output.name}", flush=True)
-    return output
+    final = episode_dir / OUTPUT_NAME
+    shutil.copy2(output, final)
+    print(f"Готово: этап story_mux — {output.name} → {final.name}", flush=True)
+    return final
 
 
 def build_tail_video_stage(plan: LongBuildPlan) -> Path | None:
@@ -1177,65 +1183,9 @@ def build_long_ambient_stage(plan: LongBuildPlan) -> tuple[Path, Path]:
 
 
 def build_long_mux_stage(plan: LongBuildPlan) -> Path:
-    episode_dir = plan.episode_dir
-    cache = episode_dir / CACHE_NAME
-    video_path = video_for_mux(episode_dir)
-    if video_path is None:
-        raise RuntimeError("Сначала соберите этап video.")
-    lead, _story_sec, total_dur = _read_mux_meta(cache)
-    if total_dur <= 0:
-        total_dur = plan.total
-    output = episode_dir / OUTPUT_NAME
-    emit_progress(1, 1, f"Mux {OUTPUT_NAME}")
-    from long_build_stages import tail_video_path
-
-    tail_vid = tail_video_path(episode_dir)
-    if plan.use_tail and tail_vid.is_file() and tail_vid.stat().st_size > 4096:
-        combined = cache / "video_combined_for_mux.mp4"
-        concat_copy([video_path, tail_vid], combined, cache / "_full_video_concat.txt")
-        video_path = combined
-        print(f"Склейка видео: сюжет + хвост → {combined.name}")
-    if plan.use_tail and plan.tail is not None:
-        if not ambient_stage_ready(episode_dir):
-            raise RuntimeError("Сначала соберите этап ambient (build_sleep_video.py --stage ambient).")
-        bed = cache / AMBIENT_BED
-        tail_audio = cache / AMBIENT_TAIL
-        probed_v = probe_duration(video_path)
-        if probed_v > total_dur + 1.0:
-            print(
-                f"Длина видео {probed_v / 60:.1f} мин > цели {total_dur / 60:.1f} мин — "
-                f"mux обрежет по целевым {total_dur / 60:.1f} мин."
-            )
-        mix_voice_with_tail(
-            episode_dir=episode_dir,
-            video=video_path,
-            voice=plan.voice,
-            bed=bed,
-            tail=tail_audio,
-            voice_dur=plan.duration,
-            total_dur=total_dur,
-            volume=plan.tail.volume,
-            voice_fade_sec=plan.tail.voice_fade_out_sec,
-            output=output,
-            lead_sec=lead,
-        )
-    else:
-        ambient = _ambient_for(episode_dir)
-        if ambient is None:
-            print("Ambient пропущен: файл не найден (brand_assets/default_ambient.mp3, assets/ambient/).")
-        else:
-            print(f"Ambient: {ambient.name}, громкость {AMBIENT_VOLUME:.2f}.")
-        mux(
-            video_path,
-            plan.voice,
-            ambient,
-            probe_duration(video_path) if lead > 0 else plan.duration,
-            output,
-            lead_sec=lead,
-        )
-    print(f"isekai_video ready {output}", flush=True)
-    print(f"Готово: {output}", flush=True)
-    return output
+    """Финал — сюжет со звуком. Хвост в ролик не клеится."""
+    print("Финал без хвоста: сюжет + voiceover.")
+    return build_story_mux_stage(plan)
 
 
 def build_long(
@@ -1255,11 +1205,7 @@ def build_long(
         total=total,
     )
     build_long_video_stage(plan)
-    build_story_mux_stage(plan)
-    if plan.use_tail:
-        build_tail_video_stage(plan)
-        build_long_ambient_stage(plan)
-    return build_long_mux_stage(plan)
+    return build_story_mux_stage(plan)
 
 
 def maybe_build_long_staged(

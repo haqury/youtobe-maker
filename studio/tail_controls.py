@@ -138,6 +138,104 @@ def _voice_seconds(episode_dir: Path, ep_key: str) -> float | None:
     return duration if duration > 0 else None
 
 
+def render_picture_timing_controls(episode_dir: Path, ep_key: str, epi_cfg: dict) -> None:
+    """Частота кадров и затемнение — для сборки сюжета в блоке 4."""
+    st.markdown("**Затемнение картинки**")
+    st.checkbox(
+        "Темнеть во время речи (с минуты ниже)",
+        value=bool(epi_cfg.get("dim_during_speech", True)),
+        key=f"ep_dim_speech_{ep_key}",
+        help="Выключи, если картинка должна оставаться яркой всю озвучку.",
+    )
+    d1, d2, d3 = st.columns(3)
+    with d1:
+        st.slider(
+            "Мин. яркость, %",
+            min_value=5,
+            max_value=80,
+            value=int(
+                round(
+                    float(epi_cfg.get("dim_min_brightness", DEFAULT_DIM_MIN_BRIGHTNESS) or DEFAULT_DIM_MIN_BRIGHTNESS)
+                    * 100
+                )
+            ),
+            step=1,
+            key=f"ep_dim_floor_{ep_key}",
+            help="Нижний уровень яркости после fade. По умолчанию 50%.",
+        )
+    with d2:
+        st.number_input(
+            "Старт затемнения, мин",
+            min_value=0.0,
+            max_value=240.0,
+            value=float(epi_cfg.get("dim_start_minutes", 37.5) or 37.5),
+            step=2.5,
+            key=f"ep_dim_start_{ep_key}",
+        )
+    with d3:
+        st.number_input(
+            "Длительность fade, с",
+            min_value=15.0,
+            max_value=600.0,
+            value=float(epi_cfg.get("dim_fade_sec", 90) or 90),
+            step=5.0,
+            key=f"ep_dim_fade_{ep_key}",
+        )
+    st.markdown("**Частота кадров**")
+    fps1, fps2, fps3 = st.columns(3)
+    with fps1:
+        st.number_input(
+            "Начальный FPS",
+            min_value=1,
+            max_value=30,
+            value=int(epi_cfg.get("fps_start", 24) or 24),
+            step=1,
+            key=f"ep_fps_start_{ep_key}",
+            help="Первый отрезок ролика, обычно 24.",
+        )
+    with fps2:
+        st.number_input(
+            "Конечный FPS",
+            min_value=1,
+            max_value=30,
+            value=int(epi_cfg.get("fps_end", 2) or 2),
+            step=1,
+            key=f"ep_fps_end_{ep_key}",
+            help="К этому значению fps падает ступеньками.",
+        )
+    with fps3:
+        st.number_input(
+            "Шаг, минуты",
+            min_value=5.0,
+            max_value=180.0,
+            value=float(epi_cfg.get("fps_interval_min", 30) or 30),
+            step=5.0,
+            key=f"ep_fps_every_{ep_key}",
+            help="Раз в столько минут fps снижается на одну ступень.",
+        )
+    fields = tail_fields_from_session(ep_key, epi_cfg)
+    voice_sec = _voice_seconds(episode_dir, ep_key)
+    schedule_sec = voice_sec if voice_sec else (
+        float(epi_cfg.get("target_min_minutes", 15) or 15)
+        + float(epi_cfg.get("target_max_minutes", 20) or 20)
+    ) / 2.0 * 60.0
+    st.caption(
+        describe_fps_schedule(
+            schedule_sec,
+            int(fields["fps_start"]),
+            int(fields["fps_end"]),
+            float(fields["fps_interval_min"]),
+        )
+    )
+    floor_pct = int(round(float(fields["dim_min_brightness"]) * 100))
+    when = (
+        f"с {fields['dim_start_minutes']} мин"
+        if fields["dim_during_speech"]
+        else "выключено на время речи"
+    )
+    st.caption(f"Затемнение сюжета: до **{floor_pct}%** яркости, {when}.")
+
+
 def render_ambient_tail_controls(episode_dir: Path, channel_slug: str, ep_key: str) -> None:
     channel_dir = ROOT / "channels" / channel_slug
     epi_cfg = load_episode_config(episode_dir, channel_slug, channel_dir)
@@ -146,7 +244,7 @@ def render_ambient_tail_controls(episode_dir: Path, channel_slug: str, ep_key: s
         "Добавлять эмбиент-хвост после речи",
         value=bool(epi_cfg.get("ambient_tail_enabled", False)),
         key=f"ep_tail_on_{ep_key}",
-        help="После voiceover.mp3 ролик продолжается до целевой длины: кадры по кругу и уникальный фон.",
+        help="Фон под речь. В final_video хвост после речи не добавляется — финал собирается в блоке 4.",
     )
     stored_minutes = float(epi_cfg.get("target_total_minutes", 600) or 0)
     preset_key = f"ep_tail_preset_{ep_key}"
@@ -202,77 +300,7 @@ def render_ambient_tail_controls(episode_dir: Path, channel_slug: str, ep_key: s
             step=1,
             key=f"ep_tail_vol_{ep_key}",
             disabled=not enabled,
-            help="Тихий фон под речь и чистый эмбиент в хвосте.",
-        )
-    st.markdown("**Затемнение картинки**")
-    st.checkbox(
-        "Темнеть во время речи (с минуты ниже)",
-        value=bool(epi_cfg.get("dim_during_speech", True)),
-        key=f"ep_dim_speech_{ep_key}",
-        help="Выключи, если картинка должна оставаться яркой всю озвучку. "
-        "Этап сюжета (блок 4) затемнение не применяет.",
-    )
-    d1, d2, d3 = st.columns(3)
-    with d1:
-        st.slider(
-            "Мин. яркость, %",
-            min_value=5,
-            max_value=80,
-            value=int(round(float(epi_cfg.get("dim_min_brightness", DEFAULT_DIM_MIN_BRIGHTNESS) or DEFAULT_DIM_MIN_BRIGHTNESS) * 100)),
-            step=1,
-            key=f"ep_dim_floor_{ep_key}",
-            help="Нижний уровень яркости после fade. По умолчанию 50%.",
-        )
-    with d2:
-        st.number_input(
-            "Старт затемнения, мин",
-            min_value=0.0,
-            max_value=240.0,
-            value=float(epi_cfg.get("dim_start_minutes", 37.5) or 37.5),
-            step=2.5,
-            key=f"ep_dim_start_{ep_key}",
-            help="Раньше фиксировано 37.5 мин.",
-        )
-    with d3:
-        st.number_input(
-            "Длительность fade, с",
-            min_value=15.0,
-            max_value=600.0,
-            value=float(epi_cfg.get("dim_fade_sec", 90) or 90),
-            step=5.0,
-            key=f"ep_dim_fade_{ep_key}",
-        )
-    st.markdown("**Частота кадров**")
-    fps1, fps2, fps3 = st.columns(3)
-    with fps1:
-        st.number_input(
-            "Начальный FPS",
-            min_value=1,
-            max_value=30,
-            value=int(epi_cfg.get("fps_start", 24) or 24),
-            step=1,
-            key=f"ep_fps_start_{ep_key}",
-            help="Первый отрезок ролика, обычно 24.",
-        )
-    with fps2:
-        st.number_input(
-            "Конечный FPS",
-            min_value=1,
-            max_value=30,
-            value=int(epi_cfg.get("fps_end", 2) or 2),
-            step=1,
-            key=f"ep_fps_end_{ep_key}",
-            help="К этому значению fps падает ступеньками. Для скорости хвоста: 2 или 1.",
-        )
-    with fps3:
-        st.number_input(
-            "Шаг, минуты",
-            min_value=5.0,
-            max_value=180.0,
-            value=float(epi_cfg.get("fps_interval_min", 30) or 30),
-            step=5.0,
-            key=f"ep_fps_every_{ep_key}",
-            help="Раз в столько минут fps снижается на одну ступень от начального к конечному.",
+            help="Тихий фон под речь.",
         )
     fields = tail_fields_from_session(ep_key, epi_cfg)
     estimate = (
@@ -286,20 +314,4 @@ def render_ambient_tail_controls(episode_dir: Path, channel_slug: str, ep_key: s
             estimated_voice_sec=estimate,
         )
     )
-    schedule_sec = (
-        float(fields["target_total_minutes"]) * 60.0
-        if fields["ambient_tail_enabled"]
-        else estimate
-    )
-    st.caption(describe_fps_schedule(
-        schedule_sec,
-        int(fields["fps_start"]),
-        int(fields["fps_end"]),
-        float(fields["fps_interval_min"]),
-    ))
-    floor_pct = int(round(float(fields["dim_min_brightness"]) * 100))
-    st.caption(
-        f"Оверлей — на хвост и финал. Затемнение: до **{floor_pct}%** яркости "
-        f"({'во время речи с ' + str(fields['dim_start_minutes']) + ' мин' if fields['dim_during_speech'] else 'только после речи'}). "
-        "Блок 4 (сюжет) — всегда без затемнения."
-    )
+    st.caption("Частота кадров и затемнение — в блоке 4. Хвост в final_video не клеится.")
