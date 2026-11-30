@@ -10,7 +10,16 @@
   "ambient_tail_enabled": false,
   "target_total_minutes": 600.0,
   "ambient_category": "mix",
-  "ambient_volume": 0.12,
+  "ambient_categories": [],
+  "ambient_tracks": [
+    "fireplace/hearth_crackle.mp3",
+    "fireplace/low_embers.mp3",
+    "night_wind/open_gusts.mp3",
+    "soft_room_air.mp3",
+    "soft_room_tone.mp3"
+  ],
+  "ambient_layers": 2,
+  "ambient_volume": 0.25,
   "dim_during_speech": true,
   "dim_min_brightness": 0.5,
   "dim_start_minutes": 37.5,
