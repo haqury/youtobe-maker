@@ -6,11 +6,11 @@
 
 ## BLOCK: ACT_1_NIGHT_FOREST
 [000|NARRATOR_NATIVE_en|0.88] Let the weight of the day slip smoothly off your shoulders, and let both hands rest loose and open at your sides. Unclench your jaw and allow your breathing to fall into an easy, natural pace. Whatever needed your attention earlier has already closed for the evening. Nothing out here asks for hurry, effort, or thought tonight.
-[PAUSE|3.5]
+[PAUSE|2.5]
 [000|NARRATOR_NATIVE_en_scene|0.88] Warm night air settles gently across the ancient Maya jungle, and the dark forest floor lies soft beneath your feet. Steady rain taps across wide green leaves in a patient, even rhythm. Ahead along the hillside, an old stone observatory waits silently above the treetops while a small circle of warm light touches the wet path.
-[PAUSE|4.0]
+[PAUSE|2.5]
 [000|NARRATOR_NATIVE_en_lantern|0.88] Most of this journey unfolds calmly in English, guiding you unhurriedly along the mossy trail up toward shelter. Every now and then, a brief Spanish phrase enters slowly and quietly, followed right away by its plain translation. There is no lesson here and nothing to memorize, so you can simply follow the rain and drift comfortably toward rest.
-[PAUSE|3.5]
+[PAUSE|2.5]
 [IMAGE|01] First-person view of a night jungle path in warm rain, wet leaves overhead, a small pool of dim light on the mud, no people
 [001|NARRATOR_NATIVE_en|0.85] You step off the last dry stone beside the clearing, and the warm rain finds your shoulders at once. Ahead, the Maya jungle opens deep green and unhurried beneath dark branches. Somewhere high above the canopy on a sheltered limestone ridge, an old observatory waits quietly for late watch. The road beneath your soles already knows the steady way up.
 [PAUSE|1.5]

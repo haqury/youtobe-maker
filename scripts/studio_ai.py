@@ -1503,6 +1503,7 @@ def load_episode_config(episode_dir: Path, channel_slug: str, channel_dir: Path)
             "ambient_categories",
             "ambient_tracks",
             "ambient_layers",
+            "shorts",
         ):
             if key in data:
                 base[key] = data[key]

@@ -1366,6 +1366,9 @@ def ensure_episode_files(episode_dir: Path, topic_en: str = "", topic_ru: str = 
         if not path.is_file():
             path.write_text(body, encoding="utf-8")
     (episode_dir / "images").mkdir(exist_ok=True)
+    from shorts_promo import seed_episode_shorts
+
+    seed_episode_shorts(episode_dir)
 
 
 def _episode_editor_token(path: Path) -> str:
@@ -2024,6 +2027,24 @@ def page_channel_settings(channel_slug: str) -> None:
         if wm_path.is_file():
             st.image(str(wm_path), width=220)
         wm_up = st.file_uploader("watermark.png", type=["png", "webp"], key=f"up_wm_{channel_slug}")
+
+    with st.expander("📱 Промо-Shorts", expanded=False):
+        from shorts_controls import render_shorts_defaults_editor
+
+        playlists = load_playlists(ch)
+        if not playlists:
+            st.caption("Плейлистов пока нет. Настройки Shorts появятся здесь отдельно для каждого.")
+        for playlist in playlists:
+            pdir = playlist_dir_for_series(ch, str(playlist.get("id", "")))
+            if pdir is None:
+                continue
+            title = str(playlist.get("title_ru") or playlist.get("title_en") or playlist.get("id"))
+            with st.expander(f"{playlist.get('id')} — {title}", expanded=False):
+                render_shorts_defaults_editor(
+                    pdir,
+                    f"chshort_{channel_slug}_{playlist.get('id')}",
+                    heading="Этот плейлист",
+                )
 
     with st.expander("🎙️ Звук и голос", expanded=True):
         voice_en = st.text_input("Голос EN (edge-tts)", value=str(audio.get("voice_en", "")))
@@ -2908,6 +2929,16 @@ def page_studio(channel_slug: str) -> None:
                         with st.expander("EN-компилят series_bible.md (только чтение)"):
                             st.caption(read_series_bible(ch, selected_playlist)[:4000])
 
+            if pdir is not None:
+                with st.expander("📱 Shorts плейлиста", expanded=False):
+                    from shorts_controls import render_shorts_defaults_editor
+
+                    render_shorts_defaults_editor(
+                        pdir,
+                        f"plshort_{channel_slug}_{selected_playlist}",
+                        heading="Дефолты промо-Short",
+                    )
+
     with col_ideas:
         st.markdown("**💡 Идеи в бэклоге**")
         prefs_key = f"idea_prefs_kw_{channel_slug}"
@@ -3424,6 +3455,11 @@ def page_studio(channel_slug: str) -> None:
                 epi_save = load_episode_config(episode_dir, channel_slug, ch)
                 persist_episode_config_before_job(episode_dir, ep_key, epi_save)
                 launch_background_job("build_video", episode_dir, build_script)
+
+    with st.expander("📱 Генерация промо-Short", expanded=False):
+        from shorts_controls import render_episode_shorts
+
+        render_episode_shorts(episode_dir, ep_key, launch_background_job)
 
     with st.expander("5 — Хвост (картинка + звук)", expanded=False):
         if staged_build:

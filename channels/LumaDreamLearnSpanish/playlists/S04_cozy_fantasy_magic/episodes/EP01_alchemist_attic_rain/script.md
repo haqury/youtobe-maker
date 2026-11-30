@@ -6,11 +6,11 @@
 
 ## BLOCK: ACT_1_STORM_LANE
 [000|NARRATOR_NATIVE_en|0.88] Let the day slip from your shoulders, and let your hands rest open. Nothing you did today needs you now. The night can take its own slow pace while you simply listen.
-[PAUSE|3.5]
+[PAUSE|2.5]
 [000|NARRATOR_NATIVE_en_scene|0.88] Warm storm rain drums across a narrow stone lane, and thunder stays far away under low clouds. The wet cobbles smell of rain-washed slate, cedar, and cool night air.
-[PAUSE|4.0]
+[PAUSE|2.5]
 [000|NARRATOR_NATIVE_en_lantern|0.88] Most of the night stays in English, and every so often a calm Spanish phrase passes by, slow and easy. There is no lesson here and nothing to memorize, so you can simply stay in the story.
-[PAUSE|3.5]
+[PAUSE|2.5]
 [IMAGE|01] First-person night view of a narrow rainy lane and a wooden side door under a short eave, warm light in a high window, no people
 [001|NARRATOR_NATIVE_en|0.85] You stand in a quiet stone lane while storm rain walks across the dark roofs above your head. Water gathers between the cobbles and nudges gently against the sides of your shoes. Far-off thunder rolls once behind the chimneys and fades without ever coming near. Ahead, a tall house leans slightly over the walk, holding a steady glow in one high window.
 [PAUSE|1.5]

@@ -6,11 +6,11 @@
 
 ## BLOCK: ACT_1_THE_CABIN_DOOR
 [000|NARRATOR_NATIVE_en|0.88] Let the weight of the day slide off your shoulders and settle down into the floor beneath your feet. Unclench your jaw, let your hands hang loose at your sides, and allow your breathing to find an easy, unhurried pace. Nothing that happened earlier asks for your attention anymore. You have plenty of time to simply stand here and rest.
-[PAUSE|3.5]
+[PAUSE|2.5]
 [000|NARRATOR_NATIVE_en_scene|0.88] Around you, the warm night air of the Caribbean moves softly through an old wooden cabin at the stern of a sailing ship. Beeswax candlelight pools over dark oak planks, polished brass, and heavy parchment charts. Outside the hull, deep tropical water slides past the timber with a low, rhythmic hush and steady motion through a quiet sea.
-[PAUSE|4.0]
+[PAUSE|2.5]
 [000|NARRATOR_NATIVE_en_lantern|0.88] Most of this journey unfolds in English, keeping the scene clear and restful as you move through the cabin at your own speed. Every once in a while, a short Spanish phrase enters naturally, spoken slowly and translated right beside the moment. There is no lesson waiting for you here and nothing you need to memorize before drifting off.
-[PAUSE|3.5]
+[PAUSE|2.5]
 [IMAGE|01] First-person night view through an open oak cabin door with an iron latch into a warm candlelit wooden ship cabin, no people
 [001|NARRATOR_NATIVE_en|0.85] Your palm rests against the heavy iron latch at the threshold of the stern cabin. Stepping down over the low oak sill, your boots meet wide floorboards worn smooth by decades of quiet watches. The air inside feels instantly calmer than the open quarterdeck behind you, holding the dry warmth of seasoned timber and clean sea salt.
 [PAUSE|1.5]

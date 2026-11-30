@@ -6,11 +6,11 @@
 
 ## BLOCK: ACT_1_THE_AIRLOCK_CORRIDOR
 [000|NARRATOR_NATIVE_en|0.88] Let the weight of the day drain down through your heels into the deck beneath you. Unclench your teeth, drop your shoulders away from your ears, and let your hands hang loose at your sides. Whatever occupied your mind earlier can wait outside this doorway. Nothing here demands a decision or a hurry while you rest.
-[PAUSE|3.5]
+[PAUSE|2.5]
 [000|NARRATOR_NATIVE_en_scene|0.88] Around you, the deep-space observation deck of a quiet starship drifts smoothly through an endless night sky. Soft amber strips glow along matte titanium walls, while clean, mild air circulates silently from overhead vents. Ahead, a sweeping curved window opens onto a vast, motionless cloud of blue and silver cosmic dust hanging far out in the dark.
-[PAUSE|4.0]
+[PAUSE|2.5]
 [000|NARRATOR_NATIVE_en_lantern|0.88] Most of this evening unfolds in English, guiding you unhurriedly through the stillness of the deck at your own comfortable pace. Now and then, a brief Spanish phrase enters softly and unhurriedly, followed right away by its plain translation. There is no test waiting for you here and nothing you need to memorize before drifting off.
-[PAUSE|3.5]
+[PAUSE|2.5]
 [IMAGE|02] First-person night view of a curved dark metal starship corridor with no side windows, warm amber floor light strips, curved handrail, and half-open frosted glass doors spilling cool blue light ahead, no people
 [001|NARRATOR_NATIVE_en|0.85] You step through the arched bulkhead passage from the sleeping quarters into the quiet forward corridor. Ahead, the smooth hallway curves gently toward the main observation dome. Soft composite soles meet matte dark decking that absorbs every trace of footsteps. Low recessed lighting along the floor molding casts a warm, honeyed path while keeping the upper ceiling dim and restful.
 [PAUSE|1.5]

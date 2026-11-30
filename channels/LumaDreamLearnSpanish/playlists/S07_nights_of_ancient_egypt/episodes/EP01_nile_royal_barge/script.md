@@ -6,11 +6,11 @@
 
 ## BLOCK: ACT_1_NILE_PIER
 [000|NARRATOR_NATIVE_en|0.88] Let the weight of the day slide quietly off your shoulders, and allow both hands to rest loose beside you. Soften your jaw and let your breathing settle into a slow, natural cadence. Nothing you carried earlier needs your attention tonight. You have endless unhurried hours simply to walk slowly down to the water and rest.
-[PAUSE|3.5]
+[PAUSE|2.5]
 [000|NARRATOR_NATIVE_en_scene|0.88] Cool evening air settles across a quiet sandstone pier along the Nile after a long hot afternoon. Dark river water laps steadily against stepped stone blocks and a resting cedar barge. Warm amber light from small clay oil lamps glows softly across the deck, while desert wind whispers lightly through tall river palms.
-[PAUSE|4.0]
+[PAUSE|2.5]
 [000|NARRATOR_NATIVE_en_lantern|0.88] Most of this journey unfolds smoothly in English, guiding your steps down the pier and onto the quiet river at an easy pace. Now and then, a brief Spanish phrase arrives softly and is translated right beside the moment. Nothing asks for study or effort before sleep finds you gently.
-[PAUSE|3.5]
+[PAUSE|2.5]
 [IMAGE|01] First-person night view from sandstone pier steps flanked by two glowing bronze braziers looking across the dark moonlit Nile toward tall date palms and distant temple silhouettes, no people
 [001|NARRATOR_NATIVE_en|0.85] You stand at the head of a broad sandstone causeway sloping gently down toward the dark ribbon of the Nile. Daytime heat has already risen from the desert valley, leaving cool dry air against your forehead. Pale dust coats smooth paving slabs worn level by seasons of calm footsteps. Ahead, warm oil lamps mark a quiet wooden pier.
 [PAUSE|1.5]

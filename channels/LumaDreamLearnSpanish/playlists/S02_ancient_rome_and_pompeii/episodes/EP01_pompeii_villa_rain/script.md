@@ -6,11 +6,11 @@
 
 ## BLOCK: ACT_1_NIGHT_RAIN
 [000|NARRATOR_NATIVE_en|0.88] Let the day slip from your shoulders, and let your hands rest open. Nothing you did today needs you now. The night can keep its own slow pace while you simply listen.
-[PAUSE|3.5]
+[PAUSE|2.5]
 [000|NARRATOR_NATIVE_en_scene|0.88] Warm storm rain falls over a quiet stone street in Pompeii, and the night air smells of wet basalt, dust, and crushed bay leaves. Water gathers in the dark seams between the paving blocks.
-[PAUSE|4.0]
+[PAUSE|2.5]
 [000|NARRATOR_NATIVE_en_lantern|0.88] Most of the night stays in English, and every so often a calm Spanish phrase passes by, slow and easy. There is no lesson here and nothing to memorize, so you can simply stay in the story.
-[PAUSE|3.5]
+[PAUSE|2.5]
 [IMAGE|01] First-person night view of a wet basalt street in Pompeii, warm rain, a small oil lamp in a doorway ahead, no people
 [001|NARRATOR_NATIVE_en|0.85] You stand in warm night rain on a quiet basalt street in Pompeii while drops tap lightly against your hair and collar. The dark volcanic blocks fit tightly together, polished slick under your soles. Rainwater gathers along the raised stone curbs and runs down the center of the roadway. Far ahead, a small house lamp burns steadily inside a doorway.
 [PAUSE|1.5]

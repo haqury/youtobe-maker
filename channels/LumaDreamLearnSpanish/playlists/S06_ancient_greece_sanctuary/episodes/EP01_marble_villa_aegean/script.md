@@ -6,11 +6,11 @@
 
 ## BLOCK: ACT_1_CYPRESS_PATH
 [000|NARRATOR_NATIVE_en|0.88] Let the weight of the day settle quietly off your shoulders, and allow both hands to rest loose beside you. Unclench your jaw and let your breathing find an unhurried, natural cadence. Nothing from earlier asks for your attention anymore. You have all night to simply walk slowly and rest.
-[PAUSE|3.5]
+[PAUSE|2.5]
 [000|NARRATOR_NATIVE_en_scene|0.88] Warm evening air from the Aegean Sea drifts through tall dark cypresses along a limestone headland path. Below the cliff, gentle water washes across smooth coastal rocks under pale starlight. Higher up the ridge, oil lamps glow inside a quiet white marble villa waiting peacefully in the night.
-[PAUSE|4.0]
+[PAUSE|2.5]
 [000|NARRATOR_NATIVE_en_lantern|0.88] Most of this evening unfolds smoothly in English, guiding your steps up the path and through the villa at your own speed. Now and then, a brief Spanish phrase arrives softly and is translated right beside the moment. Nothing here asks for study or memorizing before you drift toward sleep.
-[PAUSE|3.5]
+[PAUSE|2.5]
 [IMAGE|01] First-person night view of a pale rocky coastal path winding past dark cypresses and an old olive tree toward a dimly lit white marble villa above the moonlit Aegean Sea, no people
 [001|NARRATOR_NATIVE_en|0.85] You stand at the foot of a pale coastal trail where smooth limestone slabs climb gently above the Aegean water. Dark cypress silhouettes rise along the left bank, still and tall against the deep indigo horizon. Sea salt mingles with dry mountain thyme in the mild air. Ahead, warm amber lamplight marks the distant terrace.
 [PAUSE|1.5]
