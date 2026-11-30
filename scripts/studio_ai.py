@@ -1500,6 +1500,9 @@ def load_episode_config(episode_dir: Path, channel_slug: str, channel_dir: Path)
             "dim_min_brightness",
             "dim_start_minutes",
             "dim_fade_sec",
+            "ambient_categories",
+            "ambient_tracks",
+            "ambient_layers",
         ):
             if key in data:
                 base[key] = data[key]

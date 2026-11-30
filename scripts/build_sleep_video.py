@@ -589,8 +589,27 @@ def build(
         )
 
         channel_dir = channel_dir_from_episode(episode_dir)
-        fallback_ambient = first_ambient_track()
-        ambient_path, ambient_volume = resolve_ambient_track(channel_dir, fallback_ambient)
+        from ambient_tail import category_label, video_ambient_bed
+
+        bed_dir = episode_dir / ".video_cache"
+        bed_path, bed_volume, bed_category = video_ambient_bed(
+            episode_dir,
+            final_dur,
+            bed_dir / "story_ambient.m4a",
+        )
+        if bed_path is not None:
+            print(f"Фон: {category_label(bed_category)}, громкость {bed_volume:.0%}.")
+            ambient_path, ambient_volume = bed_path, bed_volume
+        else:
+            fallback_ambient = first_ambient_track()
+            ambient_path, ambient_volume = resolve_ambient_track(channel_dir, fallback_ambient)
+            if ambient_path is None:
+                print(f"Фон не найден (категория «{category_label(bed_category)}» пуста).")
+            else:
+                print(
+                    f"Фон: «{category_label(bed_category)}» пуста, "
+                    f"запасной файл {ambient_path.name}, громкость {ambient_volume:.0%}."
+                )
         voice_dur = float(voice.duration or 0)
         fade_sec = min(voice_fade, max(0.0, voice_dur * 0.9)) if voice_fade > 0 and voice_dur > 0 else 0.0
         voice_processed = voice
@@ -600,7 +619,6 @@ def build(
         voice_track = voice_processed.with_start(intro_len) if intro_len > 0 else voice_processed
         audio_parts: list = [voice_track]
         if ambient_path is not None:
-            print(f"Фон: {ambient_path.name}, громкость {ambient_volume:.0%}.")
             amb_src = AudioFileClip(str(ambient_path))
             opened.append(amb_src)
             amb_quiet = amb_src.with_volume_scaled(ambient_volume)
@@ -611,8 +629,6 @@ def build(
             amb_loop = amb_quiet.with_effects(amb_effects).with_duration(final_dur)
             opened.append(amb_loop)
             audio_parts.append(amb_loop)
-        else:
-            print("Фон не найден (brand_assets/default_ambient.mp3 и assets/ambient/).")
         mixed = CompositeAudioClip(audio_parts).with_duration(final_dur)
         opened.append(mixed)
 

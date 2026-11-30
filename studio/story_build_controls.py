@@ -34,6 +34,14 @@ def render_story_build_block(
     from long_build_stages import story_mux_ready, story_with_audio_path, video_stage_ready
     from studio.long_build_controls import _can_stage_long, _render_stage_previews
 
+    from studio_ai import load_episode_config
+    from tail_controls import render_video_ambient_choice
+
+    render_video_ambient_choice(
+        ep_key,
+        load_episode_config(episode_dir, channel_slug, channel_dir),
+    )
+
     if not _can_stage_long(episode_dir):
         st.warning("Нет voiceover.mp3 или эпизод не подходит для длинной FFmpeg-сборки.")
         if render_animation is not None and frame_stem_options is not None:
@@ -75,8 +83,9 @@ def render_story_build_block(
 
     st.markdown("**Сюжет (вся озвучка) → final_video.mp4**")
     st.caption(
-        f"Длина речи **≈{plan.duration / 60:.1f} мин**. Хвост в ролик не добавляется. "
-        "Интро — на **①** (если включено). **①** картинка, **②** voiceover → `final_video.mp4`."
+        f"Длина речи **≈{plan.duration / 60:.1f} мин**. Фон под голос — выбор выше. "
+        "Хвост после речи в ролик не добавляется. "
+        "Интро — на **①** (если включено). **①** картинка, **②** voiceover и фон → `final_video.mp4`."
     )
     from studio_ai import load_episode_config
     from tail_controls import render_picture_timing_controls

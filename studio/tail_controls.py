@@ -8,10 +8,10 @@ import streamlit as st
 
 from episode_timing import DEFAULT_DIM_MIN_BRIGHTNESS, describe_fps_schedule
 from ambient_tail import (
-    category_label,
     describe_tail,
-    list_ambient_categories,
+    list_ambient_tracks,
     probe_duration,
+    track_label,
 )
 from studio_ai import load_episode_config, save_episode_config
 
@@ -61,6 +61,9 @@ def sync_tail_session_from_disk(ep_key: str, epi_cfg: dict) -> None:
     st.session_state[f"ep_tail_preset_{ep_key}"] = preset_code(minutes)
     st.session_state[f"ep_tail_min_{ep_key}"] = minutes
     st.session_state[f"ep_tail_cat_{ep_key}"] = str(epi_cfg.get("ambient_category") or "mix")
+    picked, layers = _stored_ambient_pick(epi_cfg)
+    st.session_state[f"ep_amb_cats_{ep_key}"] = picked
+    st.session_state[f"ep_amb_layers_{ep_key}"] = layers
     st.session_state[f"ep_tail_vol_{ep_key}"] = int(
         round(float(epi_cfg.get("ambient_volume", 0.12) or 0.12) * 100)
     )
@@ -76,44 +79,109 @@ def sync_tail_session_from_disk(ep_key: str, epi_cfg: dict) -> None:
     st.session_state[token] = True
 
 
+def _stored_ambient_pick(epi_cfg: dict) -> tuple[list[str], int]:
+    files = list_ambient_tracks()
+    known = set(files)
+    raw_tracks = epi_cfg.get("ambient_tracks")
+    picked: list[str] = []
+    if isinstance(raw_tracks, list) and any(str(item).strip() for item in raw_tracks):
+        picked = [name.replace("\\", "/") for name in raw_tracks if str(name).replace("\\", "/") in known]
+    else:
+        raw = epi_cfg.get("ambient_categories")
+        folders = [str(name) for name in raw if str(name).strip()] if isinstance(raw, list) else []
+        stored = str(epi_cfg.get("ambient_category") or "mix")
+        if folders:
+            picked = [name for name in files if name.split("/", 1)[0] in folders]
+        elif stored == "none":
+            picked = []
+        elif stored == "mix":
+            picked = list(files)
+        else:
+            picked = [name for name in files if name == stored or name.startswith(stored + "/")]
+    try:
+        layers = int(epi_cfg.get("ambient_layers") or 1)
+    except (TypeError, ValueError):
+        layers = 1
+    layers = max(1, min(layers, len(picked) or 1))
+    return picked, layers
+
+
+def _ambient_from_session(ep_key: str, epi_cfg: dict) -> tuple[str, float, list[str], int]:
+    """Выбранные файлы, сколько звучат сразу, и громкость. Виджеты блока 4."""
+    stored_pct = int(round(float(epi_cfg.get("ambient_volume", 0.12) or 0.12) * 100))
+    percent = int(st.session_state.get(f"ep_tail_vol_{ep_key}", stored_pct))
+    volume = max(0.05, min(0.30, percent / 100.0))
+    known = set(list_ambient_tracks())
+    cats_key = f"ep_amb_cats_{ep_key}"
+    layers_key = f"ep_amb_layers_{ep_key}"
+    stored_pick, stored_layers = _stored_ambient_pick(epi_cfg)
+    if cats_key in st.session_state:
+        picked = [name.replace("\\", "/") for name in st.session_state.get(cats_key) or [] if str(name).replace("\\", "/") in known]
+        try:
+            layers = int(st.session_state.get(layers_key, stored_layers) or 1)
+        except (TypeError, ValueError):
+            layers = 1
+    else:
+        picked = stored_pick
+        layers = stored_layers
+    layers = max(1, min(layers, len(picked) or 1))
+    if not picked:
+        category = "none"
+    elif len(picked) == 1:
+        category = picked[0]
+    else:
+        category = "mix"
+    return category, volume, picked, layers
+
+
 def tail_fields_from_session(ep_key: str, epi_cfg: dict) -> dict:
+    category, volume, picked, layers = _ambient_from_session(ep_key, epi_cfg)
     enabled_key = f"ep_tail_on_{ep_key}"
+    picture = {
+        "ambient_category": category,
+        "ambient_categories": [],
+        "ambient_tracks": picked,
+        "ambient_layers": layers,
+        "ambient_volume": volume,
+        "dim_during_speech": bool(st.session_state.get(
+            f"ep_dim_speech_{ep_key}",
+            epi_cfg.get("dim_during_speech", True),
+        )),
+        "dim_min_brightness": max(
+            0.05,
+            min(
+                1.0,
+                int(st.session_state.get(
+                    f"ep_dim_floor_{ep_key}",
+                    round(float(epi_cfg.get("dim_min_brightness", DEFAULT_DIM_MIN_BRIGHTNESS) or DEFAULT_DIM_MIN_BRIGHTNESS) * 100),
+                )) / 100.0,
+            ),
+        ),
+        "dim_start_minutes": float(st.session_state.get(
+            f"ep_dim_start_{ep_key}",
+            epi_cfg.get("dim_start_minutes", 37.5) or 37.5,
+        )),
+        "dim_fade_sec": float(st.session_state.get(
+            f"ep_dim_fade_{ep_key}",
+            epi_cfg.get("dim_fade_sec", 90) or 90,
+        )),
+        **_fps_fields(ep_key, epi_cfg),
+    }
     if enabled_key not in st.session_state:
         return {
             "ambient_tail_enabled": bool(epi_cfg.get("ambient_tail_enabled", False)),
             "target_total_minutes": float(epi_cfg.get("target_total_minutes", 600) or 0),
-            "ambient_category": str(epi_cfg.get("ambient_category") or "mix"),
-        "ambient_volume": float(epi_cfg.get("ambient_volume", 0.12) or 0.12),
-        "dim_during_speech": bool(epi_cfg.get("dim_during_speech", True)),
-        "dim_min_brightness": float(
-            epi_cfg.get("dim_min_brightness", DEFAULT_DIM_MIN_BRIGHTNESS) or DEFAULT_DIM_MIN_BRIGHTNESS
-        ),
-        "dim_start_minutes": float(epi_cfg.get("dim_start_minutes", 37.5) or 37.5),
-        "dim_fade_sec": float(epi_cfg.get("dim_fade_sec", 90) or 90),
-        **_fps_fields(ep_key, epi_cfg),
-    }
+            **picture,
+        }
     choice = str(st.session_state.get(f"ep_tail_preset_{ep_key}", "600"))
     minutes = float(st.session_state.get(f"ep_tail_min_{ep_key}", 600) or 0)
     if choice == "none":
         minutes = 0.0
     enabled = bool(st.session_state[enabled_key]) and choice != "none" and minutes > 0
-    percent = int(st.session_state.get(f"ep_tail_vol_{ep_key}", 12))
     return {
         "ambient_tail_enabled": enabled,
         "target_total_minutes": minutes,
-        "ambient_category": str(st.session_state.get(f"ep_tail_cat_{ep_key}", "mix")),
-        "ambient_volume": max(0.05, min(0.30, percent / 100.0)),
-        "dim_during_speech": bool(st.session_state.get(f"ep_dim_speech_{ep_key}", True)),
-        "dim_min_brightness": max(
-            0.05,
-            min(
-                1.0,
-                int(st.session_state.get(f"ep_dim_floor_{ep_key}", round(DEFAULT_DIM_MIN_BRIGHTNESS * 100))) / 100.0,
-            ),
-        ),
-        "dim_start_minutes": float(st.session_state.get(f"ep_dim_start_{ep_key}", 37.5) or 37.5),
-        "dim_fade_sec": float(st.session_state.get(f"ep_dim_fade_{ep_key}", 90) or 90),
-        **_fps_fields(ep_key, epi_cfg),
+        **picture,
     }
 
 
@@ -136,6 +204,58 @@ def _voice_seconds(episode_dir: Path, ep_key: str) -> float | None:
         st.session_state[token_key] = token
     duration = float(st.session_state.get(cache_key) or 0)
     return duration if duration > 0 else None
+
+
+def render_video_ambient_choice(ep_key: str, epi_cfg: dict) -> None:
+    """Несколько фонов под голос. Число «одновременно» — сколько звучат вместе, остальные сменяют их."""
+    st.markdown("**Фон под голос**")
+    files = list_ambient_tracks()
+    picked, layers = _stored_ambient_pick(epi_cfg)
+    cats_key = f"ep_amb_cats_{ep_key}"
+    layers_key = f"ep_amb_layers_{ep_key}"
+    vol_key = f"ep_tail_vol_{ep_key}"
+    stored_now = list(st.session_state.get(cats_key) or [])
+    if cats_key not in st.session_state or any(str(item).replace("\\", "/") not in files for item in stored_now):
+        st.session_state[cats_key] = picked
+    if vol_key not in st.session_state:
+        st.session_state[vol_key] = int(round(float(epi_cfg.get("ambient_volume", 0.12) or 0.12) * 100))
+    current = [name for name in st.session_state.get(cats_key) or [] if name in files]
+    limit = max(1, len(current))
+    if layers_key not in st.session_state:
+        st.session_state[layers_key] = min(layers, limit)
+    else:
+        st.session_state[layers_key] = max(1, min(int(st.session_state[layers_key] or 1), limit))
+    st.multiselect(
+        "Звуки в видео",
+        files,
+        format_func=track_label,
+        key=cats_key,
+        help="Каждый файл из библиотеки и вложенных папок. Можно несколько. Пустой список — только озвучка.",
+        placeholder="Без фона",
+    )
+    current = [name for name in st.session_state.get(cats_key) or [] if name in files]
+    limit = max(1, len(current))
+    st.session_state[layers_key] = max(1, min(int(st.session_state.get(layers_key) or 1), limit))
+    count_col, vol_col = st.columns(2)
+    with count_col:
+        st.number_input(
+            "Одновременно",
+            min_value=1,
+            max_value=limit,
+            step=1,
+            key=layers_key,
+            disabled=len(current) <= 1,
+            help="Сколько разных звуков играть вместе. Остальные подключаются следующими случайными наборами.",
+        )
+    with vol_col:
+        st.slider(
+            "Громкость, %",
+            min_value=5,
+            max_value=30,
+            step=1,
+            key=vol_key,
+            help="Общая громкость фона под речь. Несколько звуков делят её между собой.",
+        )
 
 
 def render_picture_timing_controls(episode_dir: Path, ep_key: str, epi_cfg: dict) -> None:
@@ -244,7 +364,7 @@ def render_ambient_tail_controls(episode_dir: Path, channel_slug: str, ep_key: s
         "Добавлять эмбиент-хвост после речи",
         value=bool(epi_cfg.get("ambient_tail_enabled", False)),
         key=f"ep_tail_on_{ep_key}",
-        help="Фон под речь. В final_video хвост после речи не добавляется — финал собирается в блоке 4.",
+        help="Длинный кусок после конца речи. В final_video он не попадает. Звук под голос выбирается в блоке 4.",
     )
     stored_minutes = float(epi_cfg.get("target_total_minutes", 600) or 0)
     preset_key = f"ep_tail_preset_{ep_key}"
@@ -274,34 +394,15 @@ def render_ambient_tail_controls(episode_dir: Path, channel_slug: str, ep_key: s
         disabled=not enabled or choice != "custom",
         help="Считается всё видео: речь плюс хвост. По умолчанию 600 минут.",
     )
-    categories = list_ambient_categories()
-    options = ["mix", *categories]
-    stored_cat = str(epi_cfg.get("ambient_category") or "mix")
-    if stored_cat not in options:
-        options = [stored_cat, *options]
-    cat_col, vol_col = st.columns([2, 1])
-    cat_key = f"ep_tail_cat_{ep_key}"
-    if cat_key not in st.session_state:
-        st.session_state[cat_key] = stored_cat if stored_cat in options else "mix"
-    with cat_col:
-        st.selectbox(
-            "Категория фонового звука",
-            options,
-            format_func=category_label,
-            key=cat_key,
-            disabled=not enabled,
-        )
-    with vol_col:
-        st.slider(
-            "Громкость фона, %",
-            min_value=5,
-            max_value=30,
-            value=int(round(float(epi_cfg.get("ambient_volume", 0.12)) * 100)),
-            step=1,
-            key=f"ep_tail_vol_{ep_key}",
-            disabled=not enabled,
-            help="Тихий фон под речь.",
-        )
+    _category, volume, picked, layers = _ambient_from_session(ep_key, epi_cfg)
+    if picked:
+        names = ", ".join(track_label(name) for name in picked)
+        sound = f"{names}; одновременно {layers}"
+    else:
+        sound = "без фона"
+    st.caption(
+        f"Фон под голос в видео: {sound}, {int(round(volume * 100))}%. Выбор в блоке 4."
+    )
     fields = tail_fields_from_session(ep_key, epi_cfg)
     estimate = (
         float(epi_cfg["target_min_minutes"]) + float(epi_cfg["target_max_minutes"])

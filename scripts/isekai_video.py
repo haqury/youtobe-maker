@@ -23,6 +23,7 @@ if str(_SCRIPTS) not in sys.path:
 from ambient_tail import (
     AmbientTailSettings,
     brightness_at,
+    category_label,
     collect_tracks,
     dim_start_for,
     episode_seed,
@@ -30,6 +31,7 @@ from ambient_tail import (
     render_unique_ambient,
     safe_category,
     tail_seconds,
+    video_ambient_bed,
 )
 from job_progress import emit_progress
 from long_build_stages import (
@@ -359,6 +361,34 @@ def image_at_from_schedule(images: list[Path], switches: list[tuple[float, str]]
     return image_at
 
 
+def _story_ambient(
+    episode_dir: Path,
+    cache: Path,
+    duration: float,
+    salt: str,
+) -> tuple[Path | None, float]:
+    """Фон под речь: выбранная категория, иначе один запасной файл."""
+    bed, volume, category = video_ambient_bed(
+        episode_dir,
+        duration,
+        cache / "story_ambient.m4a",
+        salt=salt,
+    )
+    label = category_label(category)
+    if bed is not None:
+        print(f"Сюжет: voiceover + {label}, громкость {volume:.0%}.")
+        return bed, volume
+    if category == "none":
+        print("Сюжет: без фонового звука.")
+        return None, volume
+    fallback = _ambient_for(episode_dir)
+    if fallback is None:
+        print(f"Сюжет: только voiceover (нет записей в «{label}»).")
+        return None, volume
+    print(f"Сюжет: «{label}» пуста, запасной файл {fallback.name}, громкость {volume:.0%}.")
+    return fallback, volume
+
+
 def _ambient_for(episode_dir: Path) -> Path | None:
     fallback: Path | None = None
     if AMBIENT_DIR.is_dir():
@@ -664,20 +694,22 @@ def mux(
     duration: float,
     output: Path,
     lead_sec: float = 0.0,
+    volume: float | None = None,
 ) -> None:
     args = ["-i", str(video), "-i", str(voice)]
     lead_ms = int(round(max(0.0, lead_sec) * 1000))
+    vol = AMBIENT_VOLUME if volume is None else max(0.05, min(0.30, float(volume)))
     if ambient is not None:
         args += ["-stream_loop", "-1", "-i", str(ambient)]
         if lead_ms > 0:
             graph = (
                 f"[1:a]aformat=channel_layouts=stereo,adelay={lead_ms}|{lead_ms}[voice];"
-                f"[2:a]volume={AMBIENT_VOLUME},afade=t=in:st=0:d=1.5[amb];"
+                f"[2:a]volume={vol:.4f},afade=t=in:st=0:d=1.5[amb];"
                 "[voice][amb]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]"
             )
         else:
             graph = (
-                f"[2:a]volume={AMBIENT_VOLUME}[amb];"
+                f"[2:a]volume={vol:.4f}[amb];"
                 "[1:a][amb]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]"
             )
         args += ["-filter_complex", graph, "-map", "0:v", "-map", "[a]"]
@@ -1003,8 +1035,13 @@ def build_story_mux_stage(plan: LongBuildPlan, story_slice: StorySlice | None = 
         )
         output = cache / STORY_MUX_PARTIAL
         vid_dur = probe_duration(video_path)
-        ambient = _ambient_for(episode_dir)
-        mux(video_path, voice_clip, ambient, vid_dur, output, lead_sec=0.0)
+        ambient, volume = _story_ambient(
+            episode_dir,
+            cache,
+            vid_dur,
+            f"video-{story_slice.start_sec:.0f}",
+        )
+        mux(video_path, voice_clip, ambient, vid_dur, output, lead_sec=0.0, volume=volume)
         print(f"Готово: этап story_mux (по актам) — {output.name}", flush=True)
         return output
     video_path = video_for_mux(episode_dir)
@@ -1013,12 +1050,8 @@ def build_story_mux_stage(plan: LongBuildPlan, story_slice: StorySlice | None = 
     lead, _, _ = _read_mux_meta(cache)
     output = cache / STORY_WITH_AUDIO
     vid_dur = probe_duration(video_path)
-    ambient = _ambient_for(episode_dir)
-    if ambient is None:
-        print("Сюжет: только voiceover (фон не найден).")
-    else:
-        print(f"Сюжет: voiceover + {ambient.name}.")
-    mux(video_path, plan.voice, ambient, vid_dur, output, lead_sec=lead)
+    ambient, volume = _story_ambient(episode_dir, cache, vid_dur, "video")
+    mux(video_path, plan.voice, ambient, vid_dur, output, lead_sec=lead, volume=volume)
     mark_story_mux_stage(episode_dir)
     final = episode_dir / OUTPUT_NAME
     shutil.copy2(output, final)

@@ -94,7 +94,9 @@ def apply_timing_defaults(cfg: dict[str, Any]) -> dict[str, Any]:
         DEFAULT_TARGET_TOTAL_MINUTES,
     )
     category = str(cfg.get("ambient_category") or DEFAULT_AMBIENT_CATEGORY).strip()
-    if any(token in category for token in ("/", "\\", "..")) or not category:
+    if category.lower() in {"none", "off"}:
+        category = "none"
+    elif any(token in category for token in ("/", "\\", "..")) or not category:
         category = DEFAULT_AMBIENT_CATEGORY
     cfg["ambient_category"] = category
     cfg["ambient_volume"] = _clamp_float(
@@ -141,7 +143,52 @@ def apply_timing_defaults(cfg: dict[str, Any]) -> dict[str, Any]:
         DIM_FADE_SEC_MAX,
         DEFAULT_DIM_FADE_SEC,
     )
+    cfg["ambient_categories"] = _ambient_category_list(cfg.get("ambient_categories"))
+    cfg["ambient_tracks"] = _ambient_track_list(cfg.get("ambient_tracks"))
+    selected = len(cfg["ambient_tracks"]) or len(cfg["ambient_categories"])
+    cfg["ambient_layers"] = _ambient_layer_count(cfg.get("ambient_layers"), selected)
     return cfg
+
+
+def _ambient_track_list(raw: Any) -> list[str]:
+    if not isinstance(raw, list):
+        return []
+    names: list[str] = []
+    suffixes = (".mp3", ".wav", ".m4a", ".aac", ".ogg", ".flac", ".opus")
+    for item in raw:
+        parts = [part for part in str(item or "").replace("\\", "/").split("/") if part and part != "."]
+        if not parts or any(part == ".." for part in parts):
+            continue
+        rel = "/".join(parts)
+        if not rel.lower().endswith(suffixes):
+            continue
+        if rel not in names:
+            names.append(rel)
+    return names
+
+
+def _ambient_category_list(raw: Any) -> list[str]:
+    if not isinstance(raw, list):
+        return []
+    names: list[str] = []
+    for item in raw:
+        name = str(item or "").strip()
+        if not name or name.lower() in {"none", "off", "mix", "random"}:
+            continue
+        if any(token in name for token in ("/", "\\", "..")):
+            continue
+        if name not in names:
+            names.append(name)
+    return names
+
+
+def _ambient_layer_count(raw: Any, selected: int) -> int:
+    try:
+        count = int(raw)
+    except (TypeError, ValueError):
+        count = 1
+    cap = selected if selected > 0 else 4
+    return max(1, min(count, cap))
 
 
 def fps_at(t_sec: float, total_sec: float, start: int, end: int, interval_min: float) -> int:
@@ -213,4 +260,7 @@ def episode_timing_from_config(episode_dir: Path) -> dict[str, Any]:
         "dim_start_minutes": float(cfg["dim_start_minutes"]),
         "dim_start_sec": float(cfg["dim_start_sec"]),
         "dim_fade_sec": float(cfg["dim_fade_sec"]),
+        "ambient_categories": list(cfg.get("ambient_categories") or []),
+        "ambient_tracks": list(cfg.get("ambient_tracks") or []),
+        "ambient_layers": int(cfg.get("ambient_layers") or 1),
     }

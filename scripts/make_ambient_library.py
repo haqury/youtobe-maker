@@ -49,6 +49,9 @@ PRESETS: tuple[Preset, ...] = (
     Preset("night_wind", "leaves_in_wind.mp3", "leaves", 3302),
     Preset("water", "small_brook.mp3", "brook", 4401),
     Preset("water", "soft_shore.mp3", "shore", 4402),
+    Preset("space", "hull_hum.mp3", "space_hull", 6601),
+    Preset("space", "deep_drift.mp3", "space_drift", 6602),
+    Preset("space", "distant_stars.mp3", "space_stars", 6603),
     Preset("", "soft_room_air.mp3", "room", 5501),
 )
 
@@ -236,6 +239,9 @@ class Bed:
         self.babble = Sos("lowpass", 7.0)
         self.shore = Sos("lowpass", 480.0)
         self.foam = Sos("bandpass", (2000.0, 7000.0))
+        self.hull = Sos("lowpass", 140.0)
+        self.drift = Sos("lowpass", 220.0)
+        self.stars = Sos("bandpass", (900.0, 3200.0))
         self.body = Sos("highpass", 45.0, order=1)
         self.env = self._envelope()
 
@@ -256,6 +262,14 @@ class Bed:
         if self.kind == "shore":
             return swell_curve(
                 self.duration, rng, floor=0.04, length=(5.0, 9.5), gap=(2.5, 6.5), power=1.15
+            )
+        if self.kind == "space_hull":
+            return swell_curve(
+                self.duration, rng, floor=0.62, length=(28.0, 70.0), gap=(4.0, 14.0), power=1.4
+            )
+        if self.kind == "space_stars":
+            return swell_curve(
+                self.duration, rng, floor=0.08, length=(7.0, 18.0), gap=(12.0, 36.0), power=1.2
             )
         return np.ones(int(self.duration * CTRL_RATE) + 3, dtype=np.float64)
 
@@ -311,6 +325,24 @@ class Bed:
             wash = self.shore(white) * env
             foam = self.foam(rng.standard_normal(count)) * np.clip(env, 0.0, 1.0) ** 1.6
             wave = wash + 0.12 * foam
+        elif kind == "space_hull":
+            air = self.hull(white) * env
+            t = (start + np.arange(count, dtype=np.float64)) / SR
+            pulse = 0.55 + 0.45 * np.sin(2.0 * np.pi * 0.07 * t)
+            wave = air * pulse
+        elif kind == "space_drift":
+            t = (start + np.arange(count, dtype=np.float64)) / SR
+            tones = (
+                0.42 * np.sin(2.0 * np.pi * 55.0 * t)
+                + 0.26 * np.sin(2.0 * np.pi * 82.5 * t)
+                + 0.16 * np.sin(2.0 * np.pi * 110.0 * t)
+            )
+            bed = self.drift(white) * 0.35
+            wave = tones * 0.22 + bed
+        elif kind == "space_stars":
+            dust = self.stars(white) * env
+            air = self.hull(rng.standard_normal(count)) * 0.18
+            wave = dust + air
         else:
             wave = 0.85 * self.room_low(white) + 0.08 * self.air(rng.standard_normal(count))
             wave = wave + self.impulses(start, count)

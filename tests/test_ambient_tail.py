@@ -12,10 +12,13 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from ambient_tail import (  # noqa: E402
     AmbientTailSettings,
+    bed_categories,
     brightness_at,
+    choose_simultaneous,
     collect_tracks,
     describe_tail,
     dim_start_for,
+    plan_rotating_layers,
     plan_segments,
     probe_duration,
     render_segments,
@@ -142,6 +145,76 @@ def test_ffmpeg_crossfade_smoke() -> None:
         assert 8.2 <= got <= 9.8, got
 
 
+def test_layers_rotate_without_repeating_the_same_set() -> None:
+    assert bed_categories("none", []) == []
+    assert bed_categories("rain", []) == ["rain"]
+    assert bed_categories("mix", ["night_wind", "rain", "rain"]) == ["night_wind", "rain"]
+    names = ["fireplace", "night_wind", "rain", "water"]
+    rng = random.Random(3)
+    previous = None
+    for _ in range(12):
+        picked = choose_simultaneous(names, 2, rng, previous)
+        assert len(picked) == 2
+        assert len(set(picked)) == 2
+        assert previous is None or frozenset(picked) != previous
+        previous = frozenset(picked)
+    pools = {
+        "rain": [(Path("rain/a.mp3"), 40 * 60), (Path("rain/b.mp3"), 40 * 60)],
+        "night_wind": [(Path("wind/a.mp3"), 40 * 60)],
+        "fireplace": [(Path("fire/a.mp3"), 40 * 60)],
+    }
+    plans = plan_rotating_layers(pools, 90 * 60, 2, random.Random(11))
+    assert len(plans) == 2
+    assert len(plans[0]) == len(plans[1])
+    assert timeline_length(plans[0]) >= 90 * 60 - 1
+    previous = None
+    for left, right in zip(plans[0], plans[1]):
+        assert left.duration_sec == right.duration_sec
+        assert left.xfade_sec == right.xfade_sec
+        combo = frozenset({left.path.parts[0], right.path.parts[0]})
+        assert len(combo) == 2
+        assert previous is None or combo != previous
+        previous = combo
+    offset = sum(
+        1
+        for left, right in zip(plans[0], plans[1])
+        if abs(left.lead_sec - right.lead_sec) > 0.5 or abs(left.start_sec - right.start_sec) > 1
+    )
+    assert offset >= 1
+
+
+def test_sound_does_not_always_span_the_file() -> None:
+    tracks = [(Path("long.mp3"), 50 * 60)]
+    segments = plan_segments(tracks, 3 * 3600, random.Random(4))
+    interior = 0
+    for seg in segments:
+        audible = seg.duration_sec - seg.lead_sec - seg.tail_sec
+        assert audible >= 4
+        end = seg.start_sec + audible
+        if seg.start_sec >= 20 and end <= 50 * 60 - 20:
+            interior += 1
+    assert interior >= len(segments) * 0.6
+    assert any(seg.lead_sec > 1 for seg in segments)
+    assert any(seg.tail_sec > 1 for seg in segments)
+
+
+def test_track_list_is_recursive_and_rejects_escape() -> None:
+    from ambient_tail import list_ambient_tracks, resolve_ambient_tracks, track_label
+
+    with tempfile.TemporaryDirectory() as raw:
+        root = Path(raw)
+        (root / "space" / "deep").mkdir(parents=True)
+        (root / "space" / "hull.mp3").write_bytes(b"a")
+        (root / "space" / "deep" / "stars.mp3").write_bytes(b"b")
+        (root / "room.mp3").write_bytes(b"c")
+        (root / "note.txt").write_bytes(b"d")
+        listed = list_ambient_tracks(root)
+        assert listed == ["room.mp3", "space/deep/stars.mp3", "space/hull.mp3"]
+        assert track_label("space/hull.mp3").endswith("hull")
+        resolved = resolve_ambient_tracks(["space/deep/stars.mp3", "../secret.mp3", "room.mp3"], root)
+        assert resolved == [root / "space" / "deep" / "stars.mp3", root / "room.mp3"]
+
+
 if __name__ == "__main__":
     test_plan_is_seeded_and_covers_target()
     test_short_files_still_cover_target()
@@ -151,4 +224,7 @@ if __name__ == "__main__":
         test_describe_and_categories(Path(raw))
     test_ken_burns_variant_zero_matches_old_zoom()
     test_ffmpeg_crossfade_smoke()
+    test_layers_rotate_without_repeating_the_same_set()
+    test_sound_does_not_always_span_the_file()
+    test_track_list_is_recursive_and_rejects_escape()
     print("ambient tail tests ok")

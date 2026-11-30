@@ -10,7 +10,7 @@
 
 ### Description
 
-Evening at the Roman Baths. полы грел гипокауст, кожу очищали скребком стригилем. A quiet night for simple Spanish.
+Evening at the Roman Baths. Roman builders heated the floors with an underground hypocaust and cleaned the skin with olive oil and a bronze strigil. A quiet night for simple Spanish.
 
 ### Tags
 

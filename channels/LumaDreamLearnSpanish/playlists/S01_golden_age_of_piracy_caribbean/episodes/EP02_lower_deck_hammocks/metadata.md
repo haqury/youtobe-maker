@@ -10,7 +10,7 @@
 
 ### Description
 
-Hammocks on the Lower Deck. моряки переняли гамаки hamaca у индейцев таино от качки и сырости. A quiet night for simple Spanish.
+Hammocks on the Lower Deck. Sailors adopted the hamaca hammock from the Taíno people to stay above dampness and ocean roll. A quiet night for simple Spanish.
 
 ### Tags
 
