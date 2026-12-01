@@ -1,3 +1,12 @@
-# Visual prompts
-
-PROMPT: Cinematic scene, dark mood, no text
+PROMPT: First-person night view from sandstone pier steps flanked by two glowing bronze braziers looking across the dark moonlit Nile toward tall date palms and distant temple silhouettes, no people, 16:9, no text
+PROMPT: First-person night view of a cedar gangplank leading from a sandstone quay onto a moored Egyptian royal barge with carved lotus prow, painted cabin, and an alabaster oil lamp glowing beside the pier rail, no people, 16:9, no text
+PROMPT: First-person night view along the polished cedar deck of a royal Nile barge looking past a gold-inlaid mast collar and unfurled linen sail toward the gilded lotus prow under a crescent moon, no people, 16:9, no text
+PROMPT: First-person night view from midships deck looking beneath the glowing white linen sail past a tall clay water amphora in a wooden tripod stand and a mast oil lamp toward the starry Milky Way over the Nile, no people, 16:9, no text
+PROMPT: First-person night view from the shaded cedar rail overlooking a quiet Nile cove framed by dense green papyrus reeds, a sprawling sycamore fig tree, white water lilies, and tall palms under a crescent moon, no people, 16:9, no text
+PROMPT: First-person night view inside the covered stern canopy of a royal Nile barge with painted lotus pillars, woven reed mats, an alabaster oil bowl on a wooden stand, and an inlaid cedar chest overlooking the moonlit Nile and distant temples, no people, 16:9, no text
+PROMPT: First-person night view from the carved cedar stern rail beside the gilded falcon sternpost and twin painted rudder paddles gliding cleanly down the calm moonlit Nile lined with dark date palms, no people, 16:9, no text
+PROMPT: First-person night view inside the royal cedar cabin with painted midnight-blue star ceiling, woven rush mats, an alabaster oil lamp in a bronze dish, and a low wooden couch dressed in white linen, no people, 16:9, no text
+PROMPT: First-person night view from the low linen couch looking through a carved cedar geometric lattice window toward the silver crescent moon, one bright star, and dark palms along the Nile, no people, 16:9, no text
+PROMPT: First-person night view of a small glowing alabaster oil bowl in a bronze stand resting in the shaded cabin corner, warm amber light pooling softly across woven reed matting and cedar wall paneling, no people, 16:9, no text
+PROMPT: First-person night view looking upward from a linen pillow at dark cedar ceiling beams painted with pale gold stars and soft silver moonlight slipping through wooden latticework, no people, 16:9, no text
+PROMPT: First-person night view through the low cedar cabin window of the calm moonlit Nile stretching straight toward sleeping palm silhouettes under quiet desert stars, no people, 16:9, no text
