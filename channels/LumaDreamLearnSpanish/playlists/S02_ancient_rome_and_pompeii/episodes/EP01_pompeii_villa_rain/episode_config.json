@@ -14,11 +14,6 @@
   "fps_start": 24,
   "fps_end": 2,
   "fps_interval_min": 5.0,
-  "dim_during_speech": false,
-  "dim_min_brightness": 0.5,
-  "dim_start_minutes": 37.5,
-  "dim_fade_sec": 90.0,
-  "dim_start_sec": 2250.0,
   "shorts": {
     "atmosphere_text": "Imagine you're lying in bed, letting the whole day fade away.",
     "target_phrase": "La noche es tranquila.",
@@ -32,5 +27,26 @@
     "subtitle_y_ratio": 0.56,
     "ambient_volume": 0.1,
     "output": "short_promo.mp4"
-  }
+  },
+  "dim_during_speech": true,
+  "dim_min_brightness": 0.5,
+  "dim_start_minutes": 37.5,
+  "dim_start_sec": 2250.0,
+  "dim_fade_sec": 90.0,
+  "ambient_categories": [],
+  "ambient_tracks": [
+    "fireplace/hearth_crackle.mp3",
+    "fireplace/low_embers.mp3",
+    "night_wind/leaves_in_wind.mp3",
+    "night_wind/open_gusts.mp3",
+    "rain/rain_on_glass.mp3",
+    "soft_room_air.mp3",
+    "soft_room_tone.mp3",
+    "space/deep_drift.mp3",
+    "space/distant_stars.mp3",
+    "space/hull_hum.mp3",
+    "water/small_brook.mp3",
+    "water/soft_shore.mp3"
+  ],
+  "ambient_layers": 1
 }
