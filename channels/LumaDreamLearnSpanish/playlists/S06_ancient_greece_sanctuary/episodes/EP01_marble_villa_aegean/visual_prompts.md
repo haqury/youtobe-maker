@@ -1,3 +1,12 @@
-# Visual prompts
-
-PROMPT: Cinematic scene, dark mood, no text
+PROMPT: First-person night view of a pale rocky coastal path winding past dark cypresses and an old olive tree toward a dimly lit white marble villa above the moonlit Aegean Sea, no people, 16:9, no text
+PROMPT: First-person night view of a white marble villa entrance portico with three wide steps, terracotta amphorae of white jasmine, marble columns, and double cedar doors slightly open onto warm amber lamplight inside, no people, 16:9, no text
+PROMPT: First-person night view inside a tranquil marble peristyle courtyard with fluted Doric columns, hanging bronze oil lamps, wooden rafters, and a lush herb garden beneath the starry sky, no people, 16:9, no text
+PROMPT: First-person night view of a round white marble fountain basin reflecting night stars on a pale gravel courtyard path with two lidded terracotta jars beside warm arched colonnades, no people, 16:9, no text
+PROMPT: First-person night view inside a quiet mosaic hall paved in river pebbles and stone patterns, lit by bronze tripod oil lamps beside a cedar chest with scrolls and a red-figure vase in a wall niche, no people, 16:9, no text
+PROMPT: First-person night view across a mosaic floor looking through pale marble double archways with tied blue linen curtains out toward the starry Aegean Sea and distant moonlit islands, no people, 16:9, no text
+PROMPT: First-person night view along a serene marble sea loggia with tall fluted columns, carved stone balustrade, terracotta pots of sea lavender, and a silver crescent moon over calm Aegean water, no people, 16:9, no text
+PROMPT: First-person night view descending two broad marble steps into a sheltered stone garden terrace with a carved lion-head fountain spout, river pebble basin, olive leaves, and a glowing oil lamp in a wall niche, no people, 16:9, no text
+PROMPT: First-person night view of a sheltered sea-facing marble colonnade alcove with a woven cedar daybed dressed in crisp white linen and a folded cream wool blanket beside a low oil lamp overlooking the dark Aegean Sea, no people, 16:9, no text
+PROMPT: First-person bedside night view from white linen pillows past marble columns toward a crescent moon over the starry Aegean Sea with a tiny warm oil lamp glowing beside the headboard, no people, 16:9, no text
+PROMPT: First-person bedside night view from white linen pillows looking at a round marble table holding a terracotta oil lamp, clay cup of dark wine, dish of dark olives, stone balm jar, and wooden lyre leaning beside the fluted column overlooking the starry Aegean gulf, no people, 16:9, no text
+PROMPT: First-person deep-midnight view reclining on crisp white linen pillows beneath a folded cream wool blanket inside a hushed marble colonnade under dark cedar rafters, looking between fluted columns over the dark starlit Aegean gulf after the moon has set behind a dark peninsula, with a fading warm ember glow on the bedside lamp, no people, 16:9, no text

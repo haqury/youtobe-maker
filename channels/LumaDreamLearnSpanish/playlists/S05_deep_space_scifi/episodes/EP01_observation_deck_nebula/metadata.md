@@ -10,7 +10,7 @@
 
 ### Description
 
-Observation Deck beside a Quiet Nebula. Тишина корабля и далёкий мягкий гул корпуса. A quiet night for simple Spanish.
+Observation Deck beside a Quiet Nebula. Calm shipboard stillness and the soft distant hum of the hull. A quiet night for simple Spanish.
 
 ### Tags
 

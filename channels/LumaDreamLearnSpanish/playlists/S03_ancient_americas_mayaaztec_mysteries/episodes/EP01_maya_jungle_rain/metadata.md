@@ -16,7 +16,7 @@ You walk alone at night through warm rain in an ancient Maya jungle, along a wet
 
 Level A1 comprehensible input. Short phrases, slow speech, and long quiet pauses. Words you hear: lluvia, camino, árbol, noche, piedra, agua, bosque, fuego, calor, taza, barro, estrella, luz, puerta, casa, suelo, pared, dulce, cacao, tranquilo, suave.
 
-The spoken story, with pauses, runs about three hours. After that, the pictures and the rain continue, up to ten hours, for a long night listen.
+The spoken story, with pauses, runs about five and a half hours. After that, the pictures and the rain continue, up to ten hours, for a long night listen.
 
 There are no ads after minute 25.
 
@@ -44,7 +44,7 @@ First-person view of warm night rain in a Maya jungle along a wet stone stair le
 
 Ночь, тёплый дождь, тропический лес майя. Ты идёшь один по влажной каменной тропе, поднимаешься по древним ступеням через мост над тихой рекой и входишь в сухую каменную обсерваторию, где у низких углей ждёт тёплый какао и вырезанные на стене звёзды. Никаких гидов и диалогов — только шум дождя, спокойный голос и короткие испанские фразы для отдыха.
 
-Уровень A1, понятный ввод: короткие фразы и длинные паузы. Речь с паузами звучит около трёх часов, дальше картинка и дождь длятся до десяти.
+Уровень A1, понятный ввод: короткие фразы и длинные паузы. Речь с паузами звучит около пяти с половиной часов, дальше картинка и дождь длятся до десяти.
 
 После 25-й минуты рекламы нет.
 
