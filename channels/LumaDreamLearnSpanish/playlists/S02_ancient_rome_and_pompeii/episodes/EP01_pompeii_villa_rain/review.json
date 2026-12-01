@@ -18,7 +18,7 @@
     ],
     "overlay_opacity": 0.22,
     "overlay_random_mix": true,
-    "overlay_max_layers": 3,
+    "overlay_max_layers": 2,
     "overlay_variants": 12,
     "comfy_frames": [
       "01",

@@ -97,6 +97,11 @@ def build_launch_command(python: str | None = None) -> list[str]:
         cmd.extend(["--directml", "--force-fp32"])
     else:
         cmd.append("--cpu")
+    vram = os.getenv("COMFYUI_VRAM", "").strip().lower()
+    if vram in {"lowvram", "novram", "highvram", "gpu-only", "cpu"}:
+        flag = "--gpu-only" if vram == "gpu-only" else f"--{vram}"
+        if flag not in cmd:
+            cmd.append(flag)
     return cmd
 
 

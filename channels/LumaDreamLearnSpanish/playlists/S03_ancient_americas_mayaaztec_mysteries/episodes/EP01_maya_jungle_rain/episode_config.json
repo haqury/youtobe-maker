@@ -10,12 +10,34 @@
   "ambient_tail_enabled": false,
   "target_total_minutes": 600.0,
   "ambient_category": "mix",
-  "ambient_volume": 0.12,
+  "ambient_categories": [],
+  "ambient_tracks": [
+    "fireplace/hearth_crackle.mp3",
+    "rain/distant_night_rain.mp3",
+    "soft_room_air.mp3",
+    "soft_room_tone.mp3"
+  ],
+  "ambient_layers": 2,
+  "ambient_volume": 0.25,
   "dim_during_speech": true,
   "dim_min_brightness": 0.5,
   "dim_start_minutes": 37.5,
   "dim_fade_sec": 90.0,
   "fps_start": 24,
   "fps_end": 2,
-  "fps_interval_min": 30.0
+  "fps_interval_min": 30.0,
+  "shorts": {
+    "atmosphere_text": "Imagine you're lying in bed, letting the whole day fade away.",
+    "target_phrase": "La noche es tranquila.",
+    "native_translation": "The night is peaceful.",
+    "use_playlist_outro": true,
+    "outro_voice_text": "",
+    "slide_sec": 2.5,
+    "crossfade_sec": 0.6,
+    "font_size": 52,
+    "target_font_size": 72,
+    "subtitle_y_ratio": 0.56,
+    "ambient_volume": 0.1,
+    "output": "short_promo.mp4"
+  }
 }
