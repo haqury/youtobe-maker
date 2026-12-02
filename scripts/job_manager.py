@@ -86,55 +86,155 @@ def _finalize_job(job_id: str, process: subprocess.Popen[Any]) -> None:
         except OSError:
             pass
         process.wait(timeout=10)
+    episode = ""
     with _lock:
         jobs = _load_history()
         job = _find_job(jobs, job_id)
         if not job:
             return
+        episode = str(job.get("episode") or "")
         if job.get("status") == "stopped":
-            return
-        code = process.returncode
-        log_path = ROOT / str(job.get("log_file", ""))
-        success_log = _log_indicates_success(log_path)
-        status = "done" if code == 0 or (code in (None, -1, 1, 15) and success_log) else "error"
-        job["status"] = status
-        job["finished_at"] = _now_iso()
-        if status == "done":
-            job["progress"] = 1.0
-            job["step_text"] = "Завершено"
+            pass
         else:
-            log_path = ROOT / str(job.get("log_file", ""))
-            brief = f"Ошибка, код {code}"
-            if log_path.is_file():
-                try:
-                    lines = [
-                        ln.strip()
-                        for ln in log_path.read_text(encoding="utf-8", errors="replace").splitlines()
-                        if ln.strip()
-                    ]
-                    for line in reversed(lines):
-                        if line.startswith("[ERROR]") or "Error" in line or "Traceback" in line:
-                            brief = line[:220]
-                            break
-                    else:
-                        if lines:
-                            brief = lines[-1][:220]
-                except OSError:
-                    pass
-            job["step_text"] = brief
+            _finish_record(job, process)
         _save_history(jobs)
+    if episode:
+        _pump_queue(episode)
+
+
+def _log_path(job: dict[str, Any]) -> Path:
+    raw = str(job.get("log_file") or "")
+    path = Path(raw)
+    if path.is_absolute():
+        return path
+    return ROOT / path
+
+
+def _finish_record(job: dict[str, Any], process: subprocess.Popen[Any]) -> None:
+    code = process.returncode
+    log_path = _log_path(job)
+    success_log = _log_indicates_success(log_path)
+    status = "done" if code == 0 or (code in (None, -1, 1, 15) and success_log) else "error"
+    job["status"] = status
+    job["finished_at"] = _now_iso()
+    if status == "done":
+        job["progress"] = 1.0
+        job["step_text"] = "Завершено"
+        return
+    brief = f"Ошибка, код {code}"
+    if log_path.is_file():
+        try:
+            lines = [
+                ln.strip()
+                for ln in log_path.read_text(encoding="utf-8", errors="replace").splitlines()
+                if ln.strip()
+            ]
+            for line in reversed(lines):
+                if line.startswith("[ERROR]") or "Error" in line or "Traceback" in line:
+                    brief = line[:220]
+                    break
+            else:
+                if lines:
+                    brief = lines[-1][:220]
+        except OSError:
+            pass
+    job["step_text"] = brief
 
 
 def _log_indicates_success(log_path: Path) -> bool:
+    """Процесс закончил работу.
+
+    «Готово: этап video» — середина длинной сборки: следом идёт наложение звука.
+    Такая строка не должна останавливать процесс.
+    """
     if not log_path.is_file():
         return False
     try:
-        tail = log_path.read_text(encoding="utf-8", errors="replace")[-5000:]
+        tail = log_path.read_text(encoding="utf-8", errors="replace")[-8000:]
     except OSError:
         return False
-    if "Готово: этап" in tail:
-        return True
-    return "Готово:" in tail and ("video ready" in tail or "final_video.mp4" in tail)
+    for line in tail.splitlines():
+        text = line.strip()
+        if text == "Готово." or text == "Полный конвейер завершён.":
+            return True
+        if text.startswith("Готово:") and not text.startswith("Готово: этап"):
+            return True
+    return False
+
+
+def _same_episode(job: dict[str, Any], episode: str) -> bool:
+    return str(job.get("episode") or "") == episode
+
+
+def _spawn(job_id: str, command: list[str]) -> None:
+    log_file = LOGS_DIR / f"job_{job_id}.log"
+    LOGS_DIR.mkdir(parents=True, exist_ok=True)
+    log_handle = log_file.open("w", encoding="utf-8", errors="replace")
+    creationflags = subprocess.CREATE_NEW_PROCESS_GROUP if sys.platform == "win32" else 0
+    try:
+        process = subprocess.Popen(
+            command,
+            cwd=str(ROOT),
+            stdout=log_handle,
+            stderr=subprocess.STDOUT,
+            env=subprocess_env(),
+            creationflags=creationflags,
+        )
+    except OSError as exc:
+        log_handle.write(f"\n[ERROR] {exc}\n")
+        log_handle.close()
+        episode = ""
+        with _lock:
+            jobs = _load_history()
+            job = _find_job(jobs, job_id)
+            if job:
+                episode = str(job.get("episode") or "")
+                job["status"] = "error"
+                job["finished_at"] = _now_iso()
+                job["step_text"] = str(exc)[:220]
+                _save_history(jobs)
+        if episode:
+            _pump_queue(episode)
+        return
+    log_handle.close()
+    _update_job(job_id, pid=process.pid)
+    thread = threading.Thread(target=_tail_log_loop, args=(job_id, log_file, process), daemon=True)
+    thread.start()
+
+
+def _pump_queue(episode: str) -> None:
+    """Следующая задача этого эпизода, если сейчас никто не выполняется."""
+    if not episode:
+        return
+    launch: tuple[str, list[str]] | None = None
+    again = False
+    with _lock:
+        jobs = _load_history()
+        if any(job.get("status") == "running" and _same_episode(job, episode) for job in jobs):
+            return
+        queued = [job for job in jobs if job.get("status") == "queued" and _same_episode(job, episode)]
+        if not queued:
+            return
+        queued.sort(key=lambda job: str(job.get("started_at") or ""))
+        job = queued[0]
+        command = job.get("command")
+        if not isinstance(command, list) or not command:
+            job["status"] = "error"
+            job["finished_at"] = _now_iso()
+            job["step_text"] = "Нет команды для запуска из очереди"
+            _save_history(jobs)
+            again = True
+        else:
+            job["status"] = "running"
+            job["progress"] = 0.0
+            job["step_text"] = "Запуск…"
+            _save_history(jobs)
+            launch = (str(job["id"]), [str(part) for part in command])
+    if again:
+        _pump_queue(episode)
+        return
+    if launch:
+        _spawn(launch[0], launch[1])
 
 
 def _tail_log_loop(job_id: str, log_path: Path, process: subprocess.Popen[Any]) -> None:
@@ -198,49 +298,46 @@ def start_job(
     script_name: str | None = None,
     script_args: list[str] | None = None,
 ) -> str:
-    """Запускает процесс в фоне, пишет stdout/stderr в logs/job_<id>.log."""
+    """Запускает процесс или ставит его в очередь эпизода, если тот уже занят."""
     episode_path = str(Path(episode_path).resolve())
     job_id = uuid.uuid4().hex[:12]
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
     log_file = LOGS_DIR / f"job_{job_id}.log"
-
-    job: dict[str, Any] = {
-        "id": job_id,
-        "type": job_type,
-        "episode": episode_path,
-        "status": "running",
-        "progress": 0.0,
-        "step_text": "Запуск…",
-        "started_at": _now_iso(),
-        "finished_at": None,
-        "log_file": str(log_file.relative_to(ROOT)).replace("\\", "/"),
-        "pid": None,
-    }
-    if script_name:
-        job["script_name"] = script_name
-    if script_args is not None:
-        job["script_args"] = [str(a) for a in script_args]
+    try:
+        log_rel = str(log_file.relative_to(ROOT)).replace("\\", "/")
+    except ValueError:
+        log_rel = str(log_file)
 
     with _lock:
         jobs = _load_history()
+        ahead = sum(
+            1
+            for row in jobs
+            if _same_episode(row, episode_path) and row.get("status") in {"running", "queued"}
+        )
+        busy = ahead > 0
+        job: dict[str, Any] = {
+            "id": job_id,
+            "type": job_type,
+            "episode": episode_path,
+            "status": "queued" if busy else "running",
+            "progress": 0.0,
+            "step_text": f"В очереди · {ahead + 1}" if busy else "Запуск…",
+            "started_at": _now_iso(),
+            "finished_at": None,
+            "log_file": log_rel,
+            "pid": None,
+            "command": [str(part) for part in command],
+        }
+        if script_name:
+            job["script_name"] = script_name
+        if script_args is not None:
+            job["script_args"] = [str(item) for item in script_args]
         jobs.append(job)
         _save_history(jobs)
 
-    log_handle = log_file.open("w", encoding="utf-8", errors="replace")
-    creationflags = subprocess.CREATE_NEW_PROCESS_GROUP if sys.platform == "win32" else 0
-    process = subprocess.Popen(
-        command,
-        cwd=str(ROOT),
-        stdout=log_handle,
-        stderr=subprocess.STDOUT,
-        env=subprocess_env(),
-        creationflags=creationflags,
-    )
-    log_handle.close()
-    _update_job(job_id, pid=process.pid)
-
-    thread = threading.Thread(target=_tail_log_loop, args=(job_id, log_file, process), daemon=True)
-    thread.start()
+    if not busy:
+        _spawn(job_id, [str(part) for part in command])
     return job_id
 
 
@@ -255,7 +352,7 @@ def get_job_details(job_id: str) -> dict[str, Any] | None:
     job = _get_job(job_id)
     if not job:
         return None
-    log_path = ROOT / str(job.get("log_file", ""))
+    log_path = _log_path(job)
     log_tail = ""
     if log_path.is_file():
         text = log_path.read_text(encoding="utf-8", errors="replace")
@@ -265,11 +362,27 @@ def get_job_details(job_id: str) -> dict[str, Any] | None:
 
 def stop_job(job_id: str) -> bool:
     job = _get_job(job_id)
-    if not job or job.get("status") != "running":
+    if not job or job.get("status") not in {"running", "queued"}:
         return False
+    episode = str(job.get("episode") or "")
+    if job.get("status") == "queued":
+        _update_job(
+            job_id,
+            status="stopped",
+            finished_at=_now_iso(),
+            step_text="Убрано из очереди",
+        )
+        return True
     pid = job.get("pid")
     if not pid:
-        return False
+        _update_job(
+            job_id,
+            status="stopped",
+            finished_at=_now_iso(),
+            step_text="Остановлено пользователем",
+        )
+        _pump_queue(episode)
+        return True
     try:
         if sys.platform == "win32":
             subprocess.run(
@@ -285,6 +398,7 @@ def stop_job(job_id: str) -> bool:
     except OSError:
         pass
     _update_job(job_id, status="stopped", finished_at=_now_iso(), step_text="Остановлено пользователем")
+    _pump_queue(episode)
     return True
 
 
@@ -329,8 +443,6 @@ def restart_job(job_id: str) -> tuple[str | None, str | None]:
             return None, "Нет данных для перезапуска (старая запись до обновления)."
         return None, "Эту задачу нельзя перезапустить."
     episode = str(job.get("episode") or "")
-    if episode and episode_has_running_job(episode):
-        return None, "Уже выполняется фоновая задача для этого эпизода."
     script_name = str(job["script_name"])
     raw_args = job.get("script_args")
     args = [str(a) for a in raw_args] if isinstance(raw_args, list) else []

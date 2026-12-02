@@ -30,6 +30,7 @@ from ambient_tail import (
     mix_voice_with_tail,
     render_unique_ambient,
     safe_category,
+    probe_duration,
     tail_seconds,
     video_ambient_bed,
 )
@@ -58,7 +59,6 @@ XFADE_SEC = 0.5
 IMAGE_FADE_SEC = 1.5
 BATCH_SIZE = 6
 AMBIENT_VOLUME = 0.08
-DURATION_RE = re.compile(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)")
 
 
 @dataclass(frozen=True)
@@ -222,23 +222,6 @@ def _run(args: list[str]) -> subprocess.CompletedProcess:
 def _require(proc: subprocess.CompletedProcess, what: str) -> None:
     if proc.returncode != 0:
         raise RuntimeError(f"ffmpeg ({what}): {(proc.stderr or '')[-600:]}")
-
-
-def probe_duration(path: Path) -> float:
-    """Длительность из stderr `ffmpeg -i` (ffprobe в imageio_ffmpeg нет)."""
-    proc = subprocess.run(
-        [_ffmpeg(), "-hide_banner", "-i", str(path)],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-        check=False,
-    )
-    match = DURATION_RE.search(proc.stderr or "")
-    if not match:
-        return 0.0
-    hours, minutes, seconds = match.groups()
-    return int(hours) * 3600 + int(minutes) * 60 + float(seconds)
 
 
 def list_still_images(folder: Path) -> list[Path]:
@@ -737,10 +720,13 @@ def mux(
         args += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p"]
     else:
         args += ["-c:v", "copy"]
-    args += [
-        "-c:a", "aac", "-b:a", "192k", "-t", f"{duration:.3f}",
-        "-threads", "2", "-movflags", "+faststart", str(output),
-    ]
+    args += ["-c:a", "aac", "-b:a", "192k", "-t", f"{duration:.3f}", "-threads", "2"]
+    # faststart переписывает весь файл ради moov в начале. На часовом ролике это
+    # вторая копия на диске и частая причина падения сразу после сборки картинки.
+    if duration < 600:
+        args += ["-movflags", "+faststart"]
+    print(f"Наложение звука: {video.name} + {voice.name}", flush=True)
+    args.append(str(output))
     _require(_run(args), "mux")
 
 

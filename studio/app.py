@@ -7,7 +7,8 @@ import shutil
 import statistics
 import subprocess
 import sys
-from datetime import datetime
+import time
+from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,7 +34,6 @@ from episode_review import (
     update_video_segment_note,
 )
 from job_manager import (
-    episode_has_running_job,
     get_job_details,
     get_jobs,
     job_can_restart,
@@ -47,19 +47,16 @@ from niche_advisor import (
     suggest_niches_ai,
     suggest_niches_catalog,
 )
-import importlib
-
 import channel_settings
 import intro_brand
 import playlist_manager
 import studio_ai
 import tail_controls
+from hot_reload import reload_if_changed
 
-importlib.reload(channel_settings)
-importlib.reload(intro_brand)
-importlib.reload(playlist_manager)
-importlib.reload(studio_ai)
-importlib.reload(tail_controls)
+for _mod in (channel_settings, intro_brand, playlist_manager, studio_ai, tail_controls):
+    reload_if_changed(_mod)
+
 from intro_brand import INTRO_STYLE_CHOICES
 from channel_settings import (
     apply_intro_to_series,
@@ -157,6 +154,13 @@ except ImportError:
         return {}
 
 from components.video_marker import video_marker
+import frame_gallery
+import media_preview
+
+reload_if_changed(frame_gallery)
+reload_if_changed(media_preview)
+from frame_gallery import render_frame_gallery
+from media_preview import render_local_media
 
 import pandas as pd
 import streamlit as st
@@ -226,6 +230,7 @@ JOB_TYPE_LABELS = {
     "full_pipeline": "Полный цикл",
 }
 JOB_STATUS_LABELS = {
+    "queued": "🕒 В очереди",
     "running": "⏳ В процессе",
     "done": "✅ Готово",
     "error": "❌ Ошибка",
@@ -238,16 +243,17 @@ def episode_job_path(episode_dir: Path) -> str:
 
 
 def launch_background_job(job_type: str, episode_dir: Path, script_name: str, *args: str) -> None:
-    ep = episode_job_path(episode_dir)
-    active = [row for row in get_jobs(200) if row.get("status") == "running" and row.get("episode") == ep]
-    if active:
-        st.warning("Уже выполняется фоновая задача для этого эпизода.")
-        st.toast("Задача уже выполняется для этого эпизода", icon="⚠️")
-        return
     job_id = start_script_job(job_type, episode_dir, script_name, str(episode_dir), *args)
+    row = next((item for item in get_jobs(30) if item.get("id") == job_id), None)
+    queued = bool(row and row.get("status") == "queued")
     st.session_state["studio_active_job"] = job_id
-    st.success(f"Задача `{job_id}` запущена. Смотрите 📡 вверху справа.")
-    st.toast(f"Запущено: {job_id}", icon="▶️")
+    if queued:
+        place = str((row or {}).get("step_text") or "В очереди")
+        st.success(f"Задача `{job_id}` поставлена в очередь ({place}).")
+        st.toast(f"В очереди: {job_id}", icon="🕒")
+    else:
+        st.success(f"Задача `{job_id}` запущена. Смотрите полоску фона вверху.")
+        st.toast(f"Запущено: {job_id}", icon="▶️")
     st.rerun()
 
 
@@ -286,7 +292,7 @@ def format_job_interval(job: dict) -> str:
     return f"{started} → {finished}"
 
 
-def render_jobs_monitor(episode_dir: Path, ep_key: str, *, auto_refresh: bool = True) -> None:
+def render_jobs_monitor(episode_dir: Path, ep_key: str) -> None:
     st.subheader("📋 Очередь и история генераций")
     ep_path = episode_job_path(episode_dir)
     jobs = get_jobs(80)
@@ -312,7 +318,10 @@ def render_jobs_monitor(episode_dir: Path, ep_key: str, *, auto_refresh: bool = 
     st.markdown("**Журнал**")
     if not jobs:
         st.caption("Запусков пока нет.")
-    for job in jobs:
+    visible = jobs[:20]
+    if len(jobs) > len(visible):
+        st.caption(f"Последние {len(visible)} из {len(jobs)}. Полный журнал — раздел «Фоновые задачи».")
+    for job in visible:
         type_badge = JOB_TYPE_LABELS.get(str(job.get("type")), str(job.get("type")))
         status_badge = JOB_STATUS_LABELS.get(str(job.get("status")), str(job.get("status")))
         ep_label = format_job_episode_label(str(job.get("episode", "")))
@@ -321,19 +330,8 @@ def render_jobs_monitor(episode_dir: Path, ep_key: str, *, auto_refresh: bool = 
             st.caption(format_job_interval(job))
             if job.get("step_text"):
                 st.write(job["step_text"])
-            details = get_job_details(str(job.get("id")))
-            log_text = (details or {}).get("log_tail") or ""
-            if log_text:
-                st.code(log_text, language="text")
-            else:
-                st.caption("Лог пуст или ещё не создан.")
             offer_restart_job(job, key=f"restart_job_monitor_{job.get('id')}")
-
-    if auto_refresh and running:
-        import time
-
-        time.sleep(2)
-        st.rerun()
+            render_job_log(job, key=f"monitor_{job.get('id')}")
 
 
 def inject_jobs_fab_css() -> None:
@@ -415,12 +413,9 @@ def render_jobs_popover_panel(
         with st.expander(line, expanded=job.get("status") == "running"):
             st.caption(ep_label)
             st.caption(format_job_interval(job))
-            details = get_job_details(str(job.get("id")))
-            log_text = ((details or {}).get("log_tail") or "")[-3500:]
-            if log_text:
-                st.code(log_text, language="text")
-            if job.get("status") == "running" and st.button(
-                "⏹ Остановить",
+            render_job_log(job, key=f"{key_prefix}log_{job.get('id')}")
+            if job.get("status") in {"running", "queued"} and st.button(
+                "⏹ Остановить" if job.get("status") == "running" else "Убрать из очереди",
                 key=f"{key_prefix}fab_stop_{job.get('id')}",
             ):
                 stop_job(str(job.get("id")))
@@ -474,12 +469,62 @@ def render_global_jobs_toolbar() -> int:
     return count
 
 
-def maybe_auto_refresh_jobs(active_count: int) -> None:
-    if active_count and st.session_state.get("nav_section") in {"studio", "jobs"}:
-        import time
+def render_job_log(job: dict, *, key: str) -> None:
+    """Лог читается с диска только после кнопки, не на каждый пересчёт страницы."""
+    job_id = str(job.get("id") or "")
+    if not job_id:
+        return
+    state_key = f"job_log_open_{key}"
+    show = bool(st.session_state.get(state_key, False))
+    if st.button("Скрыть лог" if show else "Лог", key=f"job_log_btn_{key}"):
+        show = not show
+        st.session_state[state_key] = show
+    if not show:
+        return
+    details = get_job_details(job_id)
+    log_text = ((details or {}).get("log_tail") or "")[-4000:]
+    if log_text:
+        st.code(log_text, language="text")
+    else:
+        st.caption("Лог пуст или ещё не создан.")
 
-        time.sleep(2)
-        st.rerun()
+
+@st.fragment(run_every=timedelta(seconds=3))
+def render_live_jobs_strip() -> None:
+    """Прогресс фоновых задач без пересборки всей страницы и без sleep."""
+    jobs = get_jobs(40)
+    running = [row for row in jobs if row.get("status") == "running"]
+    queued = [row for row in jobs if row.get("status") == "queued"]
+    saw_key = "_studio_jobs_were_running"
+    if not running and not queued:
+        if st.session_state.pop(saw_key, None):
+            st.rerun()
+        return
+    st.session_state[saw_key] = True
+    with st.container(border=True):
+        title = f"**Фон · {len(running)}**"
+        if queued:
+            title += f" · в очереди {len(queued)}"
+        st.markdown(title)
+        for job in running[:4]:
+            type_badge = JOB_TYPE_LABELS.get(str(job.get("type")), str(job.get("type")))
+            ep_label = format_job_episode_label(str(job.get("episode", "")))
+            st.progress(
+                float(job.get("progress") or 0.0),
+                text=f"`{job.get('id')}` · {type_badge} · {job.get('step_text') or '…'}",
+            )
+            st.caption(ep_label)
+            if st.button("⏹ Остановить", key=f"live_stop_{job.get('id')}"):
+                stop_job(str(job.get("id")))
+                st.rerun()
+        for job in queued[:6]:
+            type_badge = JOB_TYPE_LABELS.get(str(job.get("type")), str(job.get("type")))
+            st.caption(
+                f"🕒 `{job.get('id')}` · {type_badge} · {job.get('step_text') or 'В очереди'}"
+            )
+            if st.button("Убрать из очереди", key=f"live_unqueue_{job.get('id')}"):
+                stop_job(str(job.get("id")))
+                st.rerun()
 
 
 def page_jobs(channel_slug: str) -> None:
@@ -488,8 +533,9 @@ def page_jobs(channel_slug: str) -> None:
     jobs = get_jobs(300)
     running = [row for row in jobs if row.get("status") == "running"]
     c1, c2, c3 = st.columns(3)
+    queued = [row for row in jobs if row.get("status") == "queued"]
     c1.metric("Активных", len(running))
-    c2.metric("Всего в журнале", len(jobs))
+    c2.metric("В очереди", len(queued))
     c3.metric("С ошибкой", sum(1 for row in jobs if row.get("status") == "error"))
 
     if running:
@@ -506,20 +552,21 @@ def page_jobs(channel_slug: str) -> None:
     st.subheader("Журнал")
     if not jobs:
         st.caption("Запусков пока нет.")
-    for job in jobs:
-        type_badge = JOB_TYPE_LABELS.get(str(job.get("type")), str(job.get("type")))
-        status_badge = JOB_STATUS_LABELS.get(str(job.get("status")), str(job.get("status")))
-        ep_label = format_job_episode_label(str(job.get("episode", "")))
-        title = f"`{job.get('id', '—')}` · {type_badge} · {status_badge} · {ep_label}"
-        with st.expander(title, expanded=False):
-            st.caption(format_job_interval(job))
-            if job.get("step_text"):
-                st.write(job["step_text"])
-            details = get_job_details(str(job.get("id")))
-            log_text = (details or {}).get("log_tail") or ""
-            if log_text:
-                st.code(log_text, language="text")
-            offer_restart_job(job, key=f"jobs_page_restart_{job.get('id')}")
+    else:
+        show_all = st.checkbox("Показать весь журнал", key="jobs_page_show_all")
+        visible = jobs if show_all else jobs[:25]
+        st.caption(f"Показано {len(visible)} из {len(jobs)}")
+        for job in visible:
+            type_badge = JOB_TYPE_LABELS.get(str(job.get("type")), str(job.get("type")))
+            status_badge = JOB_STATUS_LABELS.get(str(job.get("status")), str(job.get("status")))
+            ep_label = format_job_episode_label(str(job.get("episode", "")))
+            title = f"`{job.get('id', '—')}` · {type_badge} · {status_badge} · {ep_label}"
+            with st.expander(title, expanded=False):
+                st.caption(format_job_interval(job))
+                if job.get("step_text"):
+                    st.write(job["step_text"])
+                offer_restart_job(job, key=f"jobs_page_restart_{job.get('id')}")
+                render_job_log(job, key=f"page_{job.get('id')}")
 
 
 def render_studio_progress_pinned(episode_dir: Path, ep_key: str) -> bool:
@@ -1617,9 +1664,30 @@ _IMAGE_PROVIDER_LABELS = {
 }
 
 
+def _ui_memo(key: str, ttl_sec: float, factory):
+    """Короткий кэш в session_state, чтобы сайдбар не ходил в сеть на каждый клик."""
+    now = time.monotonic()
+    hit = st.session_state.get(key)
+    if isinstance(hit, tuple) and len(hit) == 2 and now - float(hit[0]) < ttl_sec:
+        return hit[1]
+    value = factory()
+    st.session_state[key] = (now, value)
+    return value
+
+
+def _ollama_up_cached() -> bool:
+    return bool(_ui_memo("_ollama_up", 30.0, ollama_server_up))
+
+
+def _ollama_models_cached() -> list[str]:
+    if not _ollama_up_cached():
+        return []
+    return list(_ui_memo("_ollama_models", 30.0, lambda: get_ollama_models(start_if_needed=False)))
+
+
 def _format_text_provider_option(provider: str) -> str:
     if provider == "ollama":
-        mark = "🟢 Готова" if ollama_server_up() else "⚪ Запустится при старте"
+        mark = "🟢 Готова" if _ollama_up_cached() else "⚪ не запущена"
     else:
         mark = "🟢 Ключ задан" if provider_has_key(provider, kind="text") else "⚪ Нет ключа в .env"
     return f"{_TEXT_PROVIDER_LABELS.get(provider, provider)} — {mark}"
@@ -1631,8 +1699,8 @@ def _fallback_provider_label(provider: str) -> str:
 
 def _model_options_for_text_provider(provider: str) -> list[str]:
     if provider == "ollama":
-        models = get_ollama_models(start_if_needed=True)
-        return models if models else ["(нет локальных моделей)"]
+        models = _ollama_models_cached()
+        return models if models else ["(Ollama не запущена)"]
     return list(TEXT_MODELS.get(provider, TEXT_MODELS["cloudflare"]))
 
 
@@ -1738,9 +1806,9 @@ def render_sidebar_ai_settings() -> None:
         key="sidebar_text_provider",
     )
     if text_provider == "ollama":
-        text_models = get_ollama_models(start_if_needed=True)
+        text_models = _ollama_models_cached()
         if not text_models:
-            text_models = ["(нет локальных моделей — ollama pull …)"]
+            text_models = ["(Ollama не запущена)"]
     else:
         text_models = TEXT_MODELS.get(text_provider, TEXT_MODELS["cloudflare"])
     text_model_cur = (
@@ -1757,7 +1825,7 @@ def render_sidebar_ai_settings() -> None:
     if text_provider == "ollama":
         st.sidebar.caption(
             "Ollama: "
-            + ("🟢 сервер отвечает" if ollama_server_up() else "⚪ при первом запросе попробуем ollama serve")
+            + ("🟢 сервер отвечает" if _ollama_up_cached() else "⚪ при первом запросе попробуем ollama serve")
         )
 
     image_provider = st.sidebar.selectbox(
@@ -1838,7 +1906,10 @@ def render_sidebar_ai_settings() -> None:
 
 
 def render_sidebar_quota_widget() -> None:
-    sync_usage_from_logs()
+    now = time.monotonic()
+    if now - float(st.session_state.get("_quota_sync_at", 0.0)) >= 60:
+        sync_usage_from_logs()
+        st.session_state["_quota_sync_at"] = now
     if not st.session_state.get("_quota_remote_refreshed"):
         refresh_remote_quotas()
         st.session_state["_quota_remote_refreshed"] = True
@@ -1862,7 +1933,7 @@ def render_sidebar_quota_widget() -> None:
 
 
 def render_sidebar_project_update() -> None:
-    status = project_status(ROOT)
+    status = _ui_memo("_git_project_status", 30.0, lambda: project_status(ROOT))
     st.sidebar.markdown("---")
     with st.sidebar.expander("Обновление с master"):
         if status["branch"]:
@@ -2017,11 +2088,11 @@ def page_channel_settings(channel_slug: str) -> None:
         )
         intro_path = brand_asset_path(ch, "intro")
         if intro_path.is_file():
-            st.video(intro_path.read_bytes())
+            render_local_media(intro_path, key=f"intro_play_{channel_slug}", kind="video")
         intro_up = st.file_uploader("intro.mp4", type=["mp4"], key=f"up_intro_{channel_slug}")
         outro_path = brand_asset_path(ch, "outro")
         if outro_path.is_file():
-            st.video(outro_path.read_bytes())
+            render_local_media(outro_path, key=f"outro_play_{channel_slug}", kind="video")
         outro_up = st.file_uploader("outro.mp4", type=["mp4"], key=f"up_outro_{channel_slug}")
         wm_path = brand_asset_path(ch, "watermark")
         if wm_path.is_file():
@@ -2059,7 +2130,7 @@ def page_channel_settings(channel_slug: str) -> None:
         )
         amb_path = brand_asset_path(ch, "ambient")
         if amb_path.is_file():
-            st.audio(amb_path.read_bytes())
+            render_local_media(amb_path, key=f"amb_play_{channel_slug}", kind="audio")
         amb_up = st.file_uploader("default_ambient.mp3", type=["mp3"], key=f"up_amb_{channel_slug}")
 
     with st.expander("🎨 Визуальный ДНК", expanded=True):
@@ -2638,7 +2709,11 @@ def _play_db_audio(channel: Path, frame: pd.DataFrame, path_column: str, label_c
         return
     labels = [item[0] for item in options]
     picked = st.selectbox(f"Прослушать ({path_column})", labels, key=f"db_audio_{key}_{path_column}")
-    st.audio(str(options[labels.index(picked)][1]))
+    render_local_media(
+        options[labels.index(picked)][1],
+        key=f"db_play_{key}_{path_column}",
+        kind="audio",
+    )
 
 
 def episode_staged_video_build(episode_dir: Path) -> bool:
@@ -2672,7 +2747,6 @@ def page_studio(channel_slug: str) -> None:
     if "episode_name" not in st.session_state:
         st.session_state.episode_name = episode_names[0] if episode_names else ""
 
-    pin_running = False
     ep_key = ""
     episode_dir: Path | None = None
 
@@ -3039,14 +3113,9 @@ def page_studio(channel_slug: str) -> None:
             if not row_can_expand_to_series(picked_row):
                 st.caption("Эта строка уже сериал — развёртывание недоступно.")
 
-    if episode_dir is not None:
-        ep_key = episode_dir.name
-        pin_running = episode_has_running_job(episode_dir)
-    else:
-        pin_running = False
-
-    if not episode_dir:
+    if episode_dir is None:
         return
+    ep_key = episode_dir.name
 
     epi_cfg_live = load_episode_config(episode_dir, channel_slug, ch)
     from tail_controls import sync_tail_session_from_disk
@@ -3130,9 +3199,6 @@ def page_studio(channel_slug: str) -> None:
     }
 
     if isekai_mode:
-        import isekai_panel
-
-        importlib.reload(isekai_panel)
         from isekai_panel import render_isekai_production
 
         _isekai_kw = dict(
@@ -3337,7 +3403,7 @@ def page_studio(channel_slug: str) -> None:
                     audio = episode_dir / name
                     if audio.is_file():
                         st.markdown(f"**{label}**")
-                        st.audio(audio.read_bytes(), format="audio/mp3")
+                        render_local_media(audio, key=f"voice_{ep_key}_{name}", kind="audio")
                     else:
                         st.caption(f"{label}: файла нет ({name})")
             with b_act:
@@ -3349,72 +3415,8 @@ def page_studio(channel_slug: str) -> None:
                     launch_background_job("generation", episode_dir, "generate_voice.py")
 
     with st.expander("3 — Кадры и обложка (Visuals)", expanded=False):
-        images_dir = episode_dir / "images"
-        images: list[Path] = []
-        image_names: list[str] = []
-        if images_dir.is_dir():
-            images = sorted(
-                path for path in images_dir.iterdir() if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES
-            )
-            image_names = [path.name for path in images]
-        if images:
-            review = load_review(episode_dir)
-            flagged_on_disk = disk_names_for_flagged(review, image_names)
-            inject_flagged_image_css(flagged_on_disk, ep_key, image_names)
-            st.caption("Проблемные кадры — красная обводка; статус **open** / **ok**")
-            columns = st.columns(min(4, len(images)))
-            for index, image_path in enumerate(images):
-                name = image_path.name
-                is_flagged = is_image_path_flagged(review, name)
-                status = "⚑ open" if is_flagged else "ok"
-                stem = stem_from_filename(name)
-                anim_on = is_animate_frame(review, stem)
-                anim_label = "🎞️ anim" if anim_on else " "
-                with columns[index % len(columns)]:
-                    with st.container(border=True, key=image_cell_key(ep_key, name)):
-                        mp4_path = images_dir / f"{stem}.mp4"
-                        if mp4_path.is_file():
-                            st.video(str(mp4_path))
-                        else:
-                            st.image(str(image_path), width="stretch")
-                        st.caption(f"{status} · {anim_label}")
-                        b_flag, b_anim, b_open = st.columns(3)
-                        flag_help = "Снять пометку" if is_flagged else "Пометить как проблему"
-                        if b_flag.button("⚑", key=f"img_flag_{ep_key}_{name}", help=flag_help, use_container_width=True):
-                            review = load_review(episode_dir)
-                            toggle_problem_image(review, name)
-                            save_review(episode_dir, review)
-                            st.rerun()
-                        anim_help = "Снять с анимации" if anim_on else "Анимировать через ComfyUI"
-                        if b_anim.button("🎞️", key=f"img_anim_{ep_key}_{name}", help=anim_help, use_container_width=True):
-                            review = load_review(episode_dir)
-                            toggle_animate_frame(review, stem)
-                            save_review(episode_dir, review)
-                            st.rerun()
-                        b_open.link_button(
-                            "⛶",
-                            str(image_path.resolve().as_uri()),
-                            help="Открыть в полном размере",
-                            use_container_width=True,
-                        )
-            with st.expander("Пометить несколько кадров одной проблемой"):
-                default_pick = sorted(flagged_on_disk) if flagged_on_disk else image_names[:1]
-                with st.form(key=f"bulk_form_{ep_key}", clear_on_submit=False):
-                    bulk_pick = st.multiselect("Кадры", image_names, default=default_pick)
-                    bulk_note = st.text_area("Комментарий для PROMPT при регенерации", height=80)
-                    submitted = st.form_submit_button("Применить")
-                if submitted and bulk_pick:
-                    review = load_review(episode_dir)
-                    flag_images_batch(review, bulk_pick, bulk_note)
-                    save_review(episode_dir, review)
-                    st.rerun()
-        else:
-            st.caption("Папка images/ пуста — запустите генерацию кадров.")
-
-        thumb = episode_dir / "thumbnail.jpg"
-        if thumb.is_file():
-            st.markdown("**Обложка**")
-            st.image(str(thumb), width=360)
+        render_frame_gallery(episode_dir, ep_key)
+        image_names = early_names
 
         c1, c2, c3, c4 = st.columns(4)
         if c1.button("🖼️ Сгенерировать недостающие кадры", key=f"img_miss_{ep_key}"):
@@ -3477,13 +3479,7 @@ def page_studio(channel_slug: str) -> None:
             render_ambient_tail_controls(episode_dir, channel_slug, ep_key)
 
     with st.expander("📋 История фоновых задач", expanded=False):
-        render_jobs_monitor(episode_dir, ep_key, auto_refresh=False)
-
-    if pin_running:
-        import time
-
-        time.sleep(2)
-        st.rerun()
+        render_jobs_monitor(episode_dir, ep_key)
 
 
 def page_radar(channel_slug: str) -> None:
@@ -3528,19 +3524,38 @@ def page_radar(channel_slug: str) -> None:
                 st.caption("Скопируйте текст вручную или выделите из полей выше для YouTube Studio.")
 
 
+def _refresh_ui_modules() -> None:
+    """Модули, которые страницы импортируют внутри функций."""
+    import isekai_panel
+    import long_build_controls
+    import shorts_controls
+    import story_build_controls
+    import tail_build_controls
+
+    for mod in (
+        isekai_panel,
+        long_build_controls,
+        shorts_controls,
+        story_build_controls,
+        tail_build_controls,
+    ):
+        reload_if_changed(mod)
+
+
 def main() -> None:
     st.set_page_config(page_title="YouTube Panel", layout="wide")
+    _refresh_ui_modules()
     channels = list_channels()
     if "nav_section" not in st.session_state:
         st.session_state.nav_section = "analytics"
     read_nav_from_url(channels)
     section = sidebar()
     write_nav_to_url()
-    active_jobs = render_global_jobs_toolbar()
+    render_global_jobs_toolbar()
+    render_live_jobs_strip()
 
     if section == "new_channel":
         page_new_channel()
-        maybe_auto_refresh_jobs(active_jobs)
         return
 
     channel_slug = render_channel_tabs(channels)
@@ -3557,8 +3572,6 @@ def main() -> None:
         page_jobs(channel_slug)
     else:
         page_radar(channel_slug)
-
-    maybe_auto_refresh_jobs(active_jobs)
 
 
 if __name__ == "__main__":

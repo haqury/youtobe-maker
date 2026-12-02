@@ -7,6 +7,8 @@ from collections.abc import Callable
 
 import streamlit as st
 
+from media_preview import render_local_media
+
 from isekai_config import (
     SLEEP_VOICES,
     load_isekai_settings,
@@ -269,7 +271,7 @@ def render_isekai_production(
     with play_col:
         if voice.is_file():
             st.caption("Одна дорожка: EN + ES по PLAYLIST_SEQUENCE. Новые строки — TTS, остальное из кэша.")
-            st.audio(voice.read_bytes(), format="audio/mp3")
+            render_local_media(voice, key=f"isekai_voice_play_{ep_key}", kind="audio")
         else:
             st.caption("voiceover.mp3 ещё нет. Кнопка справа запустит длинную фоновую сборку.")
     with act_col:

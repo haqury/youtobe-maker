@@ -558,7 +558,19 @@ def _require(proc: subprocess.CompletedProcess[str], what: str) -> None:
         raise RuntimeError(f"ffmpeg ({what}): {(proc.stderr or '')[-800:]}")
 
 
+_PROBE_CACHE: dict[tuple[str, int, int], float] = {}
+
+
 def probe_duration(path: Path) -> float:
+    """Длительность файла. Повтор с тем же mtime не запускает ffmpeg."""
+    try:
+        stat = path.stat()
+    except OSError:
+        return 0.0
+    key = (str(path.resolve()), stat.st_mtime_ns, stat.st_size)
+    cached = _PROBE_CACHE.get(key)
+    if cached is not None:
+        return cached
     proc = subprocess.run(
         [_ffmpeg(), "-hide_banner", "-i", str(path)],
         capture_output=True,
@@ -571,9 +583,14 @@ def probe_duration(path: Path) -> float:
 
     match = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", proc.stderr or "")
     if not match:
-        return 0.0
-    hours, minutes, seconds = match.groups()
-    return int(hours) * 3600 + int(minutes) * 60 + float(seconds)
+        duration = 0.0
+    else:
+        hours, minutes, seconds = match.groups()
+        duration = int(hours) * 3600 + int(minutes) * 60 + float(seconds)
+    _PROBE_CACHE[key] = duration
+    if len(_PROBE_CACHE) > 64:
+        _PROBE_CACHE.pop(next(iter(_PROBE_CACHE)))
+    return duration
 
 
 def _audible_sec(segment: AmbientSegment) -> float:

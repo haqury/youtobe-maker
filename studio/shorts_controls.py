@@ -6,6 +6,8 @@ from pathlib import Path
 
 import streamlit as st
 
+from media_preview import render_local_media
+
 from shorts_promo import (
     OUTRO_FILE_NAME,
     SHORT_NAME,
@@ -67,8 +69,7 @@ def render_shorts_defaults_editor(folder: Path, key_prefix: str, *, heading: str
     )
     outro = folder / OUTRO_FILE_NAME
     if outro.is_file():
-        st.caption(f"Готовый файл аутро: `{outro.name}`")
-        st.audio(outro.read_bytes())
+        render_local_media(outro, key=f"{key_prefix}_outro_play", kind="audio")
     uploaded = st.file_uploader("Готовое аутро (mp3), необязательно", type=["mp3"], key=f"{key_prefix}_outro_file")
     r1, r2, r3 = st.columns(3)
     with r1:
@@ -150,5 +151,4 @@ def render_episode_shorts(episode_dir: Path, ep_key: str, launch_job) -> None:
         launch_job("build_video", episode_dir, "shorts_promo.py")
     promo = episode_dir / SHORT_NAME
     if promo.is_file():
-        st.caption(f"`{SHORT_NAME}`")
-        st.video(str(promo))
+        render_local_media(promo, key=f"short_promo_{ep_key}", kind="video")

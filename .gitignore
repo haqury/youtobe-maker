@@ -23,6 +23,7 @@ assets/ambient/
 channels/**/episodes/**/.sync_instruction.txt
 channels/**/episodes/**/sync_instruction_last.txt
 channels/**/episodes/**/history/
+channels/**/episodes/**/.studio_thumbs/
 
 # Бренд канала (загружается вручную)
 channels/**/brand_assets/*

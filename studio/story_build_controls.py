@@ -115,14 +115,16 @@ def render_story_build_block(
             _before_video_job(episode_dir, ep_key, persist_config, channel_slug, channel_dir)
             launch_job("build_video", episode_dir, "build_sleep_video.py", "--stage", "story_mux")
 
+    from media_preview import render_local_media
+
     final = episode_dir / "final_video.mp4"
     if final.is_file():
-        st.caption(f"Финал: `{final.name}`")
-        st.video(str(final))
+        st.caption("Финал на диске. В страницу не встраивается.")
+        render_local_media(final, key=f"story_final_{ep_key}", kind="video")
     elif s_ok:
         prev = story_with_audio_path(episode_dir)
-        st.caption(f"Превью: `{prev.name}`")
-        st.video(str(prev))
+        st.caption("Сборка со звуком на диске.")
+        render_local_media(prev, key=f"story_prev_{ep_key}", kind="video")
     elif v_ok:
         _render_stage_previews(episode_dir, ep_key, key_ns="story_vid", show_video=True)
 

@@ -14,6 +14,7 @@ if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
 from ambient_tail import probe_duration
+from media_preview import render_local_media
 from long_build_stages import (
     ambient_bed_path,
     ambient_stage_ready,
@@ -137,10 +138,11 @@ def _render_stage_previews(
         if show_video:
             video_path = video_for_mux(episode_dir)
             if video_path and video_path.is_file():
-                dur = probe_duration(video_path)
+                heavy = video_path.stat().st_size > 80 * 1024 * 1024
+                dur_label = "файл большой, длительность не меряем" if heavy else _fmt_duration(probe_duration(video_path))
                 st.markdown(
                     f"**Видеодорожка (этап ①):** `{video_path.name}` · "
-                    f"{_fmt_duration(dur)} · {_human_size(video_path)}"
+                    f"{dur_label} · {_human_size(video_path)}"
                 )
                 st.caption(
                     "Полный файл тяжёлый для браузера — ниже короткие срезы (~45 с). "
@@ -175,11 +177,11 @@ def _render_stage_previews(
                     except RuntimeError as exc:
                         st.error(str(exc))
                 if preview_start.is_file():
-                    st.caption("Начало")
-                    st.video(str(preview_start))
+                    render_local_media(preview_start, key=f"prev_start_{key_ns}_{ep_key}", kind="video")
                 if preview_tail_vid.is_file():
-                    st.caption("После озвучки (≈ хвост видео)")
-                    st.video(str(preview_tail_vid))
+                    render_local_media(
+                        preview_tail_vid, key=f"prev_tailvid_{key_ns}_{ep_key}", kind="video"
+                    )
 
         if show_ambient:
             bed = ambient_bed_path(episode_dir)
@@ -207,7 +209,7 @@ def _render_stage_previews(
                     except RuntimeError as exc:
                         st.error(str(exc))
                 if preview_bed.is_file():
-                    st.audio(str(preview_bed))
+                    render_local_media(preview_bed, key=f"prev_bed_play_{key_ns}_{ep_key}", kind="audio")
             if tail.is_file():
                 tail_d = probe_duration(tail)
                 st.caption(f"Хвост после речи: `{tail.name}` · {_fmt_duration(tail_d)} · {_human_size(tail)}")
@@ -222,14 +224,13 @@ def _render_stage_previews(
                     except RuntimeError as exc:
                         st.error(str(exc))
                 if preview_tail.is_file():
-                    st.audio(str(preview_tail))
+                    render_local_media(preview_tail, key=f"prev_tail_play_{key_ns}_{ep_key}", kind="audio")
 
         if show_final:
             final = episode_dir / "final_video.mp4"
             if final.is_file():
-                st.markdown(
-                    f"**Итог:** `final_video.mp4` · {_fmt_duration(probe_duration(final))}"
-                )
+                st.markdown(f"**Итог:** `final_video.mp4` · {_human_size(final)}")
+                render_local_media(final, key=f"final_play_{key_ns}_{ep_key}", kind="video")
 
 
 def render_long_build_ambient_stage(
