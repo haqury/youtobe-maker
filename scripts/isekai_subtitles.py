@@ -2,6 +2,10 @@
 
 [IMAGE] и [PAUSE] в текст не попадают. Длительность речи — probe уже собранного
 фрагмента (с учётом speed_mult), длительность паузы — probe файла тишины.
+
+Карточки целевого языка (target_cards.ass) — отдельный слой для вжига в кадр:
+только пока звучит фраза изучаемого языка и пауза до следующей реплики.
+По центру: фраза и перевод, с появлением и затуханием.
 """
 
 from __future__ import annotations
@@ -16,7 +20,14 @@ from isekai_voice import Step, _take_path, _voices_for
 
 SRT_NAME = "subtitles_bilingual.srt"
 TRANSCRIPT_NAME = "clean_transcript.txt"
+ASS_NAME = "target_cards.ass"
 WRAP_AT = 84
+CARD_TARGET_WRAP = 34
+CARD_GLOSS_WRAP = 46
+FADE_IN_MS = 800
+FADE_OUT_MS = 1100
+PLAY_RES_X = 1280
+PLAY_RES_Y = 720
 
 
 @dataclass(frozen=True)
@@ -24,6 +35,16 @@ class Cue:
     start: float
     end: float
     text: str
+
+
+@dataclass(frozen=True)
+class TargetCard:
+    """Фраза изучаемого языка и перевод. Время — на таймлайне видео."""
+
+    start: float
+    end: float
+    target: str
+    translation: str
 
 
 def srt_timestamp(seconds: float) -> str:
@@ -107,27 +128,284 @@ def _duration(path: Path, fallback: float) -> float:
     return max(0.0, fallback)
 
 
-def build_cues(episode_dir: Path, plan: list[Step], *, lead_sec: float = 0.0) -> list[Cue]:
+def _timeline(
+    episode_dir: Path, plan: list[Step], *, lead_sec: float = 0.0
+) -> list[tuple[Step, float, float]]:
+    """Шаги, которые занимают время: (step, start, end). Кадр с нулём секунд пропускается."""
     settings = load_isekai_settings(episode_dir)
     bias = speech_speed_bias(settings)
     pitch = speech_pitch(settings)
     voices = _voices_for(plan, settings)
     cache = episode_dir / "audio_cache"
     cursor = max(0.0, float(lead_sec))
-    cues: list[Cue] = []
+    spans: list[tuple[Step, float, float]] = []
     for step in plan:
         path = resolve_audio(cache, step, voices, bias, pitch)
         if path is None:
             continue
         if step.line is None:
-            cursor += _duration(path, step.seconds)
-            continue
-        duration = _duration(path, 0.0)
-        if duration <= 0:
-            continue
-        cues.append(Cue(cursor, cursor + duration, step.line.text))
+            duration = _duration(path, step.seconds)
+        else:
+            duration = _duration(path, 0.0)
+            if duration <= 0:
+                continue
+        spans.append((step, cursor, cursor + duration))
         cursor += duration
+    return spans
+
+
+def build_cues(episode_dir: Path, plan: list[Step], *, lead_sec: float = 0.0) -> list[Cue]:
+    cues: list[Cue] = []
+    for step, start, end in _timeline(episode_dir, plan, lead_sec=lead_sec):
+        if step.line is None:
+            continue
+        cues.append(Cue(start, end, step.line.text))
     return cues
+
+
+def is_spoken_target(role: str) -> bool:
+    """Речь изучаемого языка, включая повтор. Банк переходов — не карточка."""
+    low = role.lower()
+    if low.startswith("transitions_bank"):
+        return False
+    if "_target_" in low:
+        return True
+    return low in {"mentor_target", "npc_target"}
+
+
+def load_translations(episode_dir: Path) -> dict[str, str]:
+    """Перевод по номеру реплики. Длинный native с тем же номером сюда не попадает."""
+    script = episode_dir / "script.md"
+    if not script.is_file():
+        return {}
+    from isekai_voice import parse_script
+
+    blocks, _plays = parse_script(script.read_text(encoding="utf-8-sig"))
+    found: dict[str, str] = {}
+    for items in blocks.values():
+        for item in items:
+            role = getattr(item, "role", "")
+            chunk_id = getattr(item, "chunk_id", "")
+            text = getattr(item, "text", "")
+            if role and chunk_id and "translate" in role.lower():
+                found[str(chunk_id)] = str(text).strip()
+    return found
+
+
+def fade_ms(duration: float) -> tuple[int, int]:
+    """Появление и затухание. На короткой карточке короче, чтобы текст успел прочитаться."""
+    span = max(1, int(round(max(0.0, duration) * 1000)))
+    enter = min(FADE_IN_MS, max(80, span // 5))
+    leave = min(FADE_OUT_MS, max(80, span // 5))
+    if enter + leave > span - 40:
+        budget = max(40, span - 40)
+        enter = max(40, int(budget * FADE_IN_MS / (FADE_IN_MS + FADE_OUT_MS)))
+        leave = max(40, budget - enter)
+    return enter, leave
+
+
+def build_target_cards(
+    episode_dir: Path,
+    plan: list[Step],
+    translations: dict[str, str] | None = None,
+    *,
+    lead_sec: float = 0.0,
+    window_start: float | None = None,
+    window_end: float | None = None,
+) -> list[TargetCard]:
+    """Карточка с начала целевой фразы до следующей реплики: пауза остаётся на экране."""
+    glosses = load_translations(episode_dir) if translations is None else translations
+    cards: list[TargetCard] = []
+    spans = _timeline(episode_dir, plan, lead_sec=lead_sec)
+    for index, (step, start, end) in enumerate(spans):
+        if step.line is None or not is_spoken_target(step.line.role):
+            continue
+        card_end = end
+        for nxt, _nxt_start, nxt_end in spans[index + 1 :]:
+            if nxt.line is not None:
+                break
+            card_end = nxt_end
+        if card_end - start < 0.2:
+            continue
+        cards.append(
+            TargetCard(
+                start,
+                card_end,
+                step.line.text.strip(),
+                glosses.get(step.line.chunk_id, "").strip(),
+            )
+        )
+    if window_start is None:
+        return cards
+    stop = float("inf") if window_end is None else float(window_end)
+    origin = float(window_start)
+    clipped: list[TargetCard] = []
+    for card in cards:
+        if card.end <= origin or card.start >= stop:
+            continue
+        left = max(card.start, origin) - origin
+        right = min(card.end, stop) - origin
+        if right - left < 0.2:
+            continue
+        clipped.append(TargetCard(left, right, card.target, card.translation))
+    return clipped
+
+
+def ass_timestamp(seconds: float) -> str:
+    cs_total = max(0, int(round(float(seconds) * 100)))
+    hours, rem = divmod(cs_total, 360_000)
+    minutes, rem = divmod(rem, 6_000)
+    secs, cs = divmod(rem, 100)
+    return f"{hours:d}:{minutes:02d}:{secs:02d}.{cs:02d}"
+
+
+def ass_escape(text: str) -> str:
+    flat = re.sub(r"\s+", " ", text).strip()
+    return flat.replace("\\", r"\\").replace("{", r"\{").replace("}", r"\}")
+
+
+def _ass_lines(text: str, width: int) -> str:
+    return wrap_subtitle(ass_escape(text), width).replace("\n", r"\N")
+
+
+def card_font() -> str:
+    try:
+        from intro_brand import find_serif_font
+
+        name = find_serif_font().name.lower()
+    except (RuntimeError, OSError):
+        return "Arial"
+    families = {
+        "georgia.ttf": "Georgia",
+        "times.ttf": "Times New Roman",
+        "constan.ttf": "Constantia",
+        "pala.ttf": "Palatino Linotype",
+        "liberationserif-regular.ttf": "Liberation Serif",
+        "dejavuserif.ttf": "DejaVu Serif",
+    }
+    return families.get(name, "Georgia")
+
+
+def render_ass(cards: list[TargetCard], *, font_name: str | None = None) -> str:
+    family = font_name or card_font()
+    header = "\n".join(
+        [
+            "[Script Info]",
+            "ScriptType: v4.00+",
+            f"PlayResX: {PLAY_RES_X}",
+            f"PlayResY: {PLAY_RES_Y}",
+            "WrapStyle: 2",
+            "ScaledBorderAndShadow: yes",
+            "",
+            "[V4+ Styles]",
+            (
+                "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, "
+                "OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, "
+                "ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
+                "Alignment, MarginL, MarginR, MarginV, Encoding"
+            ),
+            (
+                f"Style: Card,{family},54,&H00EAF3F7,&H000000FF,&H64000000,&H80000000,"
+                "0,0,0,0,100,100,0,0,1,2,1,5,120,120,0,1"
+            ),
+            "",
+            "[Events]",
+            "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+        ]
+    )
+    lines = [header]
+    for card in cards:
+        enter, leave = fade_ms(card.end - card.start)
+        body = _ass_lines(card.target, CARD_TARGET_WRAP)
+        text = rf"{{\fad({enter},{leave})\an5\q2\fs54\b1\c&H008CD7F0&}}{body}"
+        if card.translation:
+            gloss = _ass_lines(card.translation, CARD_GLOSS_WRAP)
+            text += rf"{{\fs32\b0\c&H00EAF3F7&}}\N{gloss}"
+        lines.append(
+            "Dialogue: 0,"
+            f"{ass_timestamp(card.start)},{ass_timestamp(card.end)},"
+            f"Card,,0,0,0,,{text}"
+        )
+    return "\n".join(lines) + "\n"
+
+
+def ffmpeg_ass_filter(path: Path) -> str:
+    """Путь для filtergraph ffmpeg. Двоеточие диска и скобки в имени канала экранируются."""
+
+    def _esc(value: Path) -> str:
+        chars: list[str] = []
+        for ch in value.resolve().as_posix():
+            if ch in {":", "'", ",", ";", "[", "]", "(", ")", "\\"}:
+                chars.append("\\")
+            chars.append(ch)
+        return "".join(chars)
+
+    filt = f"subtitles='{_esc(path)}'"
+    fonts = Path(r"C:\Windows\Fonts")
+    if not fonts.is_dir():
+        fonts = Path("/usr/share/fonts")
+    if fonts.is_dir():
+        filt += f":fontsdir='{_esc(fonts)}'"
+    return filt
+
+
+def write_target_cards(
+    episode_dir: Path,
+    plan: list[Step],
+    translations: dict[str, str] | None = None,
+    *,
+    lead_sec: float = 0.0,
+    window_start: float | None = None,
+    window_end: float | None = None,
+    dest: Path | None = None,
+) -> Path | None:
+    cards = build_target_cards(
+        episode_dir,
+        plan,
+        translations,
+        lead_sec=lead_sec,
+        window_start=window_start,
+        window_end=window_end,
+    )
+    path = dest or (episode_dir / ASS_NAME)
+    if not cards:
+        path.unlink(missing_ok=True)
+        return None
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(render_ass(cards), encoding="utf-8")
+    print(f"Карточки языка: {len(cards)} фраз по центру -> {path.name}")
+    return path
+
+
+def write_target_cards_from_script(
+    episode_dir: Path,
+    *,
+    lead_sec: float = 0.0,
+    window_start: float | None = None,
+    window_end: float | None = None,
+    dest: Path | None = None,
+) -> Path | None:
+    from isekai_voice import build_plan, is_isekai_script
+
+    script = episode_dir / "script.md"
+    if not script.is_file():
+        return None
+    text = script.read_text(encoding="utf-8-sig")
+    if not is_isekai_script(text):
+        return None
+    try:
+        plan = build_plan(text)
+    except SystemExit as exc:
+        print(f"Карточки языка пропущены: {exc}")
+        return None
+    return write_target_cards(
+        episode_dir,
+        plan,
+        lead_sec=lead_sec,
+        window_start=window_start,
+        window_end=window_end,
+        dest=dest,
+    )
 
 
 def render_srt(cues: list[Cue]) -> str:
@@ -169,6 +447,8 @@ def write_episode_captions(episode_dir: Path, plan: list[Step], *, lead_sec: flo
     text_path = episode_dir / TRANSCRIPT_NAME
     srt_path.write_text(render_srt(cues), encoding="utf-8")
     text_path.write_text(render_transcript(cues), encoding="utf-8")
+    cards_path = write_target_cards(episode_dir, plan, lead_sec=lead_sec)
     shift = f", сдвиг интро {lead_sec:.2f} с" if lead_sec > 0.05 else ""
-    print(f"Субтитры: {len(cues)} реплик -> {srt_path.name}, {text_path.name}{shift}")
+    cards = f", {cards_path.name}" if cards_path else ""
+    print(f"Субтитры: {len(cues)} реплик -> {srt_path.name}, {text_path.name}{shift}{cards}")
     return srt_path, text_path

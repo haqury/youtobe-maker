@@ -695,34 +695,50 @@ def mux(
     output: Path,
     lead_sec: float = 0.0,
     volume: float | None = None,
+    cards_ass: Path | None = None,
 ) -> None:
     args = ["-i", str(video), "-i", str(voice)]
     lead_ms = int(round(max(0.0, lead_sec) * 1000))
     vol = AMBIENT_VOLUME if volume is None else max(0.05, min(0.30, float(volume)))
+    burn = cards_ass is not None and cards_ass.is_file() and cards_ass.stat().st_size > 0
+    video_chain = ""
+    video_map = "0:v"
+    if burn:
+        from isekai_subtitles import ffmpeg_ass_filter
+
+        video_chain = f"[0:v]{ffmpeg_ass_filter(cards_ass)}[vcard];"
+        video_map = "[vcard]"
+        print("Карточки языка: центр кадра, появление 0.8 с, затухание 1.1 с. Видео перекодируется.")
     if ambient is not None:
         args += ["-stream_loop", "-1", "-i", str(ambient)]
         if lead_ms > 0:
-            graph = (
+            audio = (
                 f"[1:a]aformat=channel_layouts=stereo,adelay={lead_ms}|{lead_ms}[voice];"
                 f"[2:a]volume={vol:.4f},afade=t=in:st=0:d=1.5[amb];"
                 "[voice][amb]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]"
             )
         else:
-            graph = (
+            audio = (
                 f"[2:a]volume={vol:.4f}[amb];"
                 "[1:a][amb]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]"
             )
-        args += ["-filter_complex", graph, "-map", "0:v", "-map", "[a]"]
-    elif lead_ms > 0:
-        args += [
-            "-filter_complex",
-            f"[1:a]aformat=channel_layouts=stereo,adelay={lead_ms}|{lead_ms}[a]",
-            "-map", "0:v", "-map", "[a]",
-        ]
+        args += ["-filter_complex", video_chain + audio, "-map", video_map, "-map", "[a]"]
+    elif lead_ms > 0 or burn:
+        if lead_ms > 0:
+            graph = video_chain + f"[1:a]aformat=channel_layouts=stereo,adelay={lead_ms}|{lead_ms}[a]"
+            audio_map = "[a]"
+        else:
+            graph = video_chain.rstrip(";")
+            audio_map = "1:a"
+        args += ["-filter_complex", graph, "-map", video_map, "-map", audio_map]
     else:
         args += ["-map", "0:v", "-map", "1:a"]
+    if burn:
+        args += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p"]
+    else:
+        args += ["-c:v", "copy"]
     args += [
-        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{duration:.3f}",
+        "-c:a", "aac", "-b:a", "192k", "-t", f"{duration:.3f}",
         "-threads", "2", "-movflags", "+faststart", str(output),
     ]
     _require(_run(args), "mux")
@@ -1041,7 +1057,25 @@ def build_story_mux_stage(plan: LongBuildPlan, story_slice: StorySlice | None = 
             vid_dur,
             f"video-{story_slice.start_sec:.0f}",
         )
-        mux(video_path, voice_clip, ambient, vid_dur, output, lead_sec=0.0, volume=volume)
+        from isekai_subtitles import write_target_cards_from_script
+
+        cards = write_target_cards_from_script(
+            episode_dir,
+            lead_sec=0.0,
+            window_start=story_slice.start_sec,
+            window_end=story_slice.start_sec + story_slice.duration_sec,
+            dest=cache / "target_cards_slice.ass",
+        )
+        mux(
+            video_path,
+            voice_clip,
+            ambient,
+            vid_dur,
+            output,
+            lead_sec=0.0,
+            volume=volume,
+            cards_ass=cards,
+        )
         print(f"Готово: этап story_mux (по актам) — {output.name}", flush=True)
         return output
     video_path = video_for_mux(episode_dir)
@@ -1051,13 +1085,23 @@ def build_story_mux_stage(plan: LongBuildPlan, story_slice: StorySlice | None = 
     output = cache / STORY_WITH_AUDIO
     vid_dur = probe_duration(video_path)
     ambient, volume = _story_ambient(episode_dir, cache, vid_dur, "video")
-    mux(video_path, plan.voice, ambient, vid_dur, output, lead_sec=lead, volume=volume)
+    from isekai_subtitles import ASS_NAME, write_from_script
+
+    write_from_script(episode_dir, lead_sec=lead)
+    cards = episode_dir / ASS_NAME
+    mux(
+        video_path,
+        plan.voice,
+        ambient,
+        vid_dur,
+        output,
+        lead_sec=lead,
+        volume=volume,
+        cards_ass=cards if cards.is_file() else None,
+    )
     mark_story_mux_stage(episode_dir)
     final = episode_dir / OUTPUT_NAME
     shutil.copy2(output, final)
-    from isekai_subtitles import write_from_script
-
-    write_from_script(episode_dir, lead_sec=lead)
     print(f"Готово: этап story_mux — {output.name} → {final.name}", flush=True)
     return final
 
