@@ -12,11 +12,15 @@ from isekai_subtitles import (  # noqa: E402
     TargetCard,
     build_cues,
     build_target_cards,
+    burn_subtitles_ass,
     fade_ms,
     ffmpeg_ass_filter,
     fragment_path,
     load_translations,
+    parse_srt,
+    place_cues,
     render_ass,
+    render_burn_ass,
     render_srt,
     render_transcript,
     srt_timestamp,
@@ -207,6 +211,57 @@ def test_translation_lookup_ignores_scene_with_same_id(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     assert load_translations(episode) == {"004": "The night is calm and cool."}
+
+
+def test_burn_ass_comes_from_srt_not_audio(tmp_path: Path) -> None:
+    episode = tmp_path / "EP01"
+    episode.mkdir()
+    (episode / "subtitles_bilingual.srt").write_text(
+        "\n".join(
+            [
+                "1",
+                "00:01:58,490 --> 00:02:02,330",
+                "La noche tranquila cubre el muelle.",
+                "",
+                "2",
+                "00:02:03,890 --> 00:02:06,290",
+                "The quiet night covers the pier.",
+                "",
+                "3",
+                "00:02:07,850 --> 00:02:31,950",
+                "Tall date palms stand evenly along the eastern bank.",
+                "Their curved fronds rustle once.",
+                "",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    cues = parse_srt((episode / "subtitles_bilingual.srt").read_text(encoding="utf-8"))
+    assert [cue.text.split("\n")[0] for cue in cues] == [
+        "La noche tranquila cubre el muelle.",
+        "The quiet night covers the pier.",
+        "Tall date palms stand evenly along the eastern bank.",
+    ]
+    assert "Their curved fronds rustle once." in cues[2].text
+    shifted = place_cues(cues, lead_sec=8.5)
+    assert abs(shifted[0].start - (118.490 + 8.5)) < 1e-6
+    window = place_cues(cues, window_start=123.0, window_end=127.0)
+    assert len(window) == 1
+    assert abs(window[0].start - 0.890) < 1e-6
+    assert window[0].text == "The quiet night covers the pier."
+
+    burned = burn_subtitles_ass(episode, lead_sec=8.5)
+    assert burned is not None
+    assert burned.name == "burned_subtitles.ass"
+    ass = burned.read_text(encoding="utf-8")
+    assert "Style: Burn," in ass
+    assert ",2,90,90,42,1" in ass
+    assert r"{\q2}La noche tranquila cubre el muelle." in ass
+    assert r"Tall date palms stand evenly along the eastern bank.\NTheir curved fronds rustle once." in ass
+    assert r"\an5" not in ass
+    assert (episode / "subtitles_bilingual.srt").read_text(encoding="utf-8").startswith("1\n")
+    preview = render_burn_ass(cues[:1], font_name="Georgia")
+    assert "La noche tranquila cubre el muelle." in preview
 
 
 def test_fade_and_escape() -> None:

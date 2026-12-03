@@ -17,6 +17,7 @@ DEFAULT_AMBIENT_CATEGORY = "mix"
 DEFAULT_FPS_START = 24
 DEFAULT_FPS_END = 2
 DEFAULT_FPS_INTERVAL_MIN = 30.0
+DEFAULT_FPS_FIRST_STEP_MIN = 30.0
 DEFAULT_DIM_MIN_BRIGHTNESS = 0.50
 DEFAULT_DIM_START_MINUTES = 37.5
 DEFAULT_DIM_FADE_SEC = 90.0
@@ -43,6 +44,8 @@ FPS_MIN = 1
 FPS_MAX = 30
 FPS_INTERVAL_MIN = 5.0
 FPS_INTERVAL_MAX = 180.0
+FPS_FIRST_STEP_MIN = 0.0
+FPS_FIRST_STEP_MAX = 720.0
 
 
 def _clamp_float(value: Any, lo: float, hi: float, default: float) -> float:
@@ -123,6 +126,15 @@ def apply_timing_defaults(cfg: dict[str, Any]) -> dict[str, Any]:
         FPS_INTERVAL_MAX,
         DEFAULT_FPS_INTERVAL_MIN,
     )
+    first_raw = cfg.get("fps_first_step_min")
+    if first_raw is None or first_raw == "":
+        first_raw = cfg["fps_interval_min"]
+    cfg["fps_first_step_min"] = _clamp_float(
+        first_raw,
+        FPS_FIRST_STEP_MIN,
+        FPS_FIRST_STEP_MAX,
+        cfg["fps_interval_min"],
+    )
     cfg["dim_during_speech"] = bool(cfg.get("dim_during_speech", True))
     cfg["dim_min_brightness"] = _clamp_float(
         cfg.get("dim_min_brightness", DEFAULT_DIM_MIN_BRIGHTNESS),
@@ -191,32 +203,72 @@ def _ambient_layer_count(raw: Any, selected: int) -> int:
     return max(1, min(count, cap))
 
 
-def fps_at(t_sec: float, total_sec: float, start: int, end: int, interval_min: float) -> int:
-    """Ступенями от start к end: каждый интервал — одна ступень, последняя равна end."""
+def _fps_slot_count(total_sec: float, first_sec: float, interval: float) -> int:
+    if total_sec <= first_sec:
+        return 1
+    return 1 + max(1, math.ceil((total_sec - first_sec) / interval))
+
+
+def _fps_index(t_sec: float, total_sec: float, first_sec: float, interval: float) -> int:
+    slots = _fps_slot_count(total_sec, first_sec, interval)
+    if t_sec < first_sec:
+        index = 0
+    else:
+        index = 1 + int((t_sec - first_sec) // interval)
+    return min(slots - 1, index)
+
+
+def fps_at(
+    t_sec: float,
+    total_sec: float,
+    start: int,
+    end: int,
+    interval_min: float,
+    first_step_min: float | None = None,
+) -> int:
+    """Ступени от start к end. До первого шага fps не падает, дальше — раз в interval."""
     start_i = int(max(FPS_MIN, min(FPS_MAX, round(start))))
     end_i = int(max(FPS_MIN, min(FPS_MAX, round(end))))
     if interval_min <= 0 or start_i == end_i or total_sec <= 0:
         return start_i
     interval = float(interval_min) * 60.0
-    slots = max(1, math.ceil(total_sec / interval))
-    index = min(slots - 1, int(max(0.0, t_sec) // interval))
+    first_min = float(interval_min if first_step_min is None else first_step_min)
+    first_sec = max(0.0, first_min) * 60.0
+    if first_sec <= 0:
+        first_sec = interval
+    slots = _fps_slot_count(total_sec, first_sec, interval)
     if slots == 1:
         return start_i
+    index = _fps_index(max(0.0, t_sec), total_sec, first_sec, interval)
     progress = index / (slots - 1)
     value = start_i + (end_i - start_i) * progress
     return max(FPS_MIN, min(FPS_MAX, int(round(value))))
 
 
-def describe_fps_schedule(total_sec: float, start: int, end: int, interval_min: float) -> str:
+def describe_fps_schedule(
+    total_sec: float,
+    start: int,
+    end: int,
+    interval_min: float,
+    first_step_min: float | None = None,
+) -> str:
     if total_sec <= 0:
-        return f"{int(start)} → {int(end)} fps, шаг {float(interval_min):.0f} мин"
+        first = float(interval_min if first_step_min is None else first_step_min)
+        return (
+            f"{int(start)} → {int(end)} fps, "
+            f"первый шаг {first:.0f} мин, далее каждые {float(interval_min):.0f} мин"
+        )
     interval = max(1.0, float(interval_min) * 60.0)
-    slots = max(1, math.ceil(total_sec / interval))
+    first_min = float(interval_min if first_step_min is None else first_step_min)
+    first_sec = max(0.0, first_min) * 60.0
+    if first_sec <= 0:
+        first_sec = interval
+    slots = _fps_slot_count(total_sec, first_sec, interval)
     labels: list[str] = []
     for index in range(slots):
-        t0 = index * interval
-        t1 = min(total_sec, (index + 1) * interval)
-        fps = fps_at(t0, total_sec, start, end, interval_min)
+        t0 = 0.0 if index == 0 else first_sec + (index - 1) * interval
+        t1 = min(total_sec, first_sec + index * interval) if index else min(total_sec, first_sec)
+        fps = fps_at(t0, total_sec, start, end, interval_min, first_min)
         labels.append(f"{t0 / 60:.0f}–{t1 / 60:.0f} мин: {fps} fps")
     if len(labels) > 6:
         labels = labels[:3] + ["…"] + labels[-2:]
@@ -255,6 +307,7 @@ def episode_timing_from_config(episode_dir: Path) -> dict[str, Any]:
         "fps_start": int(cfg["fps_start"]),
         "fps_end": int(cfg["fps_end"]),
         "fps_interval_min": float(cfg["fps_interval_min"]),
+        "fps_first_step_min": float(cfg["fps_first_step_min"]),
         "dim_during_speech": bool(cfg["dim_during_speech"]),
         "dim_min_brightness": float(cfg["dim_min_brightness"]),
         "dim_start_minutes": float(cfg["dim_start_minutes"]),

@@ -43,12 +43,23 @@ def _fps_fields(ep_key: str, epi_cfg: dict) -> dict:
             "fps_start": int(epi_cfg.get("fps_start", 24) or 24),
             "fps_end": int(epi_cfg.get("fps_end", 2) or 2),
             "fps_interval_min": float(epi_cfg.get("fps_interval_min", 30) or 30),
+            "fps_first_step_min": float(
+                epi_cfg.get("fps_first_step_min", epi_cfg.get("fps_interval_min", 30)) or 30
+            ),
         }
+    every = float(st.session_state.get(f"ep_fps_every_{ep_key}", 30))
     return {
         "fps_start": int(st.session_state.get(start_key, 24)),
         "fps_end": int(st.session_state.get(f"ep_fps_end_{ep_key}", 2)),
-        "fps_interval_min": float(st.session_state.get(f"ep_fps_every_{ep_key}", 30)),
+        "fps_interval_min": every,
+        "fps_first_step_min": float(st.session_state.get(f"ep_fps_first_{ep_key}", every)),
     }
+
+
+def _seed_widget(key: str, default):
+    """Значение виджета только в session state: вместе с value= Streamlit пишет предупреждение."""
+    if key not in st.session_state:
+        st.session_state[key] = default
 
 
 def sync_tail_session_from_disk(ep_key: str, epi_cfg: dict) -> None:
@@ -70,6 +81,9 @@ def sync_tail_session_from_disk(ep_key: str, epi_cfg: dict) -> None:
     st.session_state[f"ep_fps_start_{ep_key}"] = int(epi_cfg.get("fps_start", 24) or 24)
     st.session_state[f"ep_fps_end_{ep_key}"] = int(epi_cfg.get("fps_end", 2) or 2)
     st.session_state[f"ep_fps_every_{ep_key}"] = float(epi_cfg.get("fps_interval_min", 30) or 30)
+    st.session_state[f"ep_fps_first_{ep_key}"] = float(
+        epi_cfg.get("fps_first_step_min", epi_cfg.get("fps_interval_min", 30)) or 30
+    )
     st.session_state[f"ep_dim_speech_{ep_key}"] = bool(epi_cfg.get("dim_during_speech", True))
     st.session_state[f"ep_dim_floor_{ep_key}"] = int(
         round(float(epi_cfg.get("dim_min_brightness", DEFAULT_DIM_MIN_BRIGHTNESS) or DEFAULT_DIM_MIN_BRIGHTNESS) * 100)
@@ -261,10 +275,36 @@ def render_video_ambient_choice(ep_key: str, epi_cfg: dict) -> None:
 def render_picture_timing_controls(episode_dir: Path, ep_key: str, epi_cfg: dict) -> None:
     """Частота кадров и затемнение — для сборки сюжета в блоке 4."""
     st.markdown("**Затемнение картинки**")
+    speech_key = f"ep_dim_speech_{ep_key}"
+    floor_key = f"ep_dim_floor_{ep_key}"
+    dim_start_key = f"ep_dim_start_{ep_key}"
+    dim_fade_key = f"ep_dim_fade_{ep_key}"
+    fps_start_key = f"ep_fps_start_{ep_key}"
+    fps_end_key = f"ep_fps_end_{ep_key}"
+    fps_first_key = f"ep_fps_first_{ep_key}"
+    fps_every_key = f"ep_fps_every_{ep_key}"
+    _seed_widget(speech_key, bool(epi_cfg.get("dim_during_speech", True)))
+    _seed_widget(
+        floor_key,
+        int(
+            round(
+                float(epi_cfg.get("dim_min_brightness", DEFAULT_DIM_MIN_BRIGHTNESS) or DEFAULT_DIM_MIN_BRIGHTNESS)
+                * 100
+            )
+        ),
+    )
+    _seed_widget(dim_start_key, float(epi_cfg.get("dim_start_minutes", 37.5) or 37.5))
+    _seed_widget(dim_fade_key, float(epi_cfg.get("dim_fade_sec", 90) or 90))
+    _seed_widget(fps_start_key, int(epi_cfg.get("fps_start", 24) or 24))
+    _seed_widget(fps_end_key, int(epi_cfg.get("fps_end", 2) or 2))
+    _seed_widget(
+        fps_first_key,
+        float(epi_cfg.get("fps_first_step_min", epi_cfg.get("fps_interval_min", 30)) or 30),
+    )
+    _seed_widget(fps_every_key, float(epi_cfg.get("fps_interval_min", 30) or 30))
     st.checkbox(
         "Темнеть во время речи (с минуты ниже)",
-        value=bool(epi_cfg.get("dim_during_speech", True)),
-        key=f"ep_dim_speech_{ep_key}",
+        key=speech_key,
         help="Выключи, если картинка должна оставаться яркой всю озвучку.",
     )
     d1, d2, d3 = st.columns(3)
@@ -273,14 +313,8 @@ def render_picture_timing_controls(episode_dir: Path, ep_key: str, epi_cfg: dict
             "Мин. яркость, %",
             min_value=5,
             max_value=80,
-            value=int(
-                round(
-                    float(epi_cfg.get("dim_min_brightness", DEFAULT_DIM_MIN_BRIGHTNESS) or DEFAULT_DIM_MIN_BRIGHTNESS)
-                    * 100
-                )
-            ),
             step=1,
-            key=f"ep_dim_floor_{ep_key}",
+            key=floor_key,
             help="Нижний уровень яркости после fade. По умолчанию 50%.",
         )
     with d2:
@@ -288,29 +322,26 @@ def render_picture_timing_controls(episode_dir: Path, ep_key: str, epi_cfg: dict
             "Старт затемнения, мин",
             min_value=0.0,
             max_value=240.0,
-            value=float(epi_cfg.get("dim_start_minutes", 37.5) or 37.5),
             step=2.5,
-            key=f"ep_dim_start_{ep_key}",
+            key=dim_start_key,
         )
     with d3:
         st.number_input(
             "Длительность fade, с",
             min_value=15.0,
             max_value=600.0,
-            value=float(epi_cfg.get("dim_fade_sec", 90) or 90),
             step=5.0,
-            key=f"ep_dim_fade_{ep_key}",
+            key=dim_fade_key,
         )
     st.markdown("**Частота кадров**")
-    fps1, fps2, fps3 = st.columns(3)
+    fps1, fps2, fps3, fps4 = st.columns(4)
     with fps1:
         st.number_input(
             "Начальный FPS",
             min_value=1,
             max_value=30,
-            value=int(epi_cfg.get("fps_start", 24) or 24),
             step=1,
-            key=f"ep_fps_start_{ep_key}",
+            key=fps_start_key,
             help="Первый отрезок ролика, обычно 24.",
         )
     with fps2:
@@ -318,20 +349,27 @@ def render_picture_timing_controls(episode_dir: Path, ep_key: str, epi_cfg: dict
             "Конечный FPS",
             min_value=1,
             max_value=30,
-            value=int(epi_cfg.get("fps_end", 2) or 2),
             step=1,
-            key=f"ep_fps_end_{ep_key}",
+            key=fps_end_key,
             help="К этому значению fps падает ступеньками.",
         )
     with fps3:
         st.number_input(
-            "Шаг, минуты",
+            "Первый шаг, мин",
+            min_value=0.0,
+            max_value=720.0,
+            step=5.0,
+            key=fps_first_key,
+            help="До этой минуты fps остаётся начальным. 0 — как периодичность ниже.",
+        )
+    with fps4:
+        st.number_input(
+            "Далее каждые, мин",
             min_value=5.0,
             max_value=180.0,
-            value=float(epi_cfg.get("fps_interval_min", 30) or 30),
             step=5.0,
-            key=f"ep_fps_every_{ep_key}",
-            help="Раз в столько минут fps снижается на одну ступень.",
+            key=fps_every_key,
+            help="После первого шага fps снижается на одну ступень раз в столько минут.",
         )
     fields = tail_fields_from_session(ep_key, epi_cfg)
     voice_sec = _voice_seconds(episode_dir, ep_key)
@@ -345,6 +383,7 @@ def render_picture_timing_controls(episode_dir: Path, ep_key: str, epi_cfg: dict
             int(fields["fps_start"]),
             int(fields["fps_end"]),
             float(fields["fps_interval_min"]),
+            float(fields["fps_first_step_min"]),
         )
     )
     floor_pct = int(round(float(fields["dim_min_brightness"]) * 100))
@@ -360,10 +399,11 @@ def render_ambient_tail_controls(episode_dir: Path, channel_slug: str, ep_key: s
     channel_dir = ROOT / "channels" / channel_slug
     epi_cfg = load_episode_config(episode_dir, channel_slug, channel_dir)
     st.markdown("**Эмбиент-хвост после речи**")
+    tail_on_key = f"ep_tail_on_{ep_key}"
+    _seed_widget(tail_on_key, bool(epi_cfg.get("ambient_tail_enabled", False)))
     enabled = st.checkbox(
         "Добавлять эмбиент-хвост после речи",
-        value=bool(epi_cfg.get("ambient_tail_enabled", False)),
-        key=f"ep_tail_on_{ep_key}",
+        key=tail_on_key,
         help="Длинный кусок после конца речи. В final_video он не попадает. Звук под голос выбирается в блоке 4.",
     )
     stored_minutes = float(epi_cfg.get("target_total_minutes", 600) or 0)

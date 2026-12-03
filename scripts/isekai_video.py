@@ -691,7 +691,7 @@ def mux(
 
         video_chain = f"[0:v]{ffmpeg_ass_filter(cards_ass)}[vcard];"
         video_map = "[vcard]"
-        print("Карточки языка: центр кадра, появление 0.8 с, затухание 1.1 с. Видео перекодируется.")
+        print(f"Вшитые субтитры: {cards_ass.name}. Видео перекодируется.")
     if ambient is not None:
         args += ["-stream_loop", "-1", "-i", str(ambient)]
         if lead_ms > 0:
@@ -803,6 +803,7 @@ def build_long_video_stage(plan: LongBuildPlan, story_slice: StorySlice | None =
     fps_start = int(timing["fps_start"])
     fps_end = int(timing["fps_end"])
     fps_every = float(timing["fps_interval_min"])
+    fps_first = float(timing.get("fps_first_step_min", fps_every) or fps_every)
     dim_floor = float(timing.get("dim_min_brightness", 0.50) or 0.50)
     dim_fade = float(timing.get("dim_fade_sec", 90) or 90)
     dim_during = bool(timing.get("dim_during_speech", True))
@@ -874,7 +875,7 @@ def build_long_video_stage(plan: LongBuildPlan, story_slice: StorySlice | None =
     )
     print(
         f"FPS сюжета ({total / 60:.1f} мин): "
-        f"{describe_fps_schedule(total, fps_start, fps_end, fps_every)}"
+        f"{describe_fps_schedule(total, fps_start, fps_end, fps_every, fps_first)}"
     )
 
     ov_durations = {path: probe_duration(path) for path in overlay_paths}
@@ -936,7 +937,7 @@ def build_long_video_stage(plan: LongBuildPlan, story_slice: StorySlice | None =
         start_t = spec["start"] if spec else batch * batch_len
         end_t = min(total, spec["end"] if spec else start_t + batch_len)
         this_len = (spec["end"] - spec["start"]) if spec else batch_len
-        batch_fps = fps_at(start_t, total, fps_start, fps_end, fps_every)
+        batch_fps = fps_at(start_t, total, fps_start, fps_end, fps_every, fps_first)
         brightness = 1.0
         ramp: tuple[float, float, float] | None = None
         paths: list[Path] = []
@@ -1049,14 +1050,14 @@ def build_story_mux_stage(plan: LongBuildPlan, story_slice: StorySlice | None = 
             vid_dur,
             f"video-{story_slice.start_sec:.0f}",
         )
-        from isekai_subtitles import write_target_cards_from_script
+        from isekai_subtitles import burn_subtitles_ass
 
-        cards = write_target_cards_from_script(
+        cards = burn_subtitles_ass(
             episode_dir,
             lead_sec=0.0,
             window_start=story_slice.start_sec,
             window_end=story_slice.start_sec + story_slice.duration_sec,
-            dest=cache / "target_cards_slice.ass",
+            dest=cache / "burned_subtitles_slice.ass",
         )
         mux(
             video_path,
@@ -1077,10 +1078,9 @@ def build_story_mux_stage(plan: LongBuildPlan, story_slice: StorySlice | None = 
     output = cache / STORY_WITH_AUDIO
     vid_dur = probe_duration(video_path)
     ambient, volume = _story_ambient(episode_dir, cache, vid_dur, "video")
-    from isekai_subtitles import ASS_NAME, write_from_script
+    from isekai_subtitles import burn_subtitles_ass
 
-    write_from_script(episode_dir, lead_sec=lead)
-    cards = episode_dir / ASS_NAME
+    cards = burn_subtitles_ass(episode_dir, lead_sec=lead)
     mux(
         video_path,
         plan.voice,
@@ -1089,7 +1089,7 @@ def build_story_mux_stage(plan: LongBuildPlan, story_slice: StorySlice | None = 
         output,
         lead_sec=lead,
         volume=volume,
-        cards_ass=cards if cards.is_file() else None,
+        cards_ass=cards if cards is not None and cards.is_file() else None,
     )
     mark_story_mux_stage(episode_dir)
     final = episode_dir / OUTPUT_NAME
@@ -1127,6 +1127,7 @@ def build_tail_video_stage(plan: LongBuildPlan) -> Path | None:
     fps_start = int(timing["fps_start"])
     fps_end = int(timing["fps_end"])
     fps_every = float(timing["fps_interval_min"])
+    fps_first = float(timing.get("fps_first_step_min", fps_every) or fps_every)
     anim = load_episode_animation(episode_dir)
     overlay_paths = resolve_overlay_paths(anim, episode_dir)
     overlay_opacity = float(anim.get("overlay_opacity", 0.22) or 0.22)
@@ -1160,7 +1161,7 @@ def build_tail_video_stage(plan: LongBuildPlan) -> Path | None:
         f"Хвост видео: {t0 / 60:.1f}–{t1 / 60:.1f} мин, batch {batch_count}, "
         f"затемнение до {int(tail.dim_min_brightness * 100)}%."
     )
-    print(f"FPS хвост: {describe_fps_schedule(t1, fps_start, fps_end, fps_every)}")
+    print(f"FPS хвост: {describe_fps_schedule(t1, fps_start, fps_end, fps_every, fps_first)}")
     for stale in cache.glob("tail_batch_*.mp4"):
         stale.unlink(missing_ok=True)
     ov_schedule = (
@@ -1180,7 +1181,7 @@ def build_tail_video_stage(plan: LongBuildPlan) -> Path | None:
         start_t = spec["start"] if spec else t0 + batch * batch_len
         end_t = min(t1, spec["end"] if spec else start_t + batch_len)
         this_len = (spec["end"] - spec["start"]) if spec else batch_len
-        batch_fps = fps_at(start_t, t1, fps_start, fps_end, fps_every)
+        batch_fps = fps_at(start_t, t1, fps_start, fps_end, fps_every, fps_first)
         b0 = brightness_at(start_t, dim_start, **dim_kw)
         b1 = brightness_at(end_t, dim_start, **dim_kw)
         paths: list[Path] = []

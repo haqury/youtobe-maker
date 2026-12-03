@@ -48,13 +48,14 @@ from niche_advisor import (
     suggest_niches_catalog,
 )
 import channel_settings
+import episode_timing
 import intro_brand
 import playlist_manager
 import studio_ai
 import tail_controls
 from hot_reload import reload_if_changed
 
-for _mod in (channel_settings, intro_brand, playlist_manager, studio_ai, tail_controls):
+for _mod in (episode_timing, channel_settings, intro_brand, playlist_manager, studio_ai, tail_controls):
     reload_if_changed(_mod)
 
 from intro_brand import INTRO_STYLE_CHOICES

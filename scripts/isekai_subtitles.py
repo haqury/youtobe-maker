@@ -3,9 +3,10 @@
 [IMAGE] и [PAUSE] в текст не попадают. Длительность речи — probe уже собранного
 фрагмента (с учётом speed_mult), длительность паузы — probe файла тишины.
 
-Карточки целевого языка (target_cards.ass) — отдельный слой для вжига в кадр:
-только пока звучит фраза изучаемого языка и пауза до следующей реплики.
-По центру: фраза и перевод, с появлением и затуханием.
+Вшитый слой берётся из готового subtitles_bilingual.srt (burned_subtitles.ass),
+а не из длин mp3. Если файла нет — запасной вариант: карточки целевого языка
+(target_cards.ass), только пока звучит фраза изучаемого языка и пауза до
+следующей реплики.
 """
 
 from __future__ import annotations
@@ -21,6 +22,11 @@ from isekai_voice import Step, _take_path, _voices_for
 SRT_NAME = "subtitles_bilingual.srt"
 TRANSCRIPT_NAME = "clean_transcript.txt"
 ASS_NAME = "target_cards.ass"
+BURN_ASS_NAME = "burned_subtitles.ass"
+BURN_WRAP = 68
+_SRT_TIME = re.compile(
+    r"(\d{2}):(\d{2}):(\d{2})[,.](\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2})[,.](\d{3})"
+)
 WRAP_AT = 84
 CARD_TARGET_WRAP = 34
 CARD_GLOSS_WRAP = 46
@@ -349,6 +355,126 @@ def ffmpeg_ass_filter(path: Path) -> str:
     return filt
 
 
+def _srt_clock(hours: str, minutes: str, seconds: str, millis: str) -> float:
+    return int(hours) * 3600 + int(minutes) * 60 + int(seconds) + int(millis) / 1000.0
+
+
+def parse_srt(text: str) -> list[Cue]:
+    """Блоки SRT: номер, таймкод, текст. Пустые и битые блоки пропускаются."""
+    cues: list[Cue] = []
+    normalized = text.replace("\r\n", "\n").replace("\r", "\n").strip()
+    if not normalized:
+        return cues
+    for block in re.split(r"\n\s*\n", normalized):
+        raw_lines = block.split("\n")
+        time_idx = next((i for i, line in enumerate(raw_lines) if _SRT_TIME.search(line)), None)
+        if time_idx is None:
+            continue
+        match = _SRT_TIME.search(raw_lines[time_idx])
+        if match is None:
+            continue
+        start = _srt_clock(*match.group(1, 2, 3, 4))
+        end = _srt_clock(*match.group(5, 6, 7, 8))
+        body = "\n".join(line.strip() for line in raw_lines[time_idx + 1 :]).strip()
+        if not body or end - start < 0.05:
+            continue
+        cues.append(Cue(start, end, body))
+    return cues
+
+
+def place_cues(
+    cues: list[Cue],
+    *,
+    lead_sec: float = 0.0,
+    window_start: float | None = None,
+    window_end: float | None = None,
+) -> list[Cue]:
+    """Сдвиг на интро и обрезка под окно превью. Время на таймлайне видео."""
+    lead = max(0.0, float(lead_sec))
+    origin = 0.0 if window_start is None else float(window_start)
+    stop = float("inf") if window_end is None else float(window_end)
+    placed: list[Cue] = []
+    for cue in cues:
+        if cue.end <= origin or cue.start >= stop:
+            continue
+        left = max(cue.start, origin) - origin + lead
+        right = min(cue.end, stop) - origin + lead
+        if right - left < 0.05:
+            continue
+        placed.append(Cue(left, right, cue.text))
+    return placed
+
+
+def render_burn_ass(cues: list[Cue], *, font_name: str | None = None) -> str:
+    """Нижние вшитые субтитры. Длинная реплика остаётся читаемой, не карточкой по центру."""
+    family = font_name or card_font()
+    header = "\n".join(
+        [
+            "[Script Info]",
+            "ScriptType: v4.00+",
+            f"PlayResX: {PLAY_RES_X}",
+            f"PlayResY: {PLAY_RES_Y}",
+            "WrapStyle: 2",
+            "ScaledBorderAndShadow: yes",
+            "",
+            "[V4+ Styles]",
+            (
+                "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, "
+                "OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, "
+                "ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
+                "Alignment, MarginL, MarginR, MarginV, Encoding"
+            ),
+            (
+                f"Style: Burn,{family},30,&H00F4F7F8,&H000000FF,&H00101010,&H64000000,"
+                "0,0,0,0,100,100,0,0,1,2,1,2,90,90,42,1"
+            ),
+            "",
+            "[Events]",
+            "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+        ]
+    )
+    lines = [header]
+    for cue in cues:
+        body = cue.text if "\n" in cue.text else wrap_subtitle(cue.text, BURN_WRAP)
+        text = r"\N".join(ass_escape(line) for line in body.split("\n") if line.strip())
+        if not text:
+            continue
+        lines.append(
+            "Dialogue: 0,"
+            f"{ass_timestamp(cue.start)},{ass_timestamp(cue.end)},"
+            f"Burn,,0,0,0,,{{\\q2}}{text}"
+        )
+    return "\n".join(lines) + "\n"
+
+
+def write_burn_ass_from_srt(
+    episode_dir: Path,
+    *,
+    lead_sec: float = 0.0,
+    window_start: float | None = None,
+    window_end: float | None = None,
+    dest: Path | None = None,
+) -> Path | None:
+    """Вшитый ASS из subtitles_bilingual.srt. Файл srt не перезаписывается."""
+    srt_path = episode_dir / SRT_NAME
+    if not srt_path.is_file() or srt_path.stat().st_size <= 0:
+        return None
+    cues = place_cues(
+        parse_srt(srt_path.read_text(encoding="utf-8-sig")),
+        lead_sec=lead_sec,
+        window_start=window_start,
+        window_end=window_end,
+    )
+    path = dest or (episode_dir / BURN_ASS_NAME)
+    if not cues:
+        path.unlink(missing_ok=True)
+        return None
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(render_burn_ass(cues), encoding="utf-8")
+    print(f"Вшитые субтитры: {len(cues)} реплик из {srt_path.name} -> {path.name}")
+    return path
+
+
 def write_target_cards(
     episode_dir: Path,
     plan: list[Step],
@@ -406,6 +532,41 @@ def write_target_cards_from_script(
         window_end=window_end,
         dest=dest,
     )
+
+
+def burn_subtitles_ass(
+    episode_dir: Path,
+    *,
+    lead_sec: float = 0.0,
+    window_start: float | None = None,
+    window_end: float | None = None,
+    dest: Path | None = None,
+) -> Path | None:
+    """Слой для вжига. Готовый srt важнее карточек, собранных по длительности mp3."""
+    srt_path = episode_dir / SRT_NAME
+    if srt_path.is_file() and srt_path.stat().st_size > 0:
+        return write_burn_ass_from_srt(
+            episode_dir,
+            lead_sec=lead_sec,
+            window_start=window_start,
+            window_end=window_end,
+            dest=dest or (episode_dir / BURN_ASS_NAME),
+        )
+    if window_start is not None or dest is not None:
+        return write_target_cards_from_script(
+            episode_dir,
+            lead_sec=lead_sec,
+            window_start=window_start,
+            window_end=window_end,
+            dest=dest,
+        )
+    written = write_from_script(episode_dir, lead_sec=lead_sec)
+    if written is None:
+        return None
+    cards = episode_dir / ASS_NAME
+    if cards.is_file() and cards.stat().st_size > 0:
+        return cards
+    return None
 
 
 def render_srt(cues: list[Cue]) -> str:

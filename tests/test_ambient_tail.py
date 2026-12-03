@@ -100,6 +100,11 @@ def test_fps_steps_down_to_end() -> None:
     text = describe_fps_schedule(total, 24, 2, 30)
     assert "24 fps" in text
     assert "2 fps" in text
+    assert fps_at(50 * 60, total, 24, 2, 30, 60) == 24
+    assert fps_at(60 * 60, total, 24, 2, 30, 60) < 24
+    assert fps_at(total - 1, total, 24, 2, 30, 60) == 2
+    held = describe_fps_schedule(total, 24, 2, 30, 60)
+    assert held.startswith("0–60 мин: 24 fps")
 
 
 def test_ken_burns_variant_zero_matches_old_zoom() -> None:
