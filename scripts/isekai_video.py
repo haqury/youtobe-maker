@@ -421,6 +421,49 @@ def ken_burns_vf(variant: int = 0, fps: int = FPS) -> str:
     )
 
 
+def motion_video_for(image: Path) -> Path | None:
+    """Готовый ролик кадра: images/01.mp4 рядом с 01.jpg. Кэш сборки сюда не входит."""
+    folder = image.parent
+    stem = image.stem
+    for suffix in (".mp4", ".webm"):
+        candidate = folder / f"{stem}{suffix}"
+        if not candidate.is_file() or candidate.stat().st_size <= 0:
+            continue
+        try:
+            if candidate.resolve() == image.resolve():
+                continue
+        except OSError:
+            continue
+        return candidate
+    return None
+
+
+def encode_motion_clip(video: Path, output: Path, fps: int = FPS) -> bool:
+    """Тот же слот, что у картинки (12 с): короткий ролик повторяется, без Ken Burns."""
+    fps = max(1, int(fps))
+    if output.is_file() and output.stat().st_size > 0 and output.stat().st_mtime >= video.stat().st_mtime:
+        return False
+    vf = (
+        f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
+        f"crop={WIDTH}:{HEIGHT},fps={fps},format=yuv420p"
+    )
+    tmp = output.with_suffix(".tmp.mp4")
+    proc = _run(
+        [
+            "-stream_loop", "-1", "-i", str(video),
+            "-t", str(CLIP_SEC),
+            "-vf", vf, "-an",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+            "-pix_fmt", "yuv420p", "-r", str(fps), "-threads", "2", str(tmp),
+        ]
+    )
+    if proc.returncode != 0:
+        tmp.unlink(missing_ok=True)
+        _require(proc, f"анимация {video.name}")
+    tmp.replace(output)
+    return True
+
+
 def encode_image_clip(image: Path, output: Path, variant: int = 0, fps: int = FPS) -> bool:
     """Один раз на кадр: Ken Burns, 12 с. True = пересобрано."""
     fps = max(1, int(fps))
@@ -730,6 +773,13 @@ def mux(
     _require(_run(args), "mux")
 
 
+def _motion_cache_path(cache: Path, image: Path, fps: int = FPS) -> Path:
+    fps = max(1, int(fps))
+    if fps == FPS:
+        return cache / f"{image.stem}_loop.mp4"
+    return cache / f"{image.stem}_f{fps}_loop.mp4"
+
+
 def _clip_cache_path(cache: Path, image: Path, variant: int, fps: int = FPS) -> Path:
     fps = max(1, int(fps))
     tag = "rgb"
@@ -743,6 +793,13 @@ def _clip_cache_path(cache: Path, image: Path, variant: int, fps: int = FPS) -> 
 
 
 def _ensure_clip(cache: Path, image: Path, variant: int, fps: int = FPS) -> Path:
+    motion = motion_video_for(image)
+    if motion is not None:
+        clip = _motion_cache_path(cache, image, fps)
+        rebuilt = encode_motion_clip(motion, clip, fps)
+        if rebuilt:
+            print(f"Клип {clip.name}: повтор анимации {motion.name} на {CLIP_SEC:.0f} с")
+        return clip
     clip = _clip_cache_path(cache, image, variant, fps)
     rebuilt = encode_image_clip(image, clip, variant, fps)
     if rebuilt:
@@ -782,6 +839,13 @@ def build_long_video_stage(plan: LongBuildPlan, story_slice: StorySlice | None =
     images = list_still_images(image_dir)
     if not images:
         raise FileNotFoundError(f"В {image_dir} нет png, jpg или webp.")
+    motions = [image for image in images if motion_video_for(image) is not None]
+    if motions:
+        names = ", ".join(image.stem for image in motions)
+        print(
+            f"Анимации {len(motions)}/{len(images)} ({names}): "
+            f"ролик повторяется {CLIP_SEC:.0f} с вместо Ken Burns, оверлеи те же."
+        )
 
     cache = episode_dir / CACHE_NAME
     cache.mkdir(exist_ok=True)

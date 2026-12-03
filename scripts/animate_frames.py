@@ -20,13 +20,15 @@ from comfyui_client import (
     build_workflow_prompt,
     comfyui_base_url,
     is_comfyui_online,
+    load_motion_script,
+    loop_prompt,
     motion_prompt_suffix,
     run_i2v_and_download,
     workflow_meta,
 )
 from episode_review import load_review, normalize_animate_frames
 from generate_images import extract_prompts
-from i2v_settings import estimate_total_label, normalize_i2v_settings
+from i2v_settings import cheap_loop_override, estimate_total_label, normalize_i2v_settings, snap_ltx_frames
 from job_progress import emit_progress
 from stdio_utf8 import configure_utf8_stdio
 
@@ -142,6 +144,26 @@ def main(argv: list[str] | None = None) -> int:
         or float(review_i2v.get("timeout_sec"))
         or float(os.getenv("COMFYUI_I2V_TIMEOUT", "10800"))
     )
+    motion_path = episode_dir / "motion_prompts.md"
+    motions, motion_negative = load_motion_script(motion_path)
+    cheap = cheap_loop_override(
+        motion_file=bool(motions),
+        preset=str(review_i2v.get("preset") or "balance"),
+        cli_width=args.width,
+        cli_frames=args.frames,
+        cli_steps=args.steps,
+    )
+    if cheap is not None:
+        width = cheap["width"]
+        height = cheap["height"]
+        num_frames = cheap["num_frames"]
+        steps = cheap["steps"]
+        print(
+            "Короткий цикл по motion_prompts.md: "
+            f"{width}×{height}, {num_frames} кадров, {steps} шагов. "
+            "Последний кадр закреплён той же картинкой."
+        )
+    num_frames = snap_ltx_frames(num_frames)
 
     images_dir = episode_dir / "images"
     if not images_dir.is_dir():
@@ -190,8 +212,14 @@ def main(argv: list[str] | None = None) -> int:
             return 1
 
         index = int(stem)
-        base_prompt = prompt_for_stem(prompts, index)
-        full_prompt = f"{base_prompt}, {motion_prompt_suffix()}"
+        if stem in motions:
+            full_prompt = loop_prompt(motions[stem])
+            print(f"Кадр {stem}: motion_prompts.md")
+        else:
+            base_prompt = prompt_for_stem(prompts, index)
+            full_prompt = loop_prompt(f"{base_prompt}, {motion_prompt_suffix()}")
+            if motions:
+                print(f"Кадр {stem}: в motion_prompts.md нет строки, беру visual_prompts.md")
         workflow = build_workflow_prompt(
             workflow_path,
             image_name=uploaded_name,
@@ -204,6 +232,7 @@ def main(argv: list[str] | None = None) -> int:
             steps=steps,
             cfg=cfg,
             strength=strength,
+            negative=motion_negative,
         )
         dest = images_dir / f"{stem}.mp4"
         try:

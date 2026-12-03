@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "description": "LTX-Video 2B I2V (Checkpoint + отдельный T5 CLIP, как в ComfyUI examples).",
+    "description": "LTX-Video 2B I2V. Та же картинка на первом и последнем кадре (LTXVAddGuide, frame_idx -1).",
     "output_node_ids": ["12"],
     "defaults": {
       "width": 768,
@@ -43,7 +43,7 @@
   "5": {
     "class_type": "CLIPTextEncode",
     "inputs": {
-      "text": "blurry, low quality, text, watermark, flicker, jitter, distorted",
+      "text": "{{NEGATIVE}}",
       "clip": ["2", 0]
     }
   },
@@ -61,11 +61,23 @@
       "strength": {{STRENGTH}}
     }
   },
-  "7": {
-    "class_type": "LTXVConditioning",
+  "13": {
+    "class_type": "LTXVAddGuide",
     "inputs": {
       "positive": ["6", 0],
       "negative": ["6", 1],
+      "vae": ["1", 2],
+      "latent": ["6", 2],
+      "image": ["3", 0],
+      "frame_idx": -1,
+      "strength": 1.0
+    }
+  },
+  "7": {
+    "class_type": "LTXVConditioning",
+    "inputs": {
+      "positive": ["13", 0],
+      "negative": ["13", 1],
       "frame_rate": 24.0
     }
   },
@@ -77,7 +89,7 @@
       "base_shift": 0.95,
       "stretch": true,
       "terminal": 0.1,
-      "latent": ["6", 2]
+      "latent": ["13", 2]
     }
   },
   "9": {
@@ -97,7 +109,7 @@
       "negative": ["7", 1],
       "sampler": ["9", 0],
       "sigmas": ["8", 0],
-      "latent_image": ["6", 2]
+      "latent_image": ["13", 2]
     }
   },
   "11": {

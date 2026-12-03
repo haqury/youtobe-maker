@@ -161,6 +161,7 @@ def frame_clip(
     anim: dict,
 ) -> VideoClip:
     if path.suffix.lower() in VIDEO_SUFFIXES and is_usable_video(path):
+        print(f"Анимация {path.name}: повтор на {duration:.1f} с, оверлей как у кадров.")
         source = VideoFileClip(str(path)).without_audio()
         clip = source
         if clip.duration is None or clip.duration <= 0:

@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 I2V_PRESETS: dict[str, dict[str, int | float]] = {
+    "loop": {"width": 512, "height": 288, "num_frames": 17, "steps": 12, "cfg": 3.0, "strength": 0.92},
     "fast": {"width": 512, "height": 288, "num_frames": 17, "steps": 15, "cfg": 3.0, "strength": 0.9},
     "balance": {"width": 768, "height": 432, "num_frames": 49, "steps": 20, "cfg": 3.0, "strength": 0.92},
     "quality": {"width": 768, "height": 432, "num_frames": 73, "steps": 25, "cfg": 3.0, "strength": 0.95},
@@ -82,6 +83,37 @@ def normalize_i2v_settings(raw: object | None) -> dict[str, Any]:
 
 def apply_preset(preset: str) -> dict[str, int | float]:
     return dict(I2V_PRESETS.get(preset, I2V_PRESETS["balance"]))
+
+
+def snap_ltx_frames(count: int) -> int:
+    """LTX принимает длину 8×n+1. Минимум 9 кадров."""
+    count = max(9, int(count))
+    groups = max(1, round((count - 1) / 8))
+    return 8 * groups + 1
+
+
+def cheap_loop_override(
+    *,
+    motion_file: bool,
+    preset: str,
+    cli_width: int,
+    cli_frames: int,
+    cli_steps: int,
+) -> dict[str, int] | None:
+    """motion_prompts.md и пресет по умолчанию: короткий цикл, без явных флагов CLI."""
+    if not motion_file:
+        return None
+    if cli_width or cli_frames or cli_steps:
+        return None
+    if str(preset or "balance").strip().lower() not in {"", "balance", "loop"}:
+        return None
+    loop = I2V_PRESETS["loop"]
+    return {
+        "width": int(loop["width"]),
+        "height": int(loop["height"]),
+        "num_frames": int(loop["num_frames"]),
+        "steps": int(loop["steps"]),
+    }
 
 
 def detect_comfy_cpu_mode() -> bool:

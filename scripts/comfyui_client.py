@@ -67,6 +67,10 @@ def workflow_meta(path: Path) -> dict[str, Any]:
             return {}
 
 
+DEFAULT_NEGATIVE = "blurry, low quality, text, watermark, flicker, jitter, distorted"
+LOOP_CLAUSE = "Seamless loop, the last frame matches the first frame exactly."
+
+
 def build_workflow_prompt(
     template_path: Path,
     *,
@@ -80,9 +84,11 @@ def build_workflow_prompt(
     steps: int = 20,
     cfg: float = 3.0,
     strength: float | None = None,
+    negative: str = "",
 ) -> dict[str, Any]:
     raw = template_path.read_text(encoding="utf-8-sig")
     prompt_escaped = json.dumps(prompt, ensure_ascii=False)[1:-1]
+    negative_escaped = json.dumps(negative.strip() or DEFAULT_NEGATIVE, ensure_ascii=False)[1:-1]
     meta = {}
     try:
         meta = json.loads(raw).get("_meta", {})
@@ -117,6 +123,7 @@ def build_workflow_prompt(
         "STEPS": str(steps),
         "CFG": str(cfg),
         "STRENGTH": str(strength),
+        "NEGATIVE": negative_escaped,
     }
     for key, value in replacements.items():
         raw = raw.replace(f"{{{{{key}}}}}", value)
@@ -338,3 +345,34 @@ def run_i2v_and_download(
 
 def motion_prompt_suffix() -> str:
     return "slow subtle cinematic motion, gentle breathing light, calm atmosphere"
+
+
+def load_motion_script(path: Path) -> tuple[dict[str, str], str]:
+    """MOTION [01]: текст и одна строка NEGATIVE: из motion_prompts.md."""
+    import re
+
+    motions: dict[str, str] = {}
+    negative = ""
+    if not path.is_file():
+        return motions, negative
+    motion_re = re.compile(r"^MOTION\s*\[(\d+)\]:\s*(.+)$", re.IGNORECASE)
+    negative_re = re.compile(r"^NEGATIVE:\s*(.+)$", re.IGNORECASE)
+    for raw in path.read_text(encoding="utf-8-sig").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        found = motion_re.match(line)
+        if found:
+            motions[found.group(1).zfill(2)] = found.group(2).strip()
+            continue
+        neg = negative_re.match(line)
+        if neg:
+            negative = neg.group(1).strip()
+    return motions, negative
+
+
+def loop_prompt(motion: str) -> str:
+    text = " ".join(motion.split())
+    if "last frame" in text.lower():
+        return text
+    return f"{text} {LOOP_CLAUSE}"

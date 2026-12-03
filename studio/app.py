@@ -837,7 +837,11 @@ def render_animate_i2v_panel(
         )
 
         if method == "ffmpeg_25d":
-            st.caption("Быстрый Ken Burns, «живой» свет и оверлей — при сборке **final_video.mp4**.")
+            st.caption(
+                "Ken Burns, живой свет и оверлей — при сборке **final_video.mp4**. "
+                "Если у кадра уже есть `NN.mp4`, сборка повторяет этот ролик вместо зума "
+                "и кладёт оверлеи поверх."
+            )
             ken = st.checkbox(
                 "5 траекторий движения камеры (Pan & Zoom)",
                 value=bool(anim.get("enable_ken_burns", True)),
@@ -935,6 +939,29 @@ def render_animate_i2v_panel(
                 epi_save = load_episode_config(episode_dir, channel_slug, channel_dir)
                 persist_episode_config_before_job(episode_dir, ep_key, epi_save)
                 launch_background_job("build_video", episode_dir, "build_sleep_video.py")
+            if st.button(
+                "🎬 Собрать видео 2.5D с анимациями",
+                key=f"ffmpeg_build_anim_{ep_key}",
+                use_container_width=True,
+                help="Сначала ComfyUI по кадрам с пометкой 🎞️, затем сборка 2.5D.",
+            ):
+                bundle = normalize_animation_settings(
+                    {
+                        "animation_mode": "ffmpeg_25d",
+                        "enable_ken_burns": ken,
+                        "enable_breathing_light": breathe,
+                        "overlay_files": ov_picks,
+                        "overlay_opacity": opacity,
+                        "overlay_random_mix": ov_random_mix,
+                        "overlay_max_layers": ov_max_layers,
+                        "overlay_variants": ov_variants,
+                    }
+                )
+                save_episode_animation(episode_dir, bundle)
+                _save_motion_preset(episode_dir, ep_key)
+                epi_save = load_episode_config(episode_dir, channel_slug, channel_dir)
+                persist_episode_config_before_job(episode_dir, ep_key, epi_save)
+                launch_background_job("build_video", episode_dir, "build_25d_with_animations.py")
         elif method == "remotion":
             r_status = node_status()
             if r_status["ready"]:
@@ -1008,6 +1035,87 @@ def render_animate_i2v_panel(
                 epi_save = load_episode_config(episode_dir, channel_slug, channel_dir)
                 persist_episode_config_before_job(episode_dir, ep_key, epi_save)
                 launch_background_job("build_video", episode_dir, "build_remotion_video.py")
+
+def _motion_preset_key(ep_key: str) -> str:
+    return f"motion_preset_{ep_key}"
+
+
+def _save_motion_preset(episode_dir: Path, ep_key: str) -> None:
+    from i2v_settings import normalize_i2v_settings
+
+    review = load_review(episode_dir)
+    current = normalize_i2v_settings(review.get("animate_i2v"))
+    preset = str(st.session_state.get(_motion_preset_key(ep_key), current.get("preset", "balance")))
+    current["preset"] = preset
+    review["animate_i2v"] = normalize_i2v_settings(current)
+    save_review(episode_dir, review)
+
+
+def render_frame_motion_controls(episode_dir: Path, ep_key: str, launch_job) -> None:
+    """Блок 3: отметить кадры 🎞️, оживить в ComfyUI, либо сразу собрать 2.5D."""
+    from studio.animation_session import persist_animation_from_session
+
+    review = load_review(episode_dir)
+    stems = normalize_animate_frames(review.get("animate_frames"))
+    images_dir = episode_dir / "images"
+    ready: list[str] = []
+    if images_dir.is_dir():
+        for path in sorted(images_dir.iterdir()):
+            if path.suffix.lower() in {".mp4", ".webm"} and path.is_file() and path.stat().st_size > 0:
+                ready.append(path.stem)
+    saved_preset = "loop" if (episode_dir / "motion_prompts.md").is_file() else "balance"
+    raw_i2v = review.get("animate_i2v")
+    if isinstance(raw_i2v, dict) and raw_i2v.get("preset") not in {None, "", "balance"}:
+        saved_preset = str(raw_i2v.get("preset"))
+    preset_labels = {
+        "loop": "Короткий цикл (512×288, 17 кадров)",
+        "fast": "Быстрый тест (512×288, 15 шагов)",
+        "balance": "Баланс (768×432, ~2 с)",
+        "quality": "Качество (дольше, больше кадров)",
+    }
+    st.markdown("**Оживление кадров**")
+    st.caption(
+        "В сетке кнопка 🎞️ отмечает кадр. ComfyUI сохраняет `images/NN.mp4`. "
+        "Сборка видео и «Собрать видео 2.5D» повторяют этот ролик вместо Ken Burns "
+        "и накладывают оверлеи из блока 4. "
+        "Если в папке есть `motion_prompts.md`, в ComfyUI уходит его текст, "
+        "а последний кадр закрепляется той же картинкой."
+    )
+    st.caption(
+        "К оживлению: "
+        + (", ".join(stems) if stems else "нет")
+        + ". Уже есть ролик: "
+        + (", ".join(ready) if ready else "нет")
+        + "."
+    )
+    render_comfyui_controls(f"frames_{ep_key}")
+    preset_key = _motion_preset_key(ep_key)
+    if preset_key not in st.session_state:
+        st.session_state[preset_key] = saved_preset if saved_preset in preset_labels else "balance"
+    st.selectbox(
+        "Пресет ComfyUI",
+        options=list(preset_labels),
+        format_func=lambda code: preset_labels[code],
+        key=preset_key,
+    )
+    col_anim, col_build = st.columns(2)
+    if col_anim.button(
+        "🎞️ Оживить отмеченные кадры",
+        key=f"motion_only_{ep_key}",
+        use_container_width=True,
+    ):
+        _save_motion_preset(episode_dir, ep_key)
+        launch_job("generation", episode_dir, "animate_frames.py")
+    if col_build.button(
+        "🎬 Собрать видео 2.5D с анимациями",
+        key=f"motion_then_video_{ep_key}",
+        use_container_width=True,
+        help="Сначала ComfyUI по отмеченным кадрам, затем сборка 2.5D.",
+    ):
+        _save_motion_preset(episode_dir, ep_key)
+        persist_animation_from_session(episode_dir, ep_key)
+        launch_job("build_video", episode_dir, "build_25d_with_animations.py")
+
 
 def render_comfyui_controls(key_prefix: str) -> None:
     """Блок запуска ComfyUI из Streamlit."""
@@ -3431,7 +3539,8 @@ def page_studio(channel_slug: str) -> None:
         if c3.button("🎨 Обновить обложку", key=f"thumb_{ep_key}"):
             launch_background_job("generation", episode_dir, "generate_thumbnail.py")
         with c4:
-            st.caption("Оживление / сборка — блок **4**")
+            st.caption("Оверлеи и Ken Burns — блок **4**")
+        render_frame_motion_controls(episode_dir, ep_key, launch_background_job)
 
     frame_stems = frame_stem_options
     staged_build = episode_staged_video_build(episode_dir)
