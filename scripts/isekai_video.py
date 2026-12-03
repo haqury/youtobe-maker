@@ -828,11 +828,15 @@ def build_long_video_stage(plan: LongBuildPlan, story_slice: StorySlice | None =
     overlay_random_mix = bool(anim.get("overlay_random_mix", True))
     overlay_max_layers = int(anim.get("overlay_max_layers", 3) or 3)
     overlay_variants_count = int(anim.get("overlay_variants", 12) or 12)
-    from intro_brand import attach_intro, prepare_intro_clip
+    from intro_brand import ATTACH_INTRO_TO_VIDEO, attach_intro, prepare_intro_clip
     from channel_settings import resolve_episode_branding, resolve_intro_source
 
     branding = resolve_episode_branding(episode_dir)
-    intro_source = resolve_intro_source(episode_dir) if branding.get("use_intro") else None
+    intro_source = (
+        resolve_intro_source(episode_dir)
+        if ATTACH_INTRO_TO_VIDEO and branding.get("use_intro")
+        else None
+    )
     intro_ready: tuple[Path, float] | None = None
     intro_head: float | None = None
     if story_slice is not None:
@@ -842,6 +846,8 @@ def build_long_video_stage(plan: LongBuildPlan, story_slice: StorySlice | None =
         )
     if story_slice is not None:
         pass
+    elif not ATTACH_INTRO_TO_VIDEO:
+        print("Интро в ролик не вклеивается.")
     elif branding.get("use_intro") and intro_source is None:
         print("Интро включено, но intro.mp4 не найден — сборка без интро.")
     elif intro_source is not None:

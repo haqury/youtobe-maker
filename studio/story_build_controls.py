@@ -84,8 +84,8 @@ def render_story_build_block(
     st.markdown("**Сюжет (вся озвучка) → final_video.mp4**")
     st.caption(
         f"Длина речи **≈{plan.duration / 60:.1f} мин**. Фон под голос — выбор выше. "
-        "Хвост после речи в ролик не добавляется. "
-        "Интро — на **①** (если включено). **①** картинка, **②** voiceover и фон → `final_video.mp4`."
+        "Хвост после речи и интро в ролик не добавляются. "
+        "**①** картинка, **②** voiceover и фон → `final_video.mp4`."
     )
     from studio_ai import load_episode_config
     from tail_controls import render_picture_timing_controls

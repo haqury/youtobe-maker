@@ -28,7 +28,7 @@ from channel_settings import (
     resolve_episode_branding,
     resolve_intro_source,
 )
-from intro_brand import prepare_intro_clip
+from intro_brand import ATTACH_INTRO_TO_VIDEO, prepare_intro_clip
 
 from moviepy.audio.AudioClip import CompositeAudioClip
 from moviepy.audio.fx.AudioFadeIn import AudioFadeIn
@@ -417,7 +417,7 @@ def assemble_branded_timeline(
     crossfade = float(branding.get("crossfade_sec", CROSSFADE_SECONDS))
     parts: list[VideoClip] = []
     intro_len = 0.0
-    if branding.get("use_intro"):
+    if ATTACH_INTRO_TO_VIDEO and branding.get("use_intro"):
         intro_path = resolve_intro_source(episode_dir)
         if intro_path is not None:
             prepared = prepare_intro_clip(
@@ -434,6 +434,8 @@ def assemble_branded_timeline(
             print(f"Интро: {prepared.name} ({intro_len:.1f} с)")
         else:
             print("Интро включено, но intro.mp4 не найден — сборка без интро.")
+    elif branding.get("use_intro"):
+        print("Интро в ролик не вклеивается.")
     if branding.get("use_watermark"):
         wm_path = brand_asset_path(channel_dir, "watermark")
         if wm_path.is_file():

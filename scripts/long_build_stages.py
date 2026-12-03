@@ -24,10 +24,18 @@ def cache_dir(episode_dir: Path) -> Path:
 
 def video_for_mux(episode_dir: Path) -> Path | None:
     cache = cache_dir(episode_dir)
+    plain = cache / VIDEO_ALL
     with_intro = cache / VIDEO_WITH_INTRO
+    from intro_brand import ATTACH_INTRO_TO_VIDEO
+
+    if not ATTACH_INTRO_TO_VIDEO:
+        if plain.is_file() and plain.stat().st_size > 0:
+            return plain
+        if with_intro.is_file() and with_intro.stat().st_size > 0:
+            return with_intro
+        return None
     if with_intro.is_file() and with_intro.stat().st_size > 0:
         return with_intro
-    plain = cache / VIDEO_ALL
     if plain.is_file() and plain.stat().st_size > 0:
         return plain
     return None

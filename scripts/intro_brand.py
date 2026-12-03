@@ -16,6 +16,9 @@ from channel_settings import (
     resolve_intro_source,
 )
 
+# Пока выключено: сборка не вклеивает intro.mp4 и не сдвигает речь.
+ATTACH_INTRO_TO_VIDEO = False
+
 ZOOM = 1.084
 PICTURE_FADE_SEC = 0.8
 TEXT_OPACITY = 0.8
