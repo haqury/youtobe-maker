@@ -1,6 +1,9 @@
 .env
 logs/
 
+# Локальная шара: файлы только на этом ПК, по сети отдаёт scripts/serve_lan_share.py
+lan_share/
+
 # Python
 __pycache__/
 *.py[cod]
