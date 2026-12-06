@@ -54,7 +54,7 @@ CROSSFADE_SECONDS = 1.5
 AMBIENT_VOLUME = 0.08
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp"}
 VIDEO_SUFFIXES = {".mp4", ".webm"}
-FRAME_STEM_RE = re.compile(r"^(\d{2})")
+FRAME_STEM_RE = re.compile(r"^(\d{2}(?:\.\d+)?)")
 MIN_VIDEO_BYTES = 4096
 
 

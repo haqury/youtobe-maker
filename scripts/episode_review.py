@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 REVIEW_NAME = "review.json"
-STEM_RE = re.compile(r"^(\d{2})")
+STEM_RE = re.compile(r"^(\d{2}(?:\.\d+)?)")
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
 DEFAULT_ANIMATE_FRAMES = ("01", "02", "03")
 

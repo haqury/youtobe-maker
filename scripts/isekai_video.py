@@ -9,7 +9,6 @@ from __future__ import annotations
 import json
 import math
 import random
-import re
 import shutil
 import subprocess
 import sys
@@ -34,6 +33,7 @@ from ambient_tail import (
     tail_seconds,
     video_ambient_bed,
 )
+from image_ids import fade_seconds, image_id_from_path, normalize_image_id
 from job_progress import emit_progress
 from long_build_stages import (
     AMBIENT_BED,
@@ -50,12 +50,12 @@ AMBIENT_DIR = ROOT / "assets" / "ambient"
 OUTPUT_NAME = "final_video.mp4"
 CACHE_NAME = ".video_cache"
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp"}  # как в build_sleep_video
-FRAME_STEM_RE = re.compile(r"^(\d{2})")
 LONG_THRESHOLD_SEC = 40 * 60
 WIDTH, HEIGHT, FPS = 1280, 720, 24
 CLIP_SEC = 12
 ZOOM_END = 1.07
 XFADE_SEC = 0.5
+STEP_FADE_SEC = 0.45
 IMAGE_FADE_SEC = 1.5
 BATCH_SIZE = 6
 AMBIENT_VOLUME = 0.08
@@ -229,25 +229,38 @@ def list_still_images(folder: Path) -> list[Path]:
     for path in sorted(folder.iterdir()):
         if not path.is_file() or path.suffix.lower() not in IMAGE_SUFFIXES:
             continue
-        match = FRAME_STEM_RE.match(path.name)
-        if match:
-            by_stem.setdefault(match.group(1), path)
-    return [by_stem[key] for key in sorted(by_stem)]
+        image_id = image_id_from_path(path)
+        if image_id:
+            by_stem.setdefault(image_id, path)
+    return [by_stem[key] for key in sorted(by_stem, key=_image_sort_key)]
+
+
+def _image_sort_key(image_id: str) -> tuple[int, int]:
+    whole, _, frac = image_id.partition(".")
+    return (int(whole), int(frac) if frac else -1)
 
 
 def _stem_index(images: list[Path], stem: str) -> int | None:
-    key = f"{int(stem):02d}"
+    key = normalize_image_id(stem)
     for index, path in enumerate(images):
-        match = FRAME_STEM_RE.match(path.name)
-        if match and match.group(1) == key:
+        if image_id_from_path(path) == key:
             return index
     return None
+
+
+def _fade_between(images: list[Path] | None, prev_index: int, next_index: int) -> float:
+    if images is None or prev_index == next_index:
+        return IMAGE_FADE_SEC if prev_index != next_index else XFADE_SEC
+    prev_id = image_id_from_path(images[prev_index]) or ""
+    next_id = image_id_from_path(images[next_index]) or ""
+    return fade_seconds(prev_id, next_id, whole=IMAGE_FADE_SEC, step=STEP_FADE_SEC, same=XFADE_SEC)
 
 
 def plan_fade_batches(
     t0: float,
     t1: float,
     image_at,
+    images: list[Path] | None = None,
 ) -> list[dict]:
     """Клипы 12 с. На смене кадра растворение IMAGE_FADE_SEC, иначе короткий xfade.
 
@@ -280,6 +293,16 @@ def plan_fade_batches(
                     fade = XFADE_SEC
                     nxt = short_at
                     img = img_short
+                elif images is not None:
+                    wanted = _fade_between(images, imgs[-1], img)
+                    if abs(wanted - fade) > 0.05:
+                        fade = wanted
+                        nxt = prev + CLIP_SEC - fade
+                        img = int(image_at(min(max(nxt, prev + 0.2), t1 - 0.01)))
+                        if img == imgs[-1]:
+                            fade = XFADE_SEC
+                            nxt = short_at
+                            img = img_short
             else:
                 fade = XFADE_SEC
                 nxt = short_at
@@ -297,8 +320,8 @@ def plan_fade_batches(
                 pending = int(image_at(min(pending_at, t1 - 0.01)))
                 if pending != imgs[-1] and len(starts) >= 2:
                     imgs[-1] = pending
-                    fades[-1] = IMAGE_FADE_SEC
-                    starts[-1] = starts[-2] + CLIP_SEC - IMAGE_FADE_SEC
+                    fades[-1] = _fade_between(images, imgs[-2], pending)
+                    starts[-1] = starts[-2] + CLIP_SEC - fades[-1]
         dur = len(imgs) * CLIP_SEC - sum(fades)
         if dur <= 0.2:
             break
@@ -320,9 +343,9 @@ def image_at_from_schedule(images: list[Path], switches: list[tuple[float, str]]
         return None
     by_stem: dict[str, int] = {}
     for index, path in enumerate(images):
-        match = FRAME_STEM_RE.match(path.name)
-        if match:
-            by_stem[match.group(1)] = index
+        image_id = image_id_from_path(path)
+        if image_id:
+            by_stem[image_id] = index
     missing: set[str] = set()
 
     def image_at(t: float) -> int:
@@ -332,7 +355,7 @@ def image_at_from_schedule(images: list[Path], switches: list[tuple[float, str]]
                 stem = image_id
             else:
                 break
-        key = f"{int(stem):02d}"
+        key = normalize_image_id(str(stem))
         found = by_stem.get(key)
         if found is None:
             if key not in missing:
@@ -971,7 +994,7 @@ def build_long_video_stage(plan: LongBuildPlan, story_slice: StorySlice | None =
     from isekai_story_blocks import image_switch_schedule
 
     image_at = image_at_from_schedule(images, image_switch_schedule(episode_dir))
-    planned = plan_fade_batches(0.0, total, image_at) if image_at else None
+    planned = plan_fade_batches(0.0, total, image_at, images) if image_at else None
     batch_len = BATCH_SIZE * CLIP_SEC - (BATCH_SIZE - 1) * XFADE_SEC
     batch_count = len(planned) if planned else max(1, math.ceil(total / batch_len))
     if planned:
@@ -1213,7 +1236,7 @@ def build_tail_video_stage(plan: LongBuildPlan) -> Path | None:
     from isekai_story_blocks import image_switch_schedule
 
     image_at = image_at_from_schedule(images, image_switch_schedule(episode_dir))
-    planned = plan_fade_batches(t0, t1, image_at) if image_at else None
+    planned = plan_fade_batches(t0, t1, image_at, images) if image_at else None
     batch_count = len(planned) if planned else max(1, math.ceil(span / batch_len))
     dim_start = dim_start_for(
         duration,

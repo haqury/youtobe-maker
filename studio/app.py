@@ -1075,18 +1075,46 @@ def render_frame_motion_controls(episode_dir: Path, ep_key: str, launch_job) -> 
     }
     st.markdown("**Оживление кадров**")
     st.caption(
-        "В сетке кнопка 🎞️ отмечает кадр. ComfyUI сохраняет `images/NN.mp4`. "
-        "Сборка видео и «Собрать видео 2.5D» повторяют этот ролик вместо Ken Burns "
-        "и накладывают оверлеи из блока 4. "
-        "Если в папке есть `motion_prompts.md`, в ComfyUI уходит его текст, "
-        "а последний кадр закрепляется той же картинкой."
+        "Сначала рисуются шаги 01.1, 01.2, 01.3 от целого кадра: камера двигает ту же картину, "
+        "Comfy дорисовывает только зону WHERE. Затем «Собрать проезд» пишет ролик: "
+        "4 с плавного движения между шагами, на следующий целый кадр — растворение 1,5 с. "
+        "Файл: motion_preview/plate_moves.mp4. Цепочки без готовых jpg пропускаются. "
+        "Длинный выпуск на всю озвучку — «① Видео по сюжету» в блоке 4."
     )
+    if st.button(
+        "🖼️ Нарисовать шаги 01.1, 01.2, 01.3",
+        key=f"chain_stills_{ep_key}",
+        use_container_width=True,
+        help="От целого кадра. Камера — сдвиг картины, Comfy только в зоне WHERE.",
+    ):
+        launch_job("generation", episode_dir, "chain_stills.py")
+    if st.button(
+        "🎬 Собрать проезд камеры",
+        key=f"plate_move_{ep_key}",
+        use_container_width=True,
+        help="Плавный проезд по готовым шагам и растворение на следующий целый кадр.",
+    ):
+        launch_job("build_video", episode_dir, "plate_move.py")
+    plate_move = episode_dir / "motion_preview" / "plate_moves.mp4"
+    if plate_move.is_file():
+        render_local_media(plate_move, key=f"plate_move_preview_{ep_key}", kind="video")
+    if st.button(
+        "🌫️ Сдвинуть газ на стилах",
+        key=f"drift_stills_{ep_key}",
+        use_container_width=True,
+        help="Короткий цикл по всем стилам эпизода. ComfyUI не нужен.",
+    ):
+        launch_job("generation", episode_dir, "drift_still.py")
     st.caption(
         "К оживлению: "
         + (", ".join(stems) if stems else "нет")
         + ". Уже есть ролик: "
         + (", ".join(ready) if ready else "нет")
         + "."
+    )
+    st.caption(
+        "ComfyUI — отдельный путь. В сетке 🎞️ отмечает кадр, ролик тоже пишется в `images/NN.mp4`. "
+        "Если есть `motion_prompts.md`, в ComfyUI уходит его текст."
     )
     render_comfyui_controls(f"frames_{ep_key}")
     preset_key = _motion_preset_key(ep_key)

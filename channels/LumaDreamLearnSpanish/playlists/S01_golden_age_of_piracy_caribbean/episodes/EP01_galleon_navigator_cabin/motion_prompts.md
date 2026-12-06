@@ -1,0 +1,17 @@
+# Motion Prompts for ComfyUI (I2V)
+# Episode: EP01_galleon_navigator_cabin
+
+MOTION [01]: Locked camera, ultra-slow breathing drift. The beeswax candle inside the open cabin door breathes softly across the timber berth and floorboards while shadows along the oak doorway stay calm; door frame, iron latch, and bunk remain completely still.
+MOTION [02]: Locked camera, gentle amber candlelight stillness. The hanging four-sided brass lantern sways almost imperceptibly as its beeswax flame and the desk candle breathe softly over curved cedar ribs and bookshelves; cabinet doors and wooden hull beams stay rock-steady.
+MOTION [03]: Locked camera, calm chartroom stillness. The hanging brass lantern breathes with a soft golden flame above the wide mahogany table while dark ocean waves shimmer faintly beyond the closed paned stern windows; chart parchment, brass weights, and parallel ruler remain completely still.
+MOTION [04]: Locked camera, serene desk close-up. The brass candlestick flame breathes softly across the painted compass rose parchment and carved oak chair leather; brass dividers, wax seal, and table timber stay completely motionless.
+MOTION [05]: Locked camera, subtle ocean balance. The warm lantern flame beside the cedar box breathes steadily while the brass gimbaled compass bowl keeps delicate, almost imperceptible equilibrium inside its green baize cradle; wooden box and table grain stay completely still.
+MOTION [06]: Locked camera, hypnotic timeless stillness. Fine pale sand trickles in a whisper-thin steady stream through the waist of the oak hourglass while the side candle flame breathes gently beside the hanging brass astrolabe; bulkhead planks and brass rings remain still.
+MOTION [07]: Locked camera, quiet inkwell study. Warm candlelight from the rear brass candlestick breathes across the open green soapstone inkwell, dark ink surface, and white seabird quill; leather logbook, wool mat, and sand shaker stay completely motionless.
+MOTION [08]: Locked camera, mild tropical draft. Distant stars glint softly beyond the open central stern casement while dark sea swells slide gently past and desk candles breathe dimly inside; timber mullions, wooden bench, and cabin walls remain rock-steady.
+MOTION [09]: Locked camera, meditative wake drift. Two pale foam ribbons and delicate blue-green bioluminescent sparks drift slowly astern across dark ocean water while distant starlight shimmers softly; carved wooden gallery rails and stern planks stay completely still.
+MOTION [10]: Locked camera, wide starry horizon drift. The single small brass lantern on the oak sill breathes warmly as dark mizzen rigging and deep ocean swells glide smoothly beneath the clear Milky Way; wooden window frames, bench, and desk stay rock-steady.
+MOTION [11]: Locked camera, sheltered berth stillness. A gentle evening draft barely stirs the edge of the hanging linen curtain inside the curved cedar alcove; wooden bunk, white pillow, folded blanket, and unlit brass sconces remain completely motionless.
+MOTION [12]: Locked camera, deep sleep-inducing stillness. The distant brass lantern breathes softly in dim amber light across the rolled charts and inkwell while faint stars shine quietly beyond the dark stern panes; linen curtains, berth rails, and walls stay completely still.
+
+NEGATIVE: fast camera pan, zoom in, zoom out, camera shake, sudden movement, flashing lights, exposure flicker, morphing wood, warping architecture, moving figures, text, watermark

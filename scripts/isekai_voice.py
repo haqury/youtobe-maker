@@ -20,9 +20,10 @@ if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
 from isekai_config import load_isekai_settings, speech_pitch, speech_speed_bias
+from image_ids import normalize_image_id
 
 SPEECH_RE = re.compile(r"^\[(\d+)\|([A-Za-z][A-Za-z0-9_]*)\|(\d+(?:\.\d+)?)\]\s+(\S.*?)\s*$")
-IMAGE_RE = re.compile(r"^\[IMAGE\|(\d+)\]\s+(\S.*?)\s*$", re.IGNORECASE)
+IMAGE_RE = re.compile(r"^\[IMAGE\|(\d+(?:\.\d+)?)\]\s+(\S.*?)\s*$", re.IGNORECASE)
 DETECT_RE = re.compile(r"^\[\d+\|[A-Za-z][A-Za-z0-9_]*\|\d+(?:\.\d+)?\]\s+\S", re.MULTILINE)
 PLAYLIST_RE = re.compile(r"^##[ \t]+PLAYLIST_SEQUENCE[ \t]*$", re.MULTILINE)
 BLOCK_RE = re.compile(r"^##[ \t]+BLOCK:[ \t]*(\S+)[ \t]*$")
@@ -168,7 +169,7 @@ def parse_script(text: str) -> tuple[dict[str, list[Line | Pause]], list[Play]]:
             continue
         image = IMAGE_RE.match(line)
         if image:
-            blocks[current].append(ImageCue(f"{int(image.group(1)):02d}", image.group(2).strip()))
+            blocks[current].append(ImageCue(normalize_image_id(image.group(1)), image.group(2).strip()))
             continue
         pause = PAUSE_RE.match(line)
         if pause:

@@ -17,6 +17,8 @@ venv/
 
 # --- Рендер эпизодов (перегенерируемые бинарники) ---
 channels/**/episodes/**/animation/
+channels/**/episodes/**/images/_chain_work/
+channels/**/episodes/**/motion_preview/
 channels/**/shared_audio/
 channels/**/episodes/**/final_video.mp4
 channels/**/episodes/**/*.mp4

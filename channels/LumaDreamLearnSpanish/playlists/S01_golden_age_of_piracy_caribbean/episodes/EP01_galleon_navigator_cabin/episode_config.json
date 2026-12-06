@@ -14,6 +14,7 @@
   "fps_start": 24,
   "fps_end": 2,
   "fps_interval_min": 30.0,
+  "fps_first_step_min": 30.0,
   "dim_during_speech": true,
   "dim_min_brightness": 0.5,
   "dim_start_minutes": 37.5,
