@@ -18,6 +18,7 @@ if str(_SCRIPTS) not in sys.path:
 
 from comfyui_client import (
     build_workflow_prompt,
+    comfy_model_available,
     comfyui_base_url,
     is_comfyui_online,
     load_motion_script,
@@ -103,13 +104,24 @@ def main(argv: list[str] | None = None) -> int:
     clip_path = comfy_root / "models" / "text_encoders" / clip_name
     if not clip_path.is_file():
         clip_path = comfy_root / "models" / "clip" / clip_name
-    if not ckpt_path.is_file():
-        print(f"[ERROR] Нет чекпоинта LTX: {ckpt_path}", file=sys.stderr)
-        return 1
-    if not clip_path.is_file():
+    ckpt_on_server = comfy_model_available(
+        base_url, "CheckpointLoaderSimple", "ckpt_name", ckpt_name
+    )
+    clip_on_server = comfy_model_available(
+        base_url, "CLIPLoader", "clip_name", clip_name
+    )
+    if not ckpt_path.is_file() and not ckpt_on_server:
         print(
-            f"[ERROR] Нет T5 для LTX: {clip_path}. "
-            "Запустите: python scripts/setup_comfyui_ltx.py",
+            f"[ERROR] Нет чекпоинта LTX «{ckpt_name}»: локально нет {ckpt_path}, "
+            f"и ComfyUI ({base_url}) его не видит.",
+            file=sys.stderr,
+        )
+        return 1
+    if not clip_path.is_file() and not clip_on_server:
+        print(
+            f"[ERROR] Нет T5 «{clip_name}»: локально нет {clip_path}, "
+            f"и ComfyUI ({base_url}) его не видит. "
+            "Положите файл в models/text_encoders.",
             file=sys.stderr,
         )
         return 1

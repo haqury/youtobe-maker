@@ -94,9 +94,17 @@ def build_launch_command(python: str | None = None) -> list[str]:
     mode = launch_mode(py)
     cmd = [py, str(main_py), "--listen", "0.0.0.0", "--port", port]
     if mode == "directml":
-        cmd.extend(["--directml", "--force-fp32"])
+        # DirectML не умеет тензоры 5D, а VAE LTX-Video на них построен.
+        cmd.extend(["--directml", "--force-fp32", "--cpu-vae"])
     else:
+        # Встроенная графика AMD роняет LTX на копировании весов. CPU доводит клип до конца.
         cmd.append("--cpu")
+        return cmd
+    vram = os.getenv("COMFYUI_VRAM", "").strip().lower()
+    if vram in {"lowvram", "novram", "highvram", "gpu-only", "cpu"}:
+        flag = "--gpu-only" if vram == "gpu-only" else f"--{vram}"
+        if flag not in cmd:
+            cmd.append(flag)
     return cmd
 
 

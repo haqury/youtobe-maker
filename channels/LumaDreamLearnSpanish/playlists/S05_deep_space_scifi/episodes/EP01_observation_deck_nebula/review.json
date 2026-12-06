@@ -30,5 +30,17 @@
     "remotion_crossfade": 1.5
   },
   "animation_mode": "ffmpeg_25d",
-  "animation_method": "ffmpeg_25d"
+  "animation_method": "ffmpeg_25d",
+  "animate_i2v": {
+    "preset": "balance",
+    "ckpt_name": "ltx-video-2b-v0.9.5.safetensors",
+    "clip_name": "t5xxl_fp16.safetensors",
+    "width": 768,
+    "height": 432,
+    "num_frames": 49,
+    "steps": 20,
+    "cfg": 3.0,
+    "strength": 0.92,
+    "timeout_sec": 43200
+  }
 }

@@ -11,6 +11,25 @@ I2V_PRESETS: dict[str, dict[str, int | float]] = {
     "fast": {"width": 512, "height": 288, "num_frames": 17, "steps": 15, "cfg": 3.0, "strength": 0.9},
     "balance": {"width": 768, "height": 432, "num_frames": 49, "steps": 20, "cfg": 3.0, "strength": 0.92},
     "quality": {"width": 768, "height": 432, "num_frames": 73, "steps": 25, "cfg": 3.0, "strength": 0.95},
+    # 241 кадр при 24 fps ≈ 10.0 с. LTX принимает только длину 8×n+1.
+    "sec10": {
+        "width": 512,
+        "height": 288,
+        "num_frames": 241,
+        "steps": 12,
+        "cfg": 3.0,
+        "strength": 0.9,
+        "timeout_sec": 21600,
+    },
+    "sec10q": {
+        "width": 768,
+        "height": 432,
+        "num_frames": 241,
+        "steps": 25,
+        "cfg": 3.0,
+        "strength": 0.95,
+        "timeout_sec": 43200,
+    },
 }
 
 DEFAULT_I2V: dict[str, Any] = {

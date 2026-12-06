@@ -38,6 +38,26 @@ def is_comfyui_online(url: str | None = None, timeout: float = 3.0) -> bool:
         return False
 
 
+def comfy_model_available(
+    base_url: str,
+    node: str,
+    field: str,
+    name: str,
+    timeout: float = 15.0,
+) -> bool:
+    """Имя файла есть в списке моделей запущенного ComfyUI, даже если скрипт в Docker."""
+    try:
+        response = requests.get(
+            f"{base_url.rstrip('/')}/object_info/{node}",
+            timeout=timeout,
+        )
+        response.raise_for_status()
+        options = response.json()[node]["input"]["required"][field][0]
+    except (requests.RequestException, KeyError, IndexError, TypeError, ValueError):
+        return False
+    return isinstance(options, list) and name in options
+
+
 def load_workflow_template(path: Path) -> dict[str, Any]:
     data = json.loads(path.read_text(encoding="utf-8-sig"))
     if "workflow" in data and isinstance(data["workflow"], dict):

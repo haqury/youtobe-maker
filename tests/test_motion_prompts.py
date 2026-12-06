@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from comfyui_client import build_workflow_prompt, load_motion_script, loop_prompt  # noqa: E402
-from i2v_settings import cheap_loop_override, snap_ltx_frames  # noqa: E402
+from i2v_settings import I2V_PRESETS, cheap_loop_override, snap_ltx_frames  # noqa: E402
 
 WORKFLOW = ROOT / "config" / "workflows" / "ltx_video_i2v.json"
 EPISODE = (
@@ -63,6 +63,10 @@ def test_workflow_pins_last_frame_to_the_same_image() -> None:
 def test_cheap_loop_only_without_explicit_cli() -> None:
     assert snap_ltx_frames(18) == 17
     assert snap_ltx_frames(49) == 49
+    assert snap_ltx_frames(240) == 241
+    assert I2V_PRESETS["sec10"]["num_frames"] == 241
+    assert I2V_PRESETS["sec10q"]["width"] == 768
+    assert I2V_PRESETS["sec10q"]["num_frames"] == 241
     cheap = cheap_loop_override(
         motion_file=True,
         preset="balance",
@@ -73,6 +77,16 @@ def test_cheap_loop_only_without_explicit_cli() -> None:
     assert cheap is not None
     assert cheap["num_frames"] == 17
     assert cheap["width"] == 512
+    assert (
+        cheap_loop_override(
+            motion_file=True,
+            preset="sec10",
+            cli_width=0,
+            cli_frames=0,
+            cli_steps=0,
+        )
+        is None
+    )
     assert (
         cheap_loop_override(
             motion_file=True,
