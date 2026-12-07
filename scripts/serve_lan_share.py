@@ -38,6 +38,12 @@ class ShareHandler(SimpleHTTPRequestHandler):
     def log_message(self, fmt: str, *args) -> None:
         sys.stderr.write("%s - %s\n" % (self.address_string(), fmt % args))
 
+    def handle(self) -> None:
+        try:
+            super().handle()
+        except ConnectionError:
+            self.close_connection = True
+
     def list_directory(self, path):
         folder = Path(path)
         try:
@@ -53,25 +59,134 @@ class ShareHandler(SimpleHTTPRequestHandler):
                 href += "/"
             rows.append(f'<li><a href="{html.escape(href, quote=True)}">{html.escape(label)}</a></li>')
         listing = "\n".join(rows) if rows else "<li>Папка пустая</li>"
-        body = f"""<!DOCTYPE html>
+        page = """<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>lan_share</title>
+<style>
+body { font-family: sans-serif; max-width: 42rem; margin: 1.25rem; line-height: 1.4; }
+button { margin-left: 0.5rem; }
+progress { width: 100%; height: 1.4rem; }
+#progress { margin: 0.75rem 0 1rem; }
+#status { margin: 0.4rem 0 0; word-break: break-word; }
+.hidden { display: none; }
+</style>
 </head>
 <body>
 <h1>lan_share</h1>
-<form method="post" enctype="multipart/form-data">
-<p><input type="file" name="file" multiple>
+<form id="upload" method="post" enctype="multipart/form-data">
+<p><input id="file" type="file" name="file" multiple>
 <button type="submit">Загрузить</button></p>
 </form>
+<div id="progress" class="hidden">
+<progress id="bar" max="100" value="0"></progress>
+<p id="status"></p>
+</div>
 <ul>
-{listing}
+__LISTING__
 </ul>
+<script>
+(function () {
+  var form = document.getElementById("upload");
+  var box = document.getElementById("progress");
+  var bar = document.getElementById("bar");
+  var status = document.getElementById("status");
+  var button = form.querySelector("button");
+  var input = document.getElementById("file");
+
+  form.addEventListener("submit", function (event) {
+    if (!window.XMLHttpRequest || !window.FormData) return;
+    event.preventDefault();
+    if (!input.files || !input.files.length) {
+      show("Выбери файл");
+      return;
+    }
+    var names = [];
+    var i;
+    for (i = 0; i < input.files.length; i++) names.push(input.files[i].name);
+    var label = names.length === 1 ? names[0] : ("Файлов: " + names.length);
+    var data = new FormData(form);
+    var started = Date.now();
+    var xhr = new XMLHttpRequest();
+    button.disabled = true;
+    bar.value = 0;
+    show(label + " — 0%");
+
+    xhr.upload.onprogress = function (e) {
+      if (!e.lengthComputable || !e.total) {
+        show(label + " — отправлено " + formatBytes(e.loaded));
+        return;
+      }
+      var pct = Math.min(100, Math.round(e.loaded * 100 / e.total));
+      bar.value = pct;
+      if (e.loaded >= e.total) {
+        show(label + " — 100% · записываю на диск…");
+        return;
+      }
+      var elapsed = (Date.now() - started) / 1000;
+      var speed = elapsed > 0.2 ? e.loaded / elapsed : 0;
+      var left = speed > 0 ? (e.total - e.loaded) / speed : 0;
+      var line = label + " — " + pct + "% · " + formatBytes(e.loaded) + " / " + formatBytes(e.total);
+      if (speed > 0) line += " · " + formatBytes(speed) + "/с";
+      if (left > 0) line += " · ещё " + formatTime(left);
+      show(line);
+    };
+    xhr.onload = function () {
+      if (xhr.status >= 200 && xhr.status < 400) {
+        bar.value = 100;
+        show(label + " — готово");
+        location.reload();
+        return;
+      }
+      button.disabled = false;
+      show("Ошибка " + xhr.status + ": " + plainError(xhr));
+    };
+    xhr.onerror = function () {
+      button.disabled = false;
+      show("Соединение оборвалось. Проверь, что окно SHARE_LAN.bat ещё открыто.");
+    };
+    xhr.onabort = function () {
+      button.disabled = false;
+      show("Загрузка отменена");
+    };
+    xhr.open("POST", location.pathname || "/");
+    xhr.send(data);
+  });
+
+  function show(text) {
+    box.classList.remove("hidden");
+    status.textContent = text;
+  }
+  function formatBytes(n) {
+    if (n < 1024) return Math.round(n) + " Б";
+    if (n < 1048576) return (n / 1024).toFixed(1) + " КБ";
+    if (n < 1073741824) return (n / 1048576).toFixed(1) + " МБ";
+    return (n / 1073741824).toFixed(2) + " ГБ";
+  }
+  function formatTime(sec) {
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    if (m >= 60) {
+      var h = Math.floor(m / 60);
+      m = m % 60;
+      return h + " ч " + m + " мин";
+    }
+    if (m > 0) return m + " мин " + s + " с";
+    return s + " с";
+  }
+  function plainError(xhr) {
+    var text = (xhr.responseText || "").replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim();
+    return text.slice(0, 180) || "не удалось сохранить файл";
+  }
+})();
+</script>
 </body>
 </html>
 """
+        body = page.replace("__LISTING__", listing, 1)
         encoded = body.encode("utf-8")
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -82,7 +197,17 @@ class ShareHandler(SimpleHTTPRequestHandler):
     def do_POST(self) -> None:
         try:
             self._save_uploads()
+        except ConnectionError:
+            _console_status(
+                f"Загрузка {self.client_address[0]}: соединение оборвалось",
+                newline=True,
+            )
+            return
         except (OSError, ValueError) as exc:
+            _console_status(
+                f"Загрузка {self.client_address[0]}: ошибка — {exc}",
+                newline=True,
+            )
             self.send_error(400, explain=str(exc))
             return
         location = urllib.parse.urlsplit(self.path).path or "/"
@@ -119,7 +244,14 @@ class ShareHandler(SimpleHTTPRequestHandler):
         if length <= 0:
             raise ValueError("пустой запрос")
         boundary = match.group(1).encode("ascii", "replace")
-        reader = _BodyReader(self.rfile, length)
+        client = self.client_address[0]
+        label = {"name": "приём данных"}
+        reader = _BodyReader(
+            self.rfile,
+            length,
+            on_progress=lambda done, total: _emit_upload_progress(client, label["name"], done, total),
+        )
+        reader.tick(force=True)
         if not _stream_until(reader, b"--" + boundary, None):
             raise ValueError("повреждённая загрузка")
         saved = 0
@@ -137,19 +269,32 @@ class ShareHandler(SimpleHTTPRequestHandler):
                 if not _stream_until(reader, end, None):
                     break
                 continue
+            label["name"] = filename
+            reader.tick(force=True)
             target = _unique_path(dest_dir, filename)
             if SHARE.resolve() not in target.resolve().parents:
                 raise ValueError("файл вне папки")
-            with target.open("wb") as handle:
-                if not _stream_until(reader, end, handle):
-                    handle.close()
-                    target.unlink(missing_ok=True)
+            try:
+                with target.open("wb") as handle:
+                    complete = _stream_until(reader, end, handle)
+                if not complete:
                     raise ValueError("загрузка оборвалась")
+            except Exception:
+                target.unlink(missing_ok=True)
+                raise
             saved += 1
+            _console_status(
+                f"Загрузка {client}: {target.name} — сохранён, {_fmt_size(target.stat().st_size)}",
+                newline=True,
+            )
+        if saved == 0:
+            _console_status(f"Загрузка {client}: файл не выбран", newline=True)
         return saved
 
 
 _CHUNK = 1024 * 256
+_STATUS_LOCK = threading.Lock()
+_status_width = 0
 _WIN_BAD = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
 _RESERVED = {
     "CON",
@@ -162,10 +307,13 @@ _RESERVED = {
 
 
 class _BodyReader:
-    def __init__(self, source, remaining: int) -> None:
+    def __init__(self, source, remaining: int, on_progress=None) -> None:
         self.source = source
         self.remaining = remaining
+        self.total = remaining
         self.buf = b""
+        self.on_progress = on_progress
+        self._last_tick = 0.0
 
     def read(self, size: int) -> bytes:
         chunks: list[bytes] = []
@@ -174,6 +322,7 @@ class _BodyReader:
             take, self.buf = self.buf[:need], self.buf[need:]
             chunks.append(take)
             need -= len(take)
+        progressed = False
         while need > 0 and self.remaining > 0:
             chunk = self.source.read(min(need, self.remaining, _CHUNK))
             if not chunk:
@@ -181,10 +330,67 @@ class _BodyReader:
             self.remaining -= len(chunk)
             chunks.append(chunk)
             need -= len(chunk)
+            progressed = True
+        if progressed:
+            self._tick(force=self.remaining == 0)
         return b"".join(chunks)
 
     def push_back(self, data: bytes) -> None:
         self.buf = data + self.buf
+
+    def tick(self, force: bool = False) -> None:
+        self._tick(force=force)
+
+    def _tick(self, force: bool = False) -> None:
+        if self.on_progress is None or self.total <= 0:
+            return
+        now = time.monotonic()
+        done = self.total - self.remaining
+        if not force and done < self.total and now - self._last_tick < 0.3:
+            return
+        self._last_tick = now
+        self.on_progress(done, self.total)
+
+
+def _fmt_size(n: int) -> str:
+    size = max(0, int(n))
+    if size < 1024:
+        return f"{size} Б"
+    if size < 1024 * 1024:
+        return f"{size / 1024:.1f} КБ"
+    if size < 1024**3:
+        return f"{size / 1024**2:.1f} МБ"
+    return f"{size / 1024**3:.2f} ГБ"
+
+
+def _short_name(name: str, limit: int = 60) -> str:
+    if len(name) <= limit:
+        return name
+    return name[: limit - 1] + "…"
+
+
+def _console_status(text: str, *, newline: bool) -> None:
+    global _status_width
+    try:
+        with _STATUS_LOCK:
+            width = max(_status_width, len(text))
+            sys.stdout.write("\r" + text + (" " * (width - len(text))))
+            if newline:
+                sys.stdout.write("\n")
+                _status_width = 0
+            else:
+                _status_width = width
+            sys.stdout.flush()
+    except OSError:
+        return
+
+
+def _emit_upload_progress(client: str, name: str, done: int, total: int) -> None:
+    pct = min(100, done * 100 // total) if total else 0
+    _console_status(
+        f"Загрузка {client}: {_short_name(name)} — {pct}% · {_fmt_size(done)} / {_fmt_size(total)}",
+        newline=False,
+    )
 
 
 def _stream_until(reader: _BodyReader, token: bytes, dest) -> bool:
