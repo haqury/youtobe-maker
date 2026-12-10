@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 import io
+import json
 import re
 import socket
 import subprocess
@@ -18,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SHARE = ROOT / "lan_share"
 PORT = 8765
 FIREWALL_RULE = f"youtobe-maker lan_share {PORT}"
+_READ_TIMEOUT = 15
 
 
 class ShareHandler(SimpleHTTPRequestHandler):
@@ -41,8 +43,26 @@ class ShareHandler(SimpleHTTPRequestHandler):
     def handle(self) -> None:
         try:
             super().handle()
-        except ConnectionError:
+        except (ConnectionError, TimeoutError):
             self.close_connection = True
+
+    def do_GET(self) -> None:
+        parts = urllib.parse.urlsplit(self.path)
+        query = urllib.parse.parse_qs(parts.query)
+        if "resume" in query and "total" in query:
+            self._send_resume_status(query)
+            return
+        if _is_partial_name(Path(self.translate_path(parts.path)).name):
+            self.send_error(404, "File not found")
+            return
+        super().do_GET()
+
+    def do_HEAD(self) -> None:
+        target = Path(self.translate_path(urllib.parse.urlsplit(self.path).path))
+        if _is_partial_name(target.name):
+            self.send_error(404, "File not found")
+            return
+        super().do_HEAD()
 
     def list_directory(self, path):
         folder = Path(path)
@@ -53,6 +73,8 @@ class ShareHandler(SimpleHTTPRequestHandler):
             return None
         rows: list[str] = []
         for entry in entries:
+            if _is_partial_name(entry.name):
+                continue
             href = urllib.parse.quote(entry.name)
             label = entry.name + ("/" if entry.is_dir() else "")
             if entry.is_dir():
@@ -66,11 +88,13 @@ class ShareHandler(SimpleHTTPRequestHandler):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>lan_share</title>
 <style>
-body { font-family: sans-serif; max-width: 42rem; margin: 1.25rem; line-height: 1.4; }
+body { font-family: sans-serif; max-width: 42rem; margin: 1.25rem; line-height: 1.45; }
 button { margin-left: 0.5rem; }
 progress { width: 100%; height: 1.4rem; }
 #progress { margin: 0.75rem 0 1rem; }
 #status { margin: 0.4rem 0 0; word-break: break-word; }
+.hint { color: #333; }
+.pending { background: #fff6e8; padding: 0.75rem 1rem; margin: 1rem 0; }
 .hidden { display: none; }
 </style>
 </head>
@@ -80,10 +104,14 @@ progress { width: 100%; height: 1.4rem; }
 <p><input id="file" type="file" name="file" multiple>
 <button type="submit">Загрузить</button></p>
 </form>
+<p class="hint">Если связь оборвётся, уже записанная часть останется здесь. Выбери тот же файл ещё раз и нажми «Загрузить» — отправится только остаток.</p>
+__PENDING__
 <div id="progress" class="hidden">
 <progress id="bar" max="100" value="0"></progress>
 <p id="status"></p>
+<p><button type="button" id="resume" class="hidden">Продолжить загрузку</button></p>
 </div>
+<h2>Файлы</h2>
 <ul>
 __LISTING__
 </ul>
@@ -95,76 +123,183 @@ __LISTING__
   var status = document.getElementById("status");
   var button = form.querySelector("button");
   var input = document.getElementById("file");
+  var resumeBtn = document.getElementById("resume");
+  var queue = [];
+  var busy = false;
 
   form.addEventListener("submit", function (event) {
-    if (!window.XMLHttpRequest || !window.FormData) return;
+    if (!window.XMLHttpRequest || !window.File) return;
     event.preventDefault();
-    if (!input.files || !input.files.length) {
+    queue = filesFromInput();
+    if (!queue.length) {
       show("Выбери файл");
       return;
     }
-    var names = [];
-    var i;
-    for (i = 0; i < input.files.length; i++) names.push(input.files[i].name);
-    var label = names.length === 1 ? names[0] : ("Файлов: " + names.length);
-    var data = new FormData(form);
-    var started = Date.now();
-    var xhr = new XMLHttpRequest();
-    button.disabled = true;
-    bar.value = 0;
-    show(label + " — 0%");
-
-    xhr.upload.onprogress = function (e) {
-      if (!e.lengthComputable || !e.total) {
-        show(label + " — отправлено " + formatBytes(e.loaded));
-        return;
-      }
-      var pct = Math.min(100, Math.round(e.loaded * 100 / e.total));
-      bar.value = pct;
-      if (e.loaded >= e.total) {
-        show(label + " — 100% · записываю на диск…");
-        return;
-      }
-      var elapsed = (Date.now() - started) / 1000;
-      var speed = elapsed > 0.2 ? e.loaded / elapsed : 0;
-      var left = speed > 0 ? (e.total - e.loaded) / speed : 0;
-      var line = label + " — " + pct + "% · " + formatBytes(e.loaded) + " / " + formatBytes(e.total);
-      if (speed > 0) line += " · " + formatBytes(speed) + "/с";
-      if (left > 0) line += " · ещё " + formatTime(left);
-      show(line);
-    };
-    xhr.onload = function () {
-      if (xhr.status >= 200 && xhr.status < 400) {
-        bar.value = 100;
-        show(label + " — готово");
-        location.reload();
-        return;
-      }
-      button.disabled = false;
-      show("Ошибка " + xhr.status + ": " + plainError(xhr));
-    };
-    xhr.onerror = function () {
-      button.disabled = false;
-      show("Соединение оборвалось. Проверь, что окно SHARE_LAN.bat ещё открыто.");
-    };
-    xhr.onabort = function () {
-      button.disabled = false;
-      show("Загрузка отменена");
-    };
-    xhr.open("POST", location.pathname || "/");
-    xhr.send(data);
+    if (resumeBtn) resumeBtn.classList.add("hidden");
+    show(queue[0].name + " — проверяю, сколько уже записано на компьютере…");
+    runQueue();
   });
+
+  if (resumeBtn) {
+    resumeBtn.addEventListener("click", function () {
+      if (!queue.length) queue = filesFromInput();
+      if (!queue.length) {
+        show("Браузер уже забыл файл. Выбери тот же файл ещё раз и нажми «Загрузить». Записанная часть на компьютере сохранилась.");
+        return;
+      }
+      resumeBtn.classList.add("hidden");
+      busy = false;
+      show(queue[0].name + " — продолжаю загрузку…");
+      runQueue();
+    });
+  }
+
+  function filesFromInput() {
+    var picked = [];
+    if (!input.files) return picked;
+    var i;
+    for (i = 0; i < input.files.length; i++) picked.push(input.files[i]);
+    return picked;
+  }
+
+  function runQueue() {
+    if (busy || !queue.length) return;
+    busy = true;
+    button.disabled = true;
+    sendNext(0, 0);
+  }
+
+  function sendNext(tries, savedAt) {
+    var file = queue[0];
+    var label = file.name;
+    if (queue.length > 1) label += " · ещё " + (queue.length - 1);
+    askOffset(file).then(function (offset) {
+      savedAt = offset;
+      if (offset > 0 && offset < file.size) {
+        show(label + " — на компьютере уже " + formatBytes(offset) + " из " + formatBytes(file.size) + ", дописываю остаток");
+      } else if (file.size > 0 && offset >= file.size) {
+        show(label + " — файл уже записан целиком, завершаю");
+      } else {
+        show(label + " — записанного куска нет, отправляю с начала");
+      }
+      return postSlice(file, offset, label, 0);
+    }).then(function (result) {
+      if (!result.done) throw new Error("сервер принял не весь остаток");
+      queue.shift();
+      if (queue.length) {
+        sendNext(0, 0);
+        return;
+      }
+      busy = false;
+      button.disabled = false;
+      bar.value = 100;
+      show(file.name + " — готово, обновляю список");
+      location.reload();
+    }).catch(function (err) {
+      var reason = (err && err.message) ? err.message : "нет связи";
+      var kept = savedAt > 0 ? (" На компьютере уже есть " + formatBytes(savedAt) + ".") : " На компьютере пока ничего не сохранилось.";
+      if (tries < 2 && (reason === "нет связи" || reason === "не удалось узнать сохранённый размер")) {
+        show(label + " — " + reason + ", пробую ещё раз." + kept);
+        window.setTimeout(function () { sendNext(tries + 1, savedAt); }, 1000);
+        return;
+      }
+      busy = false;
+      button.disabled = false;
+      if (resumeBtn) resumeBtn.classList.remove("hidden");
+      show(label + " — не удалось дописать: " + reason + "." + kept + " Нажми «Продолжить загрузку». Если обновишь страницу, выбери тот же файл ещё раз: он будет в блоке «Незаконченные загрузки».");
+    });
+  }
+
+  function askOffset(file) {
+    return new Promise(function (resolve, reject) {
+      var xhr = new XMLHttpRequest();
+      var path = location.pathname || "/";
+      xhr.open("GET", path + "?resume=" + encodeURIComponent(file.name) + "&total=" + file.size);
+      xhr.onload = function () {
+        if (xhr.status !== 200) {
+          reject(new Error("сервер не сказал, сколько уже записано"));
+          return;
+        }
+        try {
+          var payload = JSON.parse(xhr.responseText);
+          resolve(payload.offset || 0);
+        } catch (e) {
+          reject(new Error("не удалось узнать сохранённый размер"));
+        }
+      };
+      xhr.onerror = function () { reject(new Error("нет связи")); };
+      xhr.send();
+    });
+  }
+
+  function postSlice(file, offset, label, hops) {
+    if (offset > file.size) offset = file.size;
+    return new Promise(function (resolve, reject) {
+      var xhr = new XMLHttpRequest();
+      var started = Date.now();
+      paint(label, offset, file.size, started, offset);
+      xhr.open("POST", location.pathname || "/");
+      xhr.setRequestHeader("X-File-Name", encodeURIComponent(file.name));
+      xhr.setRequestHeader("X-Upload-Offset", String(offset));
+      xhr.setRequestHeader("X-Upload-Total", String(file.size));
+      xhr.upload.onprogress = function (e) {
+        paint(label, offset + (e.loaded || 0), file.size, started, offset);
+      };
+      xhr.onload = function () {
+        var payload = {};
+        try { payload = JSON.parse(xhr.responseText || "{}"); } catch (e) { payload = {}; }
+        if (xhr.status === 409) {
+          resolve({done: false, offset: payload.offset || 0, retry: true});
+          return;
+        }
+        if (xhr.status >= 200 && xhr.status < 300 && payload.done) {
+          resolve({done: true});
+          return;
+        }
+        if (xhr.status >= 200 && xhr.status < 300) {
+          resolve({done: false, offset: payload.offset || offset, retry: true});
+          return;
+        }
+        reject(new Error(payload.error || ("сервер ответил " + xhr.status)));
+      };
+      xhr.onerror = function () { reject(new Error("нет связи")); };
+      xhr.onabort = function () { reject(new Error("загрузка отменена")); };
+      xhr.send(file.slice(offset));
+    }).then(function (result) {
+      if (!result.retry) return result;
+      if (result.offset === offset || hops >= 8) throw new Error("сервер не сдвинул место продолжения");
+      return postSlice(file, result.offset, label, hops + 1);
+    });
+  }
+
+  function paint(label, done, total, started, base) {
+    var pct = total ? Math.min(100, Math.round(done * 100 / total)) : 0;
+    bar.value = pct;
+    if (total && done >= total) {
+      show(label + " — 100% · записываю на диск…");
+      return;
+    }
+    var elapsed = (Date.now() - started) / 1000;
+    var speed = elapsed > 0.2 ? Math.max(0, done - base) / elapsed : 0;
+    var left = speed > 0 ? (total - done) / speed : 0;
+    var line = label + " — " + pct + "% · " + formatBytes(done) + " / " + formatBytes(total);
+    if (speed > 0) line += " · " + formatBytes(speed) + "/с";
+    if (left > 0) line += " · ещё " + formatTime(left);
+    show(line);
+  }
 
   function show(text) {
     box.classList.remove("hidden");
     status.textContent = text;
   }
+
   function formatBytes(n) {
     if (n < 1024) return Math.round(n) + " Б";
     if (n < 1048576) return (n / 1024).toFixed(1) + " КБ";
     if (n < 1073741824) return (n / 1048576).toFixed(1) + " МБ";
     return (n / 1073741824).toFixed(2) + " ГБ";
   }
+
   function formatTime(sec) {
     sec = Math.max(0, Math.round(sec));
     var m = Math.floor(sec / 60);
@@ -177,27 +312,27 @@ __LISTING__
     if (m > 0) return m + " мин " + s + " с";
     return s + " с";
   }
-  function plainError(xhr) {
-    var text = (xhr.responseText || "").replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim();
-    return text.slice(0, 180) || "не удалось сохранить файл";
-  }
 })();
 </script>
 </body>
 </html>
 """
-        body = page.replace("__LISTING__", listing, 1)
+        body = page.replace("__LISTING__", listing, 1).replace("__PENDING__", _pending_html(folder), 1)
         encoded = body.encode("utf-8")
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(encoded)))
+        self.send_header("Cache-Control", "no-store")
         self.end_headers()
         return io.BytesIO(encoded)
 
     def do_POST(self) -> None:
+        if self.headers.get("X-Upload-Offset") is not None:
+            self._resume_upload()
+            return
         try:
             self._save_uploads()
-        except ConnectionError:
+        except (ConnectionError, TimeoutError):
             _console_status(
                 f"Загрузка {self.client_address[0]}: соединение оборвалось",
                 newline=True,
@@ -291,10 +426,144 @@ __LISTING__
             _console_status(f"Загрузка {client}: файл не выбран", newline=True)
         return saved
 
+    def _send_resume_status(self, query: dict[str, list[str]]) -> None:
+        try:
+            name = _safe_filename(urllib.parse.unquote(query["resume"][0]))
+            total = int(query["total"][0])
+        except (KeyError, ValueError, IndexError):
+            self._send_json(400, {"offset": 0, "error": "некорректный запрос"})
+            return
+        if name is None or total < 0:
+            self._send_json(400, {"offset": 0, "error": "некорректное имя или размер"})
+            return
+        part, meta = _partial_paths(self._upload_dir(), name)
+        offset = _partial_offset(part, meta, total)
+        self._send_json(200, {"offset": offset})
+
+    def _resume_upload(self) -> None:
+        self.close_connection = True
+        try:
+            self._resume_upload_body()
+        except (ConnectionError, TimeoutError):
+            self.close_connection = True
+        except (OSError, ValueError) as exc:
+            _console_status(
+                f"Загрузка {self.client_address[0]}: ошибка — {exc}",
+                newline=True,
+            )
+            self._send_json(400, {"done": False, "error": str(exc)})
+
+    def _resume_upload_body(self) -> None:
+        name = _safe_filename(urllib.parse.unquote(self.headers.get("X-File-Name", "")))
+        if name is None:
+            raise ValueError("некорректное имя файла")
+        try:
+            offset = int(self.headers.get("X-Upload-Offset", ""))
+            total = int(self.headers.get("X-Upload-Total", ""))
+            length = int(self.headers.get("Content-Length", "0"))
+        except ValueError as exc:
+            raise ValueError("некорректный размер загрузки") from exc
+        if offset < 0 or total < 0 or length < 0 or offset > total or length > total - offset:
+            raise ValueError("размер куска не сходится")
+        if offset < total and length == 0:
+            raise ValueError("пустой кусок")
+        client = self.client_address[0]
+        directory = self._upload_dir()
+        part, meta = _partial_paths(directory, name)
+        with _part_lock(part):
+            actual = _partial_offset(part, meta, total)
+            if offset != actual:
+                self._send_json(409, {"done": False, "offset": actual})
+                return
+            if offset == total:
+                final = _finalize_partial(directory, name, part, meta)
+                _console_status(
+                    f"Загрузка {client}: {final.name} — сохранён, {_fmt_size(final.stat().st_size)}",
+                    newline=True,
+                )
+                self._send_json(200, {"done": True, "name": final.name, "offset": total})
+                return
+            if offset == 0:
+                part.write_bytes(b"")
+                meta.write_text(str(total), encoding="ascii")
+                _console_status(f"Загрузка {client}: {name} — 0% · 0 Б / {_fmt_size(total)}", newline=False)
+            else:
+                _console_status(
+                    f"Загрузка {client}: {name} — продолжение с {_fmt_size(offset)} из {_fmt_size(total)}",
+                    newline=True,
+                )
+            received = offset
+            last_tick = 0.0
+            left = length
+            try:
+                self.connection.settimeout(_READ_TIMEOUT)
+            except OSError:
+                pass
+            try:
+                with part.open("ab") as handle:
+                    while left > 0:
+                        try:
+                            chunk = self.rfile.read(min(left, _CHUNK))
+                        except TimeoutError:
+                            break
+                        if not chunk:
+                            break
+                        handle.write(chunk)
+                        handle.flush()
+                        left -= len(chunk)
+                        received += len(chunk)
+                        now = time.monotonic()
+                        if left == 0 or now - last_tick >= 0.3:
+                            last_tick = now
+                            _emit_upload_progress(client, name, received, total)
+            except (ConnectionError, TimeoutError):
+                stored = part.stat().st_size if part.exists() else received
+                _console_status(
+                    f"Загрузка {client}: {name} — оборвалась на {_fmt_size(stored)} из {_fmt_size(total)}, можно продолжить",
+                    newline=True,
+                )
+                return
+            finally:
+                try:
+                    self.connection.settimeout(None)
+                except OSError:
+                    pass
+            stored = part.stat().st_size if part.exists() else 0
+            if stored == total:
+                final = _finalize_partial(directory, name, part, meta)
+                _console_status(
+                    f"Загрузка {client}: {final.name} — сохранён, {_fmt_size(final.stat().st_size)}",
+                    newline=True,
+                )
+                self._send_json(200, {"done": True, "name": final.name, "offset": total})
+                return
+            if left > 0:
+                _console_status(
+                    f"Загрузка {client}: {name} — оборвалась на {_fmt_size(stored)} из {_fmt_size(total)}, можно продолжить",
+                    newline=True,
+                )
+            self._send_json(200, {"done": False, "offset": stored})
+
+    def _send_json(self, code: int, payload: dict) -> None:
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.close_connection = True
+        try:
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.wfile.write(body)
+        except (ConnectionError, TimeoutError):
+            self.close_connection = True
+
 
 _CHUNK = 1024 * 256
 _STATUS_LOCK = threading.Lock()
 _status_width = 0
+_PART_LOCKS: dict[str, threading.Lock] = {}
+_PART_LOCKS_GUARD = threading.Lock()
 _WIN_BAD = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
 _RESERVED = {
     "CON",
@@ -383,6 +652,96 @@ def _console_status(text: str, *, newline: bool) -> None:
             sys.stdout.flush()
     except OSError:
         return
+
+
+def _is_partial_name(name: str) -> bool:
+    return name.endswith(".part") or name.endswith(".partmeta")
+
+
+def _pending_html(folder: Path) -> str:
+    items: list[str] = []
+    try:
+        metas = sorted(folder.glob("*.partmeta"), key=lambda item: item.name.lower())
+    except OSError:
+        return ""
+    for meta in metas:
+        name = meta.name[: -len(".partmeta")]
+        part = folder / f"{name}.part"
+        if not name or not part.is_file():
+            continue
+        try:
+            total = int(meta.read_text(encoding="ascii").strip())
+            size = part.stat().st_size
+        except (OSError, ValueError):
+            continue
+        if size <= 0 or total <= 0:
+            continue
+        items.append(
+            "<li><b>"
+            + html.escape(name)
+            + "</b> — записано "
+            + html.escape(_fmt_size(size))
+            + " из "
+            + html.escape(_fmt_size(total))
+            + ". Чтобы продолжить, выбери этот же файл и нажми «Загрузить».</li>"
+        )
+    if not items:
+        return ""
+    return (
+        '<section class="pending"><h2>Незаконченные загрузки</h2><ul>'
+        + "".join(items)
+        + "</ul></section>"
+    )
+
+
+def _part_lock(path: Path) -> threading.Lock:
+    key = str(path)
+    with _PART_LOCKS_GUARD:
+        lock = _PART_LOCKS.get(key)
+        if lock is None:
+            lock = threading.Lock()
+            _PART_LOCKS[key] = lock
+        return lock
+
+
+def _partial_paths(directory: Path, name: str) -> tuple[Path, Path]:
+    part = directory / f"{name}.part"
+    meta = directory / f"{name}.partmeta"
+    root = SHARE.resolve()
+    parent = part.parent.resolve()
+    if parent != root and root not in parent.parents:
+        raise ValueError("файл вне папки")
+    return part, meta
+
+
+def _partial_offset(part: Path, meta: Path, total: int) -> int:
+    if total < 0:
+        raise ValueError("некорректный размер")
+    if not part.exists():
+        meta.unlink(missing_ok=True)
+        return 0
+    try:
+        saved_total = int(meta.read_text(encoding="ascii").strip())
+        size = part.stat().st_size
+    except (OSError, ValueError):
+        part.unlink(missing_ok=True)
+        meta.unlink(missing_ok=True)
+        return 0
+    if saved_total != total or size > total:
+        part.unlink(missing_ok=True)
+        meta.unlink(missing_ok=True)
+        return 0
+    return size
+
+
+def _finalize_partial(directory: Path, name: str, part: Path, meta: Path) -> Path:
+    final = _unique_path(directory, name)
+    if part.exists():
+        part.replace(final)
+    else:
+        final.write_bytes(b"")
+    meta.unlink(missing_ok=True)
+    return final
 
 
 def _emit_upload_progress(client: str, name: str, done: int, total: int) -> None:
