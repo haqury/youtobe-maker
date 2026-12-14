@@ -10,8 +10,10 @@
     "animation_mode": "ffmpeg_25d",
     "enable_ken_burns": true,
     "enable_breathing_light": true,
-    "overlay_file": "none",
-    "overlay_files": [],
+    "overlay_file": "auto",
+    "overlay_files": [
+      "auto"
+    ],
     "overlay_opacity": 0.22,
     "overlay_random_mix": true,
     "overlay_max_layers": 3,
