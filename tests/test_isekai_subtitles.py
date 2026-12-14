@@ -9,12 +9,17 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from isekai_subtitles import (  # noqa: E402
+    Cue,
     TargetCard,
+    _burn_typeface,
+    _glyph_width,
     build_cues,
     build_target_cards,
+    burn_max_width,
     burn_subtitles_ass,
     fade_ms,
     ffmpeg_ass_filter,
+    fit_burn_lines,
     fragment_path,
     load_translations,
     parse_srt,
@@ -249,6 +254,20 @@ def test_burn_ass_comes_from_srt_not_audio(tmp_path: Path) -> None:
     assert len(window) == 1
     assert abs(window[0].start - 0.890) < 1e-6
     assert window[0].text == "The quiet night covers the pier."
+
+    long = (
+        "Let the weight of the day settle quietly off your shoulders, "
+        "and let both hands hang loose and open at your sides. "
+        "Unclench your jaw and allow your breathing to find an easy, natural rhythm."
+    )
+    fitted, size = fit_burn_lines(long)
+    assert size == 30
+    assert len(fitted) >= 2
+    font = _burn_typeface(size)
+    assert all(_glyph_width(font, line) <= burn_max_width() for line in fitted)
+    burned_long = render_burn_ass([Cue(0, 4, long)], font_name="Georgia")
+    assert r"\N" in burned_long
+    assert r"\fs" not in burned_long
 
     burned = burn_subtitles_ass(episode, lead_sec=8.5)
     assert burned is not None

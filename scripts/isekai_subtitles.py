@@ -23,7 +23,12 @@ SRT_NAME = "subtitles_bilingual.srt"
 TRANSCRIPT_NAME = "clean_transcript.txt"
 ASS_NAME = "target_cards.ass"
 BURN_ASS_NAME = "burned_subtitles.ass"
-BURN_WRAP = 68
+BURN_FONT_SIZE = 30
+BURN_MIN_FONT = 18
+BURN_MARGIN_L = 90
+BURN_MARGIN_R = 90
+BURN_MARGIN_V = 42
+BURN_SIDE_PAD = 16
 _SRT_TIME = re.compile(
     r"(\d{2}):(\d{2}):(\d{2})[,.](\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2})[,.](\d{3})"
 )
@@ -405,6 +410,120 @@ def place_cues(
     return placed
 
 
+def burn_max_width() -> int:
+    """Ширина строки внутри боковых полей и обводки, в пикселях PlayRes."""
+    return PLAY_RES_X - BURN_MARGIN_L - BURN_MARGIN_R - BURN_SIDE_PAD
+
+
+def burn_max_height() -> int:
+    """Блок от нижнего поля не должен упираться в верх кадра."""
+    return PLAY_RES_Y - BURN_MARGIN_V - 24
+
+
+def _burn_typeface(size: int):
+    from PIL import ImageFont
+
+    from intro_brand import find_serif_font
+
+    return ImageFont.truetype(str(find_serif_font()), size)
+
+
+def _glyph_width(font, text: str) -> float:
+    return float(font.getlength(text))
+
+
+def _split_wide_word(word: str, font, limit: float) -> list[str]:
+    parts: list[str] = []
+    buf = ""
+    for ch in word:
+        trial = f"{buf}{ch}"
+        if buf and _glyph_width(font, trial) > limit:
+            parts.append(buf)
+            buf = ch
+        else:
+            buf = trial
+    if buf:
+        parts.append(buf)
+    return parts or [word]
+
+
+def _wrap_line(text: str, font, limit: float) -> list[str]:
+    if _glyph_width(font, text) <= limit:
+        return [text]
+    words = [word for word in text.split(" ") if word]
+    lines: list[str] = []
+    current = ""
+    for word in words:
+        trial = word if not current else f"{current} {word}"
+        if _glyph_width(font, trial) <= limit:
+            current = trial
+            continue
+        if current:
+            lines.append(current)
+        if _glyph_width(font, word) <= limit:
+            current = word
+            continue
+        pieces = _split_wide_word(word, font, limit)
+        lines.extend(pieces[:-1])
+        current = pieces[-1]
+    if current:
+        lines.append(current)
+    return lines or [text]
+
+
+def fit_burn_lines(text: str) -> tuple[list[str], int]:
+    """Строки, которые помещаются в кадр. Уже узкие переносы из SRT сохраняются."""
+    raw = [re.sub(r"\s+", " ", line).strip() for line in text.split("\n")]
+    raw = [line for line in raw if line]
+    if not raw:
+        return [], BURN_FONT_SIZE
+    limit = float(burn_max_width())
+    height_limit = burn_max_height()
+    for size in range(BURN_FONT_SIZE, BURN_MIN_FONT - 1, -1):
+        try:
+            font = _burn_typeface(size)
+        except (OSError, ImportError):
+            return _fit_burn_lines_by_count(raw, size), size
+        lines: list[str] = []
+        for line in raw:
+            lines.extend(_wrap_line(line, font, limit))
+        too_wide = any(_glyph_width(font, line) > limit + 0.5 for line in lines)
+        too_tall = len(lines) * (size + 8) > height_limit
+        if not too_wide and not too_tall:
+            return lines, size
+    try:
+        font = _burn_typeface(BURN_MIN_FONT)
+    except (OSError, ImportError):
+        return _fit_burn_lines_by_count(raw, BURN_MIN_FONT), BURN_MIN_FONT
+    forced: list[str] = []
+    for line in raw:
+        forced.extend(_wrap_line(line, font, limit))
+    return forced, BURN_MIN_FONT
+
+
+def _fit_burn_lines_by_count(raw: list[str], size: int) -> list[str]:
+    """Запасной перенос, если файл шрифта недоступен."""
+    width = max(12, int(burn_max_width() / (size * 0.48)))
+    lines: list[str] = []
+    for line in raw:
+        if len(line) <= width:
+            lines.append(line)
+            continue
+        words = line.split(" ")
+        current = ""
+        for word in words:
+            trial = word if not current else f"{current} {word}"
+            if len(trial) <= width:
+                current = trial
+                continue
+            if current:
+                lines.append(current)
+            current = word
+        if current:
+            lines.append(current)
+    return lines
+
+
 def render_burn_ass(cues: list[Cue], *, font_name: str | None = None) -> str:
     """Нижние вшитые субтитры. Длинная реплика остаётся читаемой, не карточкой по центру."""
     family = font_name or card_font()
@@ -425,8 +544,9 @@ def render_burn_ass(cues: list[Cue], *, font_name: str | None = None) -> str:
                 "Alignment, MarginL, MarginR, MarginV, Encoding"
             ),
             (
-                f"Style: Burn,{family},30,&H00F4F7F8,&H000000FF,&H00101010,&H64000000,"
-                "0,0,0,0,100,100,0,0,1,2,1,2,90,90,42,1"
+                f"Style: Burn,{family},{BURN_FONT_SIZE},&H00F4F7F8,&H000000FF,&H00101010,&H64000000,"
+                "0,0,0,0,100,100,0,0,1,2,1,2,"
+                f"{BURN_MARGIN_L},{BURN_MARGIN_R},{BURN_MARGIN_V},1"
             ),
             "",
             "[Events]",
@@ -435,14 +555,15 @@ def render_burn_ass(cues: list[Cue], *, font_name: str | None = None) -> str:
     )
     lines = [header]
     for cue in cues:
-        body = cue.text if "\n" in cue.text else wrap_subtitle(cue.text, BURN_WRAP)
-        text = r"\N".join(ass_escape(line) for line in body.split("\n") if line.strip())
+        body, size = fit_burn_lines(cue.text)
+        text = r"\N".join(ass_escape(line) for line in body if line.strip())
         if not text:
             continue
+        prefix = r"{\q2}" if size == BURN_FONT_SIZE else rf"{{\q2\fs{size}}}"
         lines.append(
             "Dialogue: 0,"
             f"{ass_timestamp(cue.start)},{ass_timestamp(cue.end)},"
-            f"Burn,,0,0,0,,{{\\q2}}{text}"
+            f"Burn,,0,0,0,,{prefix}{text}"
         )
     return "\n".join(lines) + "\n"
 
