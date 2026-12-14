@@ -127,7 +127,7 @@ def _timed_episode(tmp_path: Path, monkeypatch, plan: list[Step], lengths: dict[
     return episode
 
 
-def test_cards_hold_through_pause_until_translation_voice(tmp_path: Path, monkeypatch) -> None:
+def test_cards_cover_only_target_speech(tmp_path: Path, monkeypatch) -> None:
     scene = Line("004", "NARRATOR_NATIVE_en", 0.85, "Pausing halfway down the slope, you feel the night air.")
     target = Line("004", "NARRATOR_TARGET_es", 0.78, "La noche es calma y fresca.")
     gloss = Line("004", "NARRATOR_NATIVE_en_translate", 0.85, "The night is calm and cool.")
@@ -151,21 +151,21 @@ def test_cards_hold_through_pause_until_translation_voice(tmp_path: Path, monkey
     assert [card.target for card in cards] == [target.text, repeat.text]
     assert cards[0].translation == gloss.text
     assert cards[0].start == 9.5
-    assert cards[0].end == 15.5
+    assert cards[0].end == 13.5
     assert cards[1].start == 19.5
     assert cards[1].end == 22.5
     assert scene.text not in cards[0].translation
 
     ass = render_ass(cards[:1], font_name="Georgia")
     assert r"\an5" in ass
-    assert r"\fad(800,1100)" in ass
+    assert r"\fad(800,800)" in ass
     assert ",5,120,120,0,1" in ass
     assert "La noche es calma y fresca." in ass
     assert "The night is calm and cool." in ass
     assert "halfway" not in ass
 
 
-def test_target_only_card_keeps_translation_over_pause(tmp_path: Path, monkeypatch) -> None:
+def test_target_card_ends_when_phrase_ends(tmp_path: Path, monkeypatch) -> None:
     target = Line("013", "NARRATOR_TARGET_es", 0.78, "El agua del río corre despacio.")
     plan = [Step(target, 0.0, 0.9), Step(None, 2.0, 1.0)]
     episode = _timed_episode(tmp_path, monkeypatch, plan, {0: 4.0, 1: 2.0})
@@ -173,7 +173,7 @@ def test_target_only_card_keeps_translation_over_pause(tmp_path: Path, monkeypat
     assert len(cards) == 1
     assert cards[0].translation == "The river water runs slowly."
     assert cards[0].start == 0
-    assert cards[0].end == 6
+    assert cards[0].end == 4
 
 
 def test_card_window_shifts_to_slice(tmp_path: Path, monkeypatch) -> None:
@@ -189,7 +189,7 @@ def test_card_window_shifts_to_slice(tmp_path: Path, monkeypatch) -> None:
     )
     assert len(cards) == 1
     assert cards[0].start == 0
-    assert cards[0].end == 4
+    assert cards[0].end == 3
 
 
 def test_translation_lookup_ignores_scene_with_same_id(tmp_path: Path) -> None:
@@ -250,15 +250,33 @@ def test_burn_ass_comes_from_srt_not_audio(tmp_path: Path) -> None:
     assert abs(window[0].start - 0.890) < 1e-6
     assert window[0].text == "The quiet night covers the pier."
 
+    (episode / "script.md").write_text(
+        "\n".join(
+            [
+                "# EPISODE",
+                "## BLOCK: ACT",
+                "[002|NARRATOR_NATIVE_en|0.85] Tall date palms stand evenly along the eastern bank.",
+                "[002|NARRATOR_TARGET_es|0.78] La noche tranquila cubre el muelle.",
+                "[002|NARRATOR_NATIVE_en_translate|0.85] The quiet night covers the pier.",
+                "## PLAYLIST_SEQUENCE",
+                "PLAY: ACT (mode=full, repeat=1)",
+                "",
+            ]
+        ),
+        encoding="utf-8",
+    )
     burned = burn_subtitles_ass(episode, lead_sec=8.5)
     assert burned is not None
     assert burned.name == "burned_subtitles.ass"
     ass = burned.read_text(encoding="utf-8")
-    assert "Style: Burn," in ass
-    assert ",2,90,90,42,1" in ass
-    assert r"{\q2}La noche tranquila cubre el muelle." in ass
-    assert r"Tall date palms stand evenly along the eastern bank.\NTheir curved fronds rustle once." in ass
-    assert r"\an5" not in ass
+    assert "Style: Card," in ass
+    assert ",5,120,120,0,1" in ass
+    assert r"\an5" in ass
+    assert r"\fad(" in ass
+    assert "La noche tranquila" in ass and "cubre el muelle." in ass
+    assert "The quiet night covers the pier." in ass
+    assert "Tall date palms" not in ass
+    assert ass.count("Dialogue:") == 1
     assert (episode / "subtitles_bilingual.srt").read_text(encoding="utf-8").startswith("1\n")
     preview = render_burn_ass(cues[:1], font_name="Georgia")
     assert "La noche tranquila cubre el muelle." in preview

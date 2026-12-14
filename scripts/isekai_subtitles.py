@@ -3,10 +3,10 @@
 [IMAGE] и [PAUSE] в текст не попадают. Длительность речи — probe уже собранного
 фрагмента (с учётом speed_mult), длительность паузы — probe файла тишины.
 
-Вшитый слой берётся из готового subtitles_bilingual.srt (burned_subtitles.ass),
-а не из длин mp3. Если файла нет — запасной вариант: карточки целевого языка
-(target_cards.ass), только пока звучит фраза изучаемого языка и пауза до
-следующей реплики.
+Вшитый слой — карточка по центру с плавным появлением, только пока звучит
+фраза изучаемого языка из сценария. Тайминг берётся из subtitles_bilingual.srt.
+Если файла нет — из длин mp3 (target_cards.ass). Английский рассказ и перевод
+отдельной строкой в кадр не попадают.
 """
 
 from __future__ import annotations
@@ -210,6 +210,32 @@ def fade_ms(duration: float) -> tuple[int, int]:
     return enter, leave
 
 
+def _flat(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def load_target_phrases(episode_dir: Path) -> dict[str, tuple[str, str]]:
+    """Текст целевой фразы из сценария → (как показать, перевод). Повтор той же фразы не затирает перевод."""
+    script = episode_dir / "script.md"
+    if not script.is_file():
+        return {}
+    from isekai_voice import parse_script
+
+    blocks, _plays = parse_script(script.read_text(encoding="utf-8-sig"))
+    glosses = load_translations(episode_dir)
+    found: dict[str, tuple[str, str]] = {}
+    for items in blocks.values():
+        for item in items:
+            role = getattr(item, "role", "")
+            text = _flat(getattr(item, "text", ""))
+            chunk_id = str(getattr(item, "chunk_id", ""))
+            if not role or not text or not is_spoken_target(role):
+                continue
+            if text not in found:
+                found[text] = (text, glosses.get(chunk_id, ""))
+    return found
+
+
 def build_target_cards(
     episode_dir: Path,
     plan: list[Step],
@@ -219,24 +245,19 @@ def build_target_cards(
     window_start: float | None = None,
     window_end: float | None = None,
 ) -> list[TargetCard]:
-    """Карточка с начала целевой фразы до следующей реплики: пауза остаётся на экране."""
+    """Карточка только на время произнесения целевой фразы. Пауза и перевод голосом — без текста."""
     glosses = load_translations(episode_dir) if translations is None else translations
     cards: list[TargetCard] = []
     spans = _timeline(episode_dir, plan, lead_sec=lead_sec)
-    for index, (step, start, end) in enumerate(spans):
+    for step, start, end in spans:
         if step.line is None or not is_spoken_target(step.line.role):
             continue
-        card_end = end
-        for nxt, _nxt_start, nxt_end in spans[index + 1 :]:
-            if nxt.line is not None:
-                break
-            card_end = nxt_end
-        if card_end - start < 0.2:
+        if end - start < 0.2:
             continue
         cards.append(
             TargetCard(
                 start,
-                card_end,
+                end,
                 step.line.text.strip(),
                 glosses.get(step.line.chunk_id, "").strip(),
             )
@@ -405,8 +426,20 @@ def place_cues(
     return placed
 
 
+def cards_from_cues(episode_dir: Path, cues: list[Cue]) -> list[TargetCard]:
+    """Оставляет реплики, чей текст совпадает с целевой фразой сценария. Перевод — вторая строка карточки."""
+    phrases = load_target_phrases(episode_dir)
+    cards: list[TargetCard] = []
+    for cue in cues:
+        hit = phrases.get(_flat(cue.text))
+        if hit is None:
+            continue
+        cards.append(TargetCard(cue.start, cue.end, hit[0], hit[1]))
+    return cards
+
+
 def render_burn_ass(cues: list[Cue], *, font_name: str | None = None) -> str:
-    """Нижние вшитые субтитры. Длинная реплика остаётся читаемой, не карточкой по центру."""
+    """Нижние вшитые субтитры. В ролик не идут: в кадре только карточка целевой фразы."""
     family = font_name or card_font()
     header = "\n".join(
         [
@@ -455,7 +488,7 @@ def write_burn_ass_from_srt(
     window_end: float | None = None,
     dest: Path | None = None,
 ) -> Path | None:
-    """Вшитый ASS из subtitles_bilingual.srt. Файл srt не перезаписывается."""
+    """Вшитый ASS из целевых фраз subtitles_bilingual.srt. Файл srt не перезаписывается."""
     srt_path = episode_dir / SRT_NAME
     if not srt_path.is_file() or srt_path.stat().st_size <= 0:
         return None
@@ -465,13 +498,15 @@ def write_burn_ass_from_srt(
         window_start=window_start,
         window_end=window_end,
     )
+    cards = cards_from_cues(episode_dir, cues)
     path = dest or (episode_dir / BURN_ASS_NAME)
-    if not cues:
+    if not cards:
         path.unlink(missing_ok=True)
+        print(f"Вшитые субтитры пропущены: в {srt_path.name} нет целевых фраз сценария.")
         return None
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(render_burn_ass(cues), encoding="utf-8")
-    print(f"Вшитые субтитры: {len(cues)} реплик из {srt_path.name} -> {path.name}")
+    path.write_text(render_ass(cards), encoding="utf-8")
+    print(f"Вшитые субтитры: {len(cards)} целевых фраз по центру из {srt_path.name} -> {path.name}")
     return path
 
 
@@ -542,7 +577,7 @@ def burn_subtitles_ass(
     window_end: float | None = None,
     dest: Path | None = None,
 ) -> Path | None:
-    """Слой для вжига. Готовый srt важнее карточек, собранных по длительности mp3."""
+    """Слой для вжига: целевые фразы по центру. Готовый srt задаёт тайминг, mp3 — запасной."""
     srt_path = episode_dir / SRT_NAME
     if srt_path.is_file() and srt_path.stat().st_size > 0:
         return write_burn_ass_from_srt(
